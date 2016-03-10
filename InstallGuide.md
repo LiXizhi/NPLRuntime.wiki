@@ -1,6 +1,6 @@
 Install NPL Runtime
 ---------------------
-You can also redistribute NPLRuntime side-by-side with your scripts and resource files on windows/linux/iOS, etc.
+You can redistribute NPLRuntime side-by-side with your scripts and resource files on windows/linux/iOS, etc.
 However, this section is only about installing NPL runtime to your development computer and setting up a recommended coding environment for NPL. 
 
 ## Install on Linux
