@@ -46,8 +46,15 @@ You may write your next big project in NPL, if you meet any following condition,
 NPL prototype was designed in 2004, which was then called 'parallel oriented language'. In 2005, it was implemented together with ParaEngine, a distributed 3d computer game engine. 
 
 ### Why a New Programming Language? 
-NPL is initially designed to write flexible algorithms that works in a multi-threaded, and distributed environment with many computers across the network. More specifically, I want to have a language that is suitable for brain algorithm study , simulation and visualization. Lua was chosen from the beginning. 
+NPL is initially designed to write flexible algorithms that works in a multi-threaded, and distributed environment with many computers across the network. More specifically, I want to have a language that is suitable for brain algorithm study , simulation and visualization. Lua and C/C++ affinity was chosen from the beginning. 
 
+### Communicate Like The Brain
+Although we are still unclear about our brain's exact computational model, however, following fact seems ubiquitous in our brain. 
+ * The brain consists of neurons and connections. 
+ * Data flows from one neuron to another: it is asynchronously, single-direction and without callback.
+Communication in NPL is the same as above. Each file can become a neuron file to receive messages from other neuron files. They communicate asynchronously without callback. As a result, no lock is required because there is no shared data; making it both simple and fast to write and test distributed algorithms and deploy software in heterogeneous environment. 
+
+### References
 Click the links, if you like to read the old history:
 * [NPL prototype doc in 2005](https://github.com/LiXizhi/lixizhi.github.io/blob/master/downloads/2.0.ParaEngine.and.NPL.doc)
 * [A thesis on NPL/ParaEngine in 2005](https://github.com/LiXizhi/lixizhi.github.io/blob/master/downloads/DisGameEngineThesis.pdf) 
