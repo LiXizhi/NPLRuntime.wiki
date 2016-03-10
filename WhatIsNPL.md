@@ -40,8 +40,13 @@ You may write your next big project in NPL, if you meet any following condition,
 * Looking for a scripting language for both client and server development that is small and easy to deploy on windows and other platforms. 
 * Looking for a dynamic language that can be just-in-time compiled and modified at run time. 
 
+> Note: calling API between C++/scripting runtime, usually requires a context switch which is computationally expensive most language also involves type translation (such as string parameter), managed/unmanaged environment transition (garbage collection), etc. NPL/LUA has the smallest cost among all languages, and with luajit, type translation is even unnecessary. Thus making it ideal to choose NPL when some part of your responsive app needs to be developed in C/C++.
+ 
 ## Background
 NPL prototype was designed in 2004, which was then called 'parallel oriented language'. In 2005, it was implemented together with ParaEngine, a distributed 3d computer game engine. 
+
+### Why a New Programming Language? 
+NPL is initially designed to write flexible algorithms that works in a multi-threaded, and distributed environment with many computers across the network. More specifically, I want to have a language that is suitable for brain algorithm study , simulation and visualization. Lua was chosen from the beginning. 
 
 Click the links, if you like to read the old history:
 * [NPL prototype doc in 2005](https://github.com/LiXizhi/lixizhi.github.io/blob/master/downloads/2.0.ParaEngine.and.NPL.doc)
