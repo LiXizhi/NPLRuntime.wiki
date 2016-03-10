@@ -34,9 +34,12 @@ git clone https://github.com/LiXizhi/ParaCraftSDK.git
   * The above path will be added to your `%path%` variable, so that you can run npl script from any folder. 
 
 ## Editors and Debuggers
-You can use your preferred editors. 
+You can use your preferred editor that support lua syntax highlighting. It is highly recommended that you install NPL Runtime on windows, and use following editors:
+* [Visual Studio Code](https://code.visualstudio.com/): a very good free editor based on Atom
+* [Visual Studio Community Edition](https://www.visualstudio.com/): the free version of visual studio
 
-###  NPL/Lua Code Editor for Visual Studio
+We have developed several useful open-source NPL language plugins for visual studio products:
+In visual studio, select `menu::Tools::Extensions`, and search online for `npl` to install following plugins:
 
 * [NPL/Lua language service for visual studio](https://visualstudiogallery.msdn.microsoft.com/7782dc20-924a-4726-8656-d876cdbb3417): used by thousands of developers worldwide.
    * Download [Source code](https://github.com/LiXizhi/NPL)
@@ -48,3 +51,7 @@ You can use your preferred editors.
 
 ![Editors](https://visualstudiogallery.msdn.microsoft.com/site/view/file/136918/1/peeditor2.png)
 
+## Example Code
+[ParacraftSDK](https://github.com/LiXizhi/ParaCraftSDK) contains many example projects written in NPL. 
+* See [ParacraftSDK wiki](https://github.com/LiXizhi/ParaCraftSDK/wiki) site for more details.
+* You may now get your hand dirty by this [tutorial](https://github.com/LiXizhi/ParaCraftSDK/wiki/TutorialSimplePlugin) or continue reading here.
