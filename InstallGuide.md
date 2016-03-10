@@ -1,0 +1,50 @@
+Install NPL Runtime
+---------------------
+You can also redistribute NPLRuntime side-by-side with your scripts and resource files on windows/linux/iOS, etc.
+However, this section is only about installing NPL runtime to your development computer and setting up a recommended coding environment for NPL. 
+
+## Install on Linux
+It is highly recommended to build NPL from source code with latest packages and build tools on the your machine. 
+* Download [NPLRuntime source code](https://github.com/LiXizhi/NPLRuntime), or clone it by running:
+```
+git clone https://github.com/LiXizhi/NPLRuntime.git
+```
+* Install third-party packages and latest build tools. 
+  * see [.travis.yml](https://github.com/LiXizhi/NPLRuntime/blob/master/.travis.yml) or our [build output](https://travis-ci.org/LiXizhi/NPLRuntime) for reference (on debian/ubuntu). 
+* Run [./build_linux.sh](https://github.com/LiXizhi/NPLRuntime/blob/master/build_linux.sh) from the root directory. It takes about 20 minutes. 
+```
+./build_linux.sh
+```
+
+> Please note, you need to have at least 2GB memory to build with gcc. 
+  
+* The final executable is in `./ParaWorld/bin64/` directory. A symbolic link to the executable is created in `/usr/local/bin/npl`, so that you can run NPL script from anywhere.
+
+## Install on Windows
+It is much easier to install on windows. The win32 executable of NPL runtime is currently released with the ParacraftSDK. 
+Follow the steps:
+* Download [ParacraftSDK](https://github.com/LiXizhi/ParaCraftSDK/archive/master.zip)
+  * or you can clone it by running: 
+```
+git clone https://github.com/LiXizhi/ParaCraftSDK.git
+```
+* Make sure you have updated to the latest version, by running `./redist/paracraft.exe` at least once
+* Run `./NPLRuntime/install.bat`
+  * The NPL Runtime will be copied to `./NPLRuntime/win/bin`
+  * The above path will be added to your `%path%` variable, so that you can run npl script from any folder. 
+
+## Editors and Debuggers
+You can use your preferred editors. 
+
+###  NPL/Lua Code Editor for Visual Studio
+
+* [NPL/Lua language service for visual studio](https://visualstudiogallery.msdn.microsoft.com/7782dc20-924a-4726-8656-d876cdbb3417): used by thousands of developers worldwide.
+   * Download [Source code](https://github.com/LiXizhi/NPL)
+* [NPL Debugger for visual studio](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db): set break points and attach to running NPL process.
+   * Download [Source code](https://github.com/LiXizhi/NPL)
+* [NPL/ParaEngine Tools](https://visualstudiogallery.msdn.microsoft.com/accd022b-ec37-4614-8c08-30e291d28bd5) for visual studio: misc tools
+
+![NPL language service](https://i1.visualstudiogallery.msdn.s-msft.com/7782dc20-924a-4726-8656-d876cdbb3417/image/file/168690/1/npl_language_service.png)
+
+![Editors](https://visualstudiogallery.msdn.microsoft.com/site/view/file/136918/1/peeditor2.png)
+
