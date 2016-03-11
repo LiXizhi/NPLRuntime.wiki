@@ -19,12 +19,15 @@ The syntax of NPL is 100% compatible with lua. If you are unfamiliar with lua, t
 
 local num = 42;  -- All numbers are doubles.
 
-s = 'string is immutable'  -- thus comparing two strings is as fast as comparing two pointers
+s = 'string is immutable'  
+-- comparing two strings is as fast as comparing two pointers
 t = "double-quotes are also fine"; -- `;` is optional at line end
 u = [[ Double brackets
        start and end
        multi-line strings.]]
-t = nil  -- 'nil' is like null_ptr. It undefines t. When data has no reference, it will be garbage collected some time later.
+-- 'nil' is like null_ptr. It undefines t. When data has no reference, 
+-- it will be garbage collected some time later.
+t = nil  
 
 -- Blocks are denoted with keywords like do/end:
 while num < 50 do
@@ -265,5 +268,143 @@ function Dog:new()                         -- 2.
   self.__index = self                      -- 4.
   return setmetatable(newObj, self)        -- 5.
 end
+
+function Dog:makeSound()                   -- 6.
+  print('I say ' .. self.sound)
+end
+
+mrDog = Dog:new()                          -- 7.
+mrDog:makeSound()  -- 'I say woof'         -- 8.
+
+-- 1. Dog acts like a class; it's really a table.
+-- 2. function tablename:fn(...) is the same as
+--    function tablename.fn(self, ...)
+--    The : just adds a first arg called self.
+--    Read 7 & 8 below for how self gets its value.
+-- 3. newObj will be an instance of class Dog.
+-- 4. self = the class being instantiated. Often
+--    self = Dog, but inheritance can change it.
+--    newObj gets self's functions when we set both
+--    newObj's metatable and self's __index to self.
+-- 5. Reminder: setmetatable returns its first arg.
+-- 6. The : works as in 2, but this time we expect
+--    self to be an instance instead of a class.
+-- 7. Same as Dog.new(Dog), so self = Dog in new().
+-- 8. Same as mrDog.makeSound(mrDog); self = mrDog.
+
+----------------------------------------------------
+
+-- Inheritance example:
+
+LoudDog = Dog:new()                           -- 1.
+
+function LoudDog:makeSound()
+  s = self.sound .. ' '                       -- 2.
+  print(s .. s .. s)
+end
+
+seymour = LoudDog:new()                       -- 3.
+seymour:makeSound()  -- 'woof woof woof'      -- 4.
+
+-- 1. LoudDog gets Dog's methods and variables.
+-- 2. self has a 'sound' key from new(), see 3.
+-- 3. Same as LoudDog.new(LoudDog), and converted to
+--    Dog.new(LoudDog) as LoudDog has no 'new' key,
+--    but does have __index = Dog on its metatable.
+--    Result: seymour's metatable is LoudDog, and
+--    LoudDog.__index = LoudDog. So seymour.key will
+--    = seymour.key, LoudDog.key, Dog.key, whichever
+--    table is the first with the given key.
+-- 4. The 'makeSound' key is found in LoudDog; this
+--    is the same as LoudDog.makeSound(seymour).
+
+-- If needed, a subclass's new() is like the base's:
+function LoudDog:new()
+  newObj = {}
+  -- set up newObj
+  self.__index = self
+  return setmetatable(newObj, self)
+end
+
+----------------------------------------------------
+-- 4. Modules.
+----------------------------------------------------
+
+
+--[[ I'm commenting out this section so the rest of
+--   this script remains runnable.
+-- Suppose the file mod.lua looks like this:
+local M = {}
+
+local function sayMyName()
+  print('Hrunkner')
+end
+
+function M.sayHello()
+  print('Why hello there')
+  sayMyName()
+end
+
+return M
+
+-- Another file can use mod.lua's functionality:
+local mod = require('mod')  -- Run the file mod.lua.
+
+-- require is the standard way to include modules.
+-- require acts like:     (if not cached; see below)
+local mod = (function ()
+  <contents of mod.lua>
+end)()
+-- It's like mod.lua is a function body, so that
+-- locals inside mod.lua are invisible outside it.
+
+-- This works because mod here = M in mod.lua:
+mod.sayHello()  -- Says hello to Hrunkner.
+
+-- This is wrong; sayMyName only exists in mod.lua:
+mod.sayMyName()  -- error
+
+-- require's return values are cached so a file is
+-- run at most once, even when require'd many times.
+
+-- Suppose mod2.lua contains "print('Hi!')".
+local a = require('mod2')  -- Prints Hi!
+local b = require('mod2')  -- Doesn't print; a=b.
+
+-- dofile is like require without caching:
+dofile('mod2.lua')  --> Hi!
+dofile('mod2.lua')  --> Hi! (runs it again)
+
+-- loadfile loads a lua file but doesn't run it yet.
+f = loadfile('mod2.lua')  -- Call f() to run it.
+
+-- loadstring is loadfile for strings.
+g = loadstring('print(343)')  -- Returns a function.
+g()  -- Prints out 343; nothing printed before now.
+
+--]]
+
+----------------------------------------------------
+-- 5. References.
+----------------------------------------------------
+
+--[[
+
+It might be helpful to check out the Lua short
+reference on lua-users.org.
+
+The main topics not covered are standard libraries:
+ * string library
+ * table library
+ * math library
+ * io library
+ * os library
+
+Copyright: modified from http://learnxinyminutes.com/
+
+Have fun with NPL/Lua!
+
+--]]
+
 
 ~~~
