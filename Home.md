@@ -8,6 +8,7 @@ NPL or Neural Parallel Language is an open source, high-performance, scripting l
  * [[Projects written in NPL|projects]]
 * [[Getting Started|GettingStarted]]
  * [[Tutorial: HelloWorld|TutorialHelloWorld]]
+ * [[NPL Code Wiki|NPLCodeWiki]]
 * [[Basic Concepts|BasicConcept]]
  * [[bootstrapper]]: program entry point
  * [[Activation file|ActivationFile]]
