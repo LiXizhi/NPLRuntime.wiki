@@ -1,7 +1,7 @@
 Getting Started with NPL
 ----------------------------
 
-The syntax of NPL is 100% compatible with lua. If you are unfamiliar with lua, the first and only book you need is 
+The syntax of NPL is 100% compatible with lua. If you are unfamiliar with lua, the only book you need is 
 > Book: [Programming in Lua](http://www.lua.org/pil/contents.html)
 
 ## NPL/Lua Syntax in 15 minutes
@@ -332,7 +332,15 @@ end
 -- Have fun with NPL/Lua!
 ~~~
 
+## How To Practice
+We have developed NPL Code Wiki to help you learn and practice NPL. 
+To launch NPL Code Wiki, you need to 
+* install [Paracraft](www.paracraft.cn) 
+* create an empty world or load online world like [this one (HourOfCode)](https://github.com/LiXizhi/HourOfCode/wiki)
+* press F11 to launch [[NPL Code Wiki|NPLCodeWiki]].
 
+You can then enter any NPL code in the console. See below:
 
+![nplconsole](https://cloud.githubusercontent.com/assets/94537/13699921/8e9b88b6-e7b8-11e5-8558-a310642919e9.png)
 
 
