@@ -4,6 +4,7 @@
  * [[Projects written in NPL|projects]]
 * [[Getting Started|GettingStarted]]
  * [[Tutorial: HelloWorld|TutorialHelloWorld]]
+ * [[NPL Code Wiki|NPLCodeWiki]]
 * [[Basic Concepts|BasicConcept]]
  * [[bootstrapper]]
  * [[Activation file|ActivationFile]]
