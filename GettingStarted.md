@@ -335,7 +335,7 @@ end
 ## How To Practice
 We have developed NPL Code Wiki to help you learn and practice NPL. 
 To launch NPL Code Wiki, you need to 
-* install [Paracraft](www.paracraft.cn) 
+* install [Paracraft](http://www.paracraft.cn) 
 * create an empty world or load online world like [this one (HourOfCode)](https://github.com/LiXizhi/HourOfCode/wiki)
 * press F11 to launch [[NPL Code Wiki|NPLCodeWiki]].
 
@@ -343,4 +343,9 @@ You can then enter any NPL code in the console. See below:
 
 ![nplconsole](https://cloud.githubusercontent.com/assets/94537/13699921/8e9b88b6-e7b8-11e5-8558-a310642919e9.png)
 
-
+## Advanced Language Features
+Lua/NPL is easy to learn, but hard to master. Pay attention to following concepts. 
+* Lua string is immutable, so comparing two strings is as fast as comparing two pointers.
+* Lua has lexical scoping, use it to accelerate your code by exposing frequently used objects as local variables in its upper lexical scope. 
+* Always use local variables. 
+* NPL recommends object oriented programming, one can implement all C++ class features with lua tables, like class inheritance and virtual functions, etc. 
