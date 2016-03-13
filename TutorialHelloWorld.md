@@ -36,7 +36,11 @@ The content of `helloworld.lua` is like this:
 print("hello world");
 ~~~
 
-> If `npl` command is not found, make sure `./NPLRuntime/win/bin` is added to your search %path%; or you can simply use the full path `_YourSDKPath_/NPLRuntime/win/bin/npl helloworld.lua` to run your script.
+> If `npl` command is not found, make sure `./NPLRuntime/win/bin` is added to your search %path%; or you can simply use the full path to run your script (see below).
+
+```
+__YourSDKPath__/NPLRuntime/win/bin/npl helloworld.lua
+```
 
 ## Behind the Scenes
 ParacraftSDK's `redist` folder contains an installer of [Paracraft](http://www.paracraft.cn). 
