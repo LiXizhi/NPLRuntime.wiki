@@ -23,3 +23,12 @@ Alternatively, you can start it via following code. Press `F12` in any world in 
 NPL.load("(gl)script/apps/WebServer/WebServer.lua");
 WebServer:Start("script/apps/WebServer/admin");
 ```
+## Object Inspector
+Click `Menu::View::ObjectInspect` to open `object inspector`. Here you can view and edit all objects in NPL Runtime.
+
+![nplcodewikiobjectinspector](https://cloud.githubusercontent.com/assets/94537/13727921/f45f0af4-e940-11e5-8bea-99486cc686a1.png)
+
+Once you edited a property, a command string is generated on top of the property window. The command string is equivalent to your last operation. In above image, the command string to change the window title is: 
+```
+/property -all WindowText Paracraft
+```
