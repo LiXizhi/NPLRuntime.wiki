@@ -6,7 +6,7 @@ This tutorial demonstrates
 * write a program that output hello world
 * explains the basic concept behind the scene
 
-This article is an aggregates of information you will find in this wiki guide. Skip this tutorial, if you have already read all related pages.
+> This article is an aggregates of information you will find in this wiki guide. Skip this tutorial, if you have already read all related pages.
 
 ## Setup Development Environment
 For more information, see [[Install Guide|InstallGuide]].
@@ -18,7 +18,7 @@ git clone https://github.com/LiXizhi/ParaCraftSDK.git
 ```
 * Make sure you have updated to the latest version, by running `./redist/paracraft.exe` at least once
 * Run `./NPLRuntime/install.bat`
-   * The NPL Runtime will be copied to ./NPLRuntime/win/bin
+   * The NPL Runtime will be copied from `./redist` folder to `./NPLRuntime/win/bin`
    * The above path will be added to your %path% variable, so that you can run npl script from any folder.
 
 To write NPL code, we recommend using either or both of following editors (and plugins):
@@ -36,4 +36,26 @@ The content of `helloworld.lua` is like this:
 print("hello world");
 ~~~
 
-> If `npl` command is not found, make sure `./NPLRuntime/win/bin` in the install directory of ParacraftSDK is added to %path%. Or you can simply place your file under above directory and run from there.
+> If `npl` command is not found, make sure `./NPLRuntime/win/bin` is added to your search %path%; or you can simply use the full path `_YourSDKPath_/NPLRuntime/win/bin/npl helloworld.lua` to run your script.
+
+## Behind the Scenes
+ParacraftSDK's `redist` folder contains an installer of [Paracraft](http://www.paracraft.cn). 
+Running `Paracraft.exe` from redist directory will install the latest version of Paracraft, which ships with NPLRuntime. `./NPLRuntime/install.bat` copies only NPL runtime related files from redist folder to `./NPLRuntime/win/bin` and `./NPLRuntime/win/packages`
+
+`./NPLRuntime/win/packages` contains pre-compiled source code of NPL libraries. 
+
+To deploy your application, you need to deploy both `bin` and `packages` folders together with your own script and resource files, such as 
+
+```
+./bin/       :npl runtime 32bits 
+./bin64/     :npl runtime 64bits
+./packages/  :npl precompiled source code
+./script/    :your own script
+./           :the working (root) directory of your application
+```
+In NPL script, you can reference any file using path relative to the working directory. So you need to make sure you start your app from the root directory.
+
+## Further Readings
+[ParacraftSDK](https://github.com/LiXizhi/ParaCraftSDK) contains many example projects written in NPL. 
+* See [ParacraftSDK wiki](https://github.com/LiXizhi/ParaCraftSDK/wiki) site for more details.
+* See [[Source Code Overview | SourceCodeOverview]]
