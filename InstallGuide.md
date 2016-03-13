@@ -30,7 +30,7 @@ git clone https://github.com/LiXizhi/ParaCraftSDK.git
 ```
 * Make sure you have updated to the latest version, by running `./redist/paracraft.exe` at least once
 * Run `./NPLRuntime/install.bat`
-  * The NPL Runtime will be copied to `./NPLRuntime/win/bin`
+  * The NPL Runtime will be copied from `./redist` folder to `./NPLRuntime/win/bin`
   * The above path will be added to your `%path%` variable, so that you can run npl script from any folder. 
 
 ## Editors and Debuggers
