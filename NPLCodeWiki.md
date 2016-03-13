@@ -1,16 +1,16 @@
 NPL Code Wiki
 ==================
-NPL Code Wiki is a web site which can be served directly from your local computer with NPL Runtime. 
-It provides you with a way to communicate with NPL Runtime using your web browser. As its name implies, NPL code wiki allows you to view the server source code of each web page on the bottom. 
+NPL Code Wiki is a web site which can be served directly from your local computer using NPL Runtime. 
+It provides you a way to communicate with NPL Runtime via any web browser. 
 * NPL Code Wiki is designed to help people learn and practice NPL programming. 
-* It provides a way to inspect interval state of NPL runtime via HTTP protocol. 
-* Providing a interactive console to edit/debug NPL code at runtime.
+* It provides a way to inspect the internal states of NPL Runtime via HTTP protocol. 
+* Providing an interactive console to edit/debug NPL code at runtime.
 
 ## Start Code Wiki
 To launch NPL Code Wiki, you need to 
 * install [Paracraft](http://www.paracraft.cn) 
 * create an empty world
-* press F11 to launch [[NPL Code Wiki|NPLCodeWiki]].
+* press F11 to launch. NPL Code wiki will be opened using your default web browser.
 
 You can then enter any NPL code in the console. See below:
 
@@ -32,3 +32,18 @@ Once you edited a property, a command string is generated on top of the property
 ```
 /property -all WindowText Paracraft
 ```
+> The server-side NPL code that realized the `Object Inspector` page can be viewed by clicking the `view source` link on the bottom of the web page. This provides you a way to study the NPL implementation of whatever you see in NPL Code wiki web site. 
+
+## The Console Page
+Click `Menu::Tools::Console` to open `Console Window`. Here you can enter any NPL code or NPL web page code to be evalulated at runtime. 
+
+For example, enter following code and press `Run as Code` button:
+```
+print("hello world")
+``` 
+By default, text is output to `log.txt` file in the current working directory. 
+
+```
+alert("hello world")
+``` 
+The above code will display a message box, if code wiki is launched with Paracraft. 
