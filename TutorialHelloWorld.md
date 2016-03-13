@@ -35,8 +35,10 @@ The content of `helloworld.lua` is like this:
 ~~~lua
 print("hello world");
 ~~~
+You should see a file `./log.txt` in your current working directory, which contains the "hello world" text. 
 
 > If `npl` command is not found, make sure `./NPLRuntime/win/bin` is added to your search %path%; or you can simply use the full path to run your script (see below).
+
 
 ```
 __YourSDKPath__/NPLRuntime/win/bin/npl helloworld.lua
