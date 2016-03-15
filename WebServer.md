@@ -2,9 +2,166 @@ Web Server
 --------------------
 NPL Runtime provides a build-in framework for writing web server applications in a way similar to PHP. 
 
+Following is an example `helloworld.page` server page. 
+```asp
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+  <title>NPL server page test. </title>
+</head>
+<body>
+<p>
+	<?npl
+		echo "Hi, I'm a NPL script!";
+	?>
+</p>
+
+<?npl for i = 1, 5 do ?>
+	i = <?=i?> <br/>
+<?npl end ?>
+
+<p>
+	1.  <?npl echo 'if you want to serve NPL code in XHTML or XML documents, use these tags'; ?>
+</p>
+<p>
+	2.  <? echo 'this code is within short tags'; ?>
+    Code within these tags <?= 'some text' ?> is a shortcut for this code <? echo 'some text' ?>
+</p>
+<p>
+	3.  <% echo 'You may optionally use ASP-style tags'; %>
+</p>
+
+<% nplinfo(); %>
+
+<% print("<p>filename: %s, dirname: %s</p>", __FILE__, dirname(__FILE__)); %>
+
+<%
+some_global_var = "this is global variable";
+
+-- include file in same directory
+include("test_include.page");
+-- include file relative to web root directory. however this will not print, because we use include_once, and the file is already included before.
+include_once("/test_include.page");
+-- include file using disk file path
+local result = include(dirname(__FILE__).."test_include.page");
+
+-- we can also get the result from included file
+echo(result);
+%>
+
+</body>
+</html>
+
+<% 
+--assert(false, "uncomment to test runtime error");
+
+function test_exit()
+	exit(); 
+end
+test_exit();
+assert(false, "can not reach here");
+%>
+```
+
 
 ### Web Server Source Code
  * [script/apps/WebServer](https://github.com/LiXizhi/ParaCraftSDK/tree/master/src/script/apps/WebServer): implementation of a web server (like Apache) in NPL. 
  * [script/apps/WebServer/WebServer.lua](https://github.com/LiXizhi/ParaCraftSDK/tree/master/src/script/apps/WebServer/WebServer.lua): entry file
  * [script/apps/WebServer/admin](https://github.com/LiXizhi/ParaCraftSDK/tree/master/src/script/apps/WebServer/admin): A php-like web site framework in NPL
 
+
+## Introduction
+The NPL web server implementation uses NPL's own messaging system, and is written in pure NPL scripts without any external dependencies. 
+
+## Website Examples
+   - `script/apps/WebServer/admin` is a NPL based web site framework similar to the famous `WordPress.org`. It is recommended that you xcopy all files in it to your own web root directory and work from there. 
+   - `script/apps/WebServer/test` is a test site, where you can see the test code. 
+
+## starting a web server programmatically
+Starting from a web root directory
+```lua
+	NPL.load("(gl)script/apps/WebServer/WebServer.lua");
+	WebServer:Start("script/apps/WebServer/test");
+```
+
+There can be a `webserver.config.xml` file in the web root directory. see below.
+if no config file is found, `default.webserver.config.xml` is used, which will serve *.lua, *.page, and all static files in the root directory. 
+
+#### starting a web server from shell loop
+You can bootstrap a webserver using the buildin file, run following commmand:
+```
+npl bootstrapper="script/apps/WebServer/shell_loop_webserver.lua" config="script/apps/WebServer/test/webserver.config.xml"
+```
+  * config: can be omitted which defaults to `config/WebServer.config.xml` in current directory
+
+### Web Server configuration file
+More info, see `script/apps/WebServer/test/webserver.config.xml`
+```xml
+  <!--which HTTP ip and port this server listens to. -->
+  <servers>
+    <!-- currently only one server per thread is supported. In future we will support multiple. 
+    @param host: which ip port to listen to. if * it means all.
+    @thread_name: which NPL host_state_name (thread) this server runs on. if "" or omitted, it means the calling thread. 
+     one thread can only host one http server. 
+    -->
+    <server host="*" port="8080" host_state_name="">
+      <defaultHost rules_id="simple_rule"></defaultHost>
+      <virtualhosts>
+        <host name="www.sitename.com" rules_id="simple_rule"></host>
+      </virtualhosts>
+    </server>
+  </servers>
+
+  <!--rules used when starting a web server. Multiple rules with different id can be defined. --> 
+  <rules id="simple_rule">
+    <!--URI remapping example-->
+    <rule match="^[^%./]*/$" with="WebServer.redirecthandler" params='{"readme.txt"}'></rule>
+    <!--cgiluahandler example-->
+    <!--<rule match='{"%.lp$", "%.lp/.*$", "%.lua$", "%.lua/.*$" }' with="WebServer.cgiluahandler.makeHandler" params='web/test'></rule>-->
+    <!--filehandler example, base dir is where the root file directory is. -->
+    <rule match="." with="WebServer.filehandler" params='{baseDir = "%CD%"}'></rule>
+  </rules>
+```
+
+Each server can have a default host and multiple virtual hosts.  Each host must be associated with a rule_id.
+The rule_id is looked up in the rules node, which contains multiple rules specifying how request url is mapped to their handlers. 
+Each rule contains three attributes: match, with and params. 
+   * "match" is a regular expresion string or a array table of reg strings like shown in above sample code. 
+   * "with" is a handler function which will be called when url matches "match". 
+More precisely, it is handler function maker, that returns the real handler function(request, response) end.
+When rules are compiled at startup time, these maker functions are called just once to generate the actual handler function. 
+   * "params" is an optional string or table that will be passed to the handler maker function to generate the real handler function.
+
+The rules are applied in sequential order as they appeared in the config file. 
+So they are usually defined in the order of redirectors, dynamic scripts, file handlers. 
+
+## Handler Makers
+Some common handlers are implemented in `common_handlers.lua`. Some of the most important ones are listed below
+
+## WebServer.redirecthandler
+It is the url redirect handler. it generate a handler that replaces "match" with "params"
+```xml
+	<rule match="^[^%./]*/$" with="WebServer.redirecthandler" params='{"readme.txt"}'></rule>
+```
+The above will redirect `http://localhost:8080/` to `http://localhost:8080/readme.txt`.
+
+## WebServer.filehandler  
+It generate a handler that serves files in the directory specified in "params" or "params.baseDir".
+```xml
+	<rule match="." with="WebServer.filehandler" params='{baseDir = "script/apps/WebServer"}'></rule>
+	alternatively:
+	<rule match="." with="WebServer.filehandler" params='script/apps/WebServer'></rule>
+```
+The above will map `http://localhost:8080/readme.txt` to the disk file `script/apps/WebServer/readme.txt`
+
+## WebServer.npl_script_handler 
+Currently it is the same as WebServer.makeGenericHandler. 
+In future we will support remote handlers that runs in another thread asynchrounously. 
+So it is recommended for user to use this function instead of WebServer.makeGenericHandler
+serving request using npl files to generate dynamic response. This is very useful for REST-like web service in XML or json format. 
+```xml
+	<rule match="%.lua$" with="WebServer.npl_script_handler" params='script/apps/WebServer/test'></rule>
+	alternatively:
+	<rule match="%.lua$" with="WebServer.npl_script_handler" params='{docroot="script/apps/WebServer/test"}'></rule>
+```
+The above will map `http://localhost:8080/helloworld.lua` to the script file `script/apps/WebServer/test/helloworld.lua`
