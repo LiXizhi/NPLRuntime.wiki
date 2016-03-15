@@ -63,6 +63,18 @@ assert(false, "can not reach here");
 %>
 ```
 
+Content of `test_include.page` referenced in above server page is:
+```php
+<?npl
+
+echo("<p>this is from included file: "..(some_global_var or "").."</p>");
+
+-- can also has return value. 
+return "<p>from test_include.page</p>";
+```
+
+***
+
 The output of above server page, when viewed in a web browser, such as `http://localhost:8099/helloworld.lua` is 
 ```html
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
