@@ -63,6 +63,46 @@ assert(false, "can not reach here");
 %>
 ```
 
+The output of above server page, when viewed in a web browser, such as `http://localhost:8099/helloworld.lua` is 
+```html
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+  <title>NPL server page test. </title>
+</head>
+<body>
+<p>
+	Hi, I'm a NPL script!</p>
+
+	i = 1 <br/>
+	i = 2 <br/>
+	i = 3 <br/>
+	i = 4 <br/>
+	i = 5 <br/>
+<p>
+	1.  if you want to serve NPL code in XHTML or XML documents, use these tags</p>
+<p>
+	2.  this code is within short tags    Code within these tags some text is a shortcut for this code some text</p>
+<p>
+	3.  You may optionally use ASP-style tags</p>
+
+<p>NPL web server v1.0</p><p>site url: http://localhost:8099/</p><p>your ip: 127.0.0.1</p><p>{
+<br/>["Host"]="localhost:8099",
+<br/>["rcode"]=0,
+<br/>["Connection"]="keep-alive",
+<br/>["Accept"]="text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+<br/>["Accept-Encoding"]="gzip, deflate, sdch",
+<br/>["method"]="GET",
+<br/>["body"]="",
+<br/>["tid"]="~1",
+<br/>["url"]="/helloworld.page",
+<br/>["User-Agent"]="Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/48.0.2564.116 Safari/537.36",
+<br/>["Upgrade-Insecure-Requests"]="1",
+<br/>["Accept-Language"]="en-US,en;q=0.8",
+<br/>}
+<br/></p><p>filename: script/apps/WebServer/test/helloworld.page, dirname: script/apps/WebServer/test/</p><p>this is from included file: this is global variable</p><p>this is from included file: this is global variable</p><p>from test_include.page</p></body>
+</html>
+```
 
 ### Web Server Source Code
  * [script/apps/WebServer](https://github.com/LiXizhi/ParaCraftSDK/tree/master/src/script/apps/WebServer): implementation of a web server (like Apache) in NPL. 
@@ -78,11 +118,12 @@ The NPL web server implementation uses NPL's own messaging system, and is writte
    - `script/apps/WebServer/test` is a test site, where you can see the test code. 
 
 ## starting a web server programmatically
-Starting from a web root directory
+Starting server from a web root directory:
 ```lua
 	NPL.load("(gl)script/apps/WebServer/WebServer.lua");
-	WebServer:Start("script/apps/WebServer/test");
+	WebServer:Start("script/apps/WebServer/test", "0.0.0.0", 8099);
 ```
+Open `http://localhost:8099/helloworld.lua` in your web browser to test. See `log.txt` for details.
 
 There can be a `webserver.config.xml` file in the web root directory. see below.
 if no config file is found, `default.webserver.config.xml` is used, which will serve *.lua, *.page, and all static files in the root directory. 
