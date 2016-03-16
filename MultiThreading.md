@@ -10,7 +10,7 @@ NPL.activate("(A)helloworld.lua", {});
 
 To activate the script in a remote computer `B`'s `C` thread, one can use
 ```
-NPL.activate("B:(C)helloworld.lua", {});
+NPL.activate("(C)B:helloworld.lua", {});
 ```
 
 For more information, please see [[file activation|ActivationFile]]
