@@ -1,8 +1,7 @@
 Multi-Threading
 ----------------------
 In NPL, multi-threading is handled in the same way as networking communication. 
-In other words, scripting in other local thread, is virtually the same as script running on another computer. 
-You communicate with remote script with the `NPL.activate` in the same way for both threads and remote computers. The only difference is that the target script name is different. 
+In other words, activating scripts in other local threads is virtually the same as calling scripts running on another computer. You simply communicate with remote script file with the `NPL.activate` in the same way for both local threads and remote computers. The only difference is that the target script url is different. 
 
 For example, to activate a script on local thread `A`, one can use 
 ```
