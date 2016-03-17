@@ -12,7 +12,7 @@
  * [[MultiThreading]]
  * [[Object oriented programming|ObjectOriented]]
  * [[common library|commonlib]]
- * [[Deploy your app|Deployment]]
+ * [[Deploy your app|DeployGuide]]
 * [[C/C++ NPL Runtime API|NPLRuntimeAPI]]
  * [[Core API|CoreAPI]]
  * [[Attribute System|AttributeSystem]]
