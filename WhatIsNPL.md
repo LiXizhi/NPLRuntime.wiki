@@ -69,7 +69,7 @@ Communication in NPL is the same as above. Each file can become a neuron file to
   * Cons: Performance is not comparable to C/C++; standard-alone client-side deployment is very big; syntax too strict for a scripting language. Some of them looks alien for C/C++ developers.
 * `Lua`:
   * `Pros`: NPL is 100% compatible with it. Really dynamic language, highly extensible by C/C++, and syntax is clear for C/C++ developers.
-  * `Cons`: Born as an embedded language, it does not have a standalone general-purpose runtime with native API support for complex client/server side programming. This is where NPL fits in. 
+  * `Cons`: Born as an embedded language, it does not have a standalone general-purpose runtime with native API support and rich libraries for complex client/server side programming. This is where NPL fits in. 
 
 
 ## References
