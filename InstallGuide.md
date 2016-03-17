@@ -9,7 +9,7 @@ It is very easy to install on windows. The win32 executable of NPL runtime is cu
 Follow the steps:
 * Download [ParacraftSDK](https://github.com/LiXizhi/ParaCraftSDK/archive/master.zip)
   * or you can clone it with following commands (you need [git](https://git-scm.com/) installed): 
-```
+```bash
 # clone repository
 git clone https://github.com/LiXizhi/ParaCraftSDK.git
 # Go into the repository
