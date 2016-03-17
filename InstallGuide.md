@@ -3,15 +3,37 @@ Install NPL Runtime
 You can redistribute NPLRuntime side-by-side with your scripts and resource files on windows/linux/iOS, etc.
 However, this section is only about installing NPL runtime to your development computer and setting up a recommended coding environment for NPL. 
 
+## Install on Windows
+It is very easy to install on windows. The win32 executable of NPL runtime is currently released with the ParacraftSDK.
+[Paracraft](http://www.paracraft.cn) is an IDE written completely in NPL. 
+Follow the steps:
+* Download [ParacraftSDK](https://github.com/LiXizhi/ParaCraftSDK/archive/master.zip)
+  * or you can clone it with following commands (you need [git](https://git-scm.com/) installed): 
+```
+# clone repository
+git clone https://github.com/LiXizhi/ParaCraftSDK.git
+# Go into the repository
+cd ParaCraftSDK
+# install paracraft
+redist\paracraft.exe
+# install NPLRuntime
+NPLRuntime\install.bat
+```
+ * `redist\paracraft.exe` will install the most recent version of `Paracraft` to  `./redist` folder
+   * if your failed to install, manually download from [Paracraft](http://www.paracraft.cn) and copy all files to `redist` folder.
+ * Inside `./NPLRuntime/install.bat`
+   * The NPL Runtime will be copied from `./redist` folder to `./NPLRuntime/win/bin`
+   * The above path will be added to your `%path%` variable, so that you can run npl script from any folder. 
+
 ## Install on Linux
-It is highly recommended to build NPL from source code with latest packages and build tools on your dev/deployment machine. 
+Under linux, it is highly recommended to build NPL from source code with latest packages and build tools on your dev/deployment machine. 
 * Download [NPLRuntime source code](https://github.com/LiXizhi/NPLRuntime), or clone it by running:
 ```
 git clone https://github.com/LiXizhi/NPLRuntime.git
 ```
 * Install third-party packages and latest build tools. 
   * see [.travis.yml](https://github.com/LiXizhi/NPLRuntime/blob/master/.travis.yml) or our [build output](https://travis-ci.org/LiXizhi/NPLRuntime) for reference (on debian/ubuntu). 
-* Run [./build_linux.sh](https://github.com/LiXizhi/NPLRuntime/blob/master/build_linux.sh) from the root directory. It takes about 20 minutes. 
+* Run [./build_linux.sh](https://github.com/LiXizhi/NPLRuntime/blob/master/build_linux.sh) from the root directory. Be patient to wait for build to complete. 
 ```
 ./build_linux.sh
 ```
@@ -20,18 +42,6 @@ git clone https://github.com/LiXizhi/NPLRuntime.git
   
 * The final executable is in `./ParaWorld/bin64/` directory. A symbolic link to the executable is created in `/usr/local/bin/npl`, so that you can run NPL script from anywhere.
 
-## Install on Windows
-It is much easier to install on windows. The win32 executable of NPL runtime is currently released with the ParacraftSDK. 
-Follow the steps:
-* Download [ParacraftSDK](https://github.com/LiXizhi/ParaCraftSDK/archive/master.zip)
-  * or you can clone it by running: 
-```
-git clone https://github.com/LiXizhi/ParaCraftSDK.git
-```
-* Make sure you have updated to the latest version, by running `./redist/paracraft.exe` at least once
-* Run `./NPLRuntime/install.bat`
-  * The NPL Runtime will be copied from `./redist` folder to `./NPLRuntime/win/bin`
-  * The above path will be added to your `%path%` variable, so that you can run npl script from any folder. 
 
 ## Editors and Debuggers
 You can use your preferred editors that support lua syntax highlighting. It is highly recommended that you install NPL Runtime on windows, and use following editors:
