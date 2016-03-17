@@ -1,5 +1,5 @@
-What is NPL?
-------------------
+# What is NPL?
+
 NPL is short for neural parallel language.  
 * NPL is an open source collection of libraries based on C/C++ and [Lua](http://www.lua.org/).
 * NPL provides essential functionality for building `3D/2D/Server` applications.
@@ -54,7 +54,25 @@ Although we are still unclear about our brain's exact computational model, howev
  * Data flows from one neuron to another: it is asynchronously, single-direction and without callback.
 Communication in NPL is the same as above. Each file can become a neuron file to receive messages from other neuron files. They communicate asynchronously without callback. As a result, no lock is required because there is no shared data; making it both simple and fast to write and test distributed algorithms and deploy software in heterogeneous environment. 
 
-### References
+### Compare NPL With Other Languages
+* `C/C++`: 
+  * Pros: They are actually the only popular cross-platform language. NPL Runtime is also written in C++. 
+  * Cons: But you really need a more flexible scripting language which are dynamically compiled and easier to use.
+* `Mono C#`, `Java`: 
+  * Pros: Suitable for server side or heavy client. Rich libraries. 
+  * Cons: Deployment on windows platform is big. Writing C++ plugins is hard, calling into C++ function is usually slow. Language is strong typed, not really dynamic. 
+* `Node.js`, `Electron`: 
+  * Pros: Suitable for server side or heavy client. HTML5/javascript is popular. 
+  * Cons: Deployment on the client-side is very big. writing C++ plugins is very hard. 
+* `Python`, `Ruby`, `ActionScript` and many others:
+  * Pros: Popular and modular
+  * Cons: Performance is not comparable to C/C++; standard-alone client-side deployment is very big; syntax too strict for a scripting language. Some of them looks alien for C/C++ developers.
+* `Lua`:
+  * `Pros`: NPL is 100% compatible with it. Really dynamic language, highly extensible by C/C++, and syntax is clear for C/C++ developers.
+  * `Cons`: Born as an embedded language, it does not have a standalone general-purpose runtime with native API support for complex client/server side programming. This is where NPL fits in. 
+
+
+## References
 Click the links, if you like to read the old history:
 * [NPL prototype doc in 2005](https://github.com/LiXizhi/lixizhi.github.io/blob/master/downloads/2.0.ParaEngine.and.NPL.doc)
 * [A thesis on NPL/ParaEngine in 2005](https://github.com/LiXizhi/lixizhi.github.io/blob/master/downloads/DisGameEngineThesis.pdf) 
