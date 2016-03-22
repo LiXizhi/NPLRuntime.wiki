@@ -119,7 +119,7 @@ The output of above server page, when viewed in a web browser, such as `http://l
 ### Web Server Source Code
  * [script/apps/WebServer](https://github.com/LiXizhi/ParaCraftSDK/tree/master/src/script/apps/WebServer): implementation of a web server (like Apache) in NPL. 
  * [script/apps/WebServer/WebServer.lua](https://github.com/LiXizhi/ParaCraftSDK/tree/master/src/script/apps/WebServer/WebServer.lua): entry file
- * [script/apps/WebServer/admin](https://github.com/LiXizhi/ParaCraftSDK/tree/master/src/script/apps/WebServer/admin): A php-like web site framework in NPL
+ * [script/apps/WebServer/admin](https://github.com/LiXizhi/ParaCraftSDK/tree/master/src/script/apps/WebServer/admin): A php-like web site framework in NPL. See [[AdminSiteFramework]] for details
 
 
 ## Introduction
@@ -130,7 +130,7 @@ See below:
 ![npllanguageservice_page](https://cloud.githubusercontent.com/assets/94537/13956032/eaf41412-f081-11e5-92dd-0ccd2e091bd1.png)
 
 ## Website Examples
-   - `script/apps/WebServer/admin` is a NPL based web site framework similar to the famous `WordPress.org`. It is recommended that you xcopy all files in it to your own web root directory and work from there. 
+   - `script/apps/WebServer/admin` is a NPL based web site framework similar to the famous `WordPress.org`. It is recommended that you xcopy all files in it to your own web root directory and work from there. See [[AdminSiteFramework]] for details.
    - `script/apps/WebServer/test` is a test site, where you can see the test code. 
 
 ## starting a web server programmatically
