@@ -125,6 +125,10 @@ The output of above server page, when viewed in a web browser, such as `http://l
 ## Introduction
 The NPL web server implementation uses NPL's own messaging system, and is written in pure NPL scripts without any external dependencies. It allows you to create web site built with NPL Runtime on the back-end and `JavaScript/HTML5` on the client.
 
+`NPL language service` plugins for visual studio (community edition is free) provides a good coding environment. 
+See below:
+![npllanguageservice_page](https://cloud.githubusercontent.com/assets/94537/13956032/eaf41412-f081-11e5-92dd-0ccd2e091bd1.png)
+
 ## Website Examples
    - `script/apps/WebServer/admin` is a NPL based web site framework similar to the famous `WordPress.org`. It is recommended that you xcopy all files in it to your own web root directory and work from there. 
    - `script/apps/WebServer/test` is a test site, where you can see the test code. 
