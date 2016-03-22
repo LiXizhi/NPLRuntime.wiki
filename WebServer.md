@@ -1,4 +1,4 @@
-Web Server 
+NPL Web Server 
 --------------------
 NPL Runtime provides a build-in framework for writing web server applications in a way similar to PHP. 
 
@@ -123,7 +123,7 @@ The output of above server page, when viewed in a web browser, such as `http://l
 
 
 ## Introduction
-The NPL web server implementation uses NPL's own messaging system, and is written in pure NPL scripts without any external dependencies. 
+The NPL web server implementation uses NPL's own messaging system, and is written in pure NPL scripts without any external dependencies. It allows you to create web site built with NPL Runtime on the back-end and `JavaScript/HTML5` on the client.
 
 ## Website Examples
    - `script/apps/WebServer/admin` is a NPL based web site framework similar to the famous `WordPress.org`. It is recommended that you xcopy all files in it to your own web root directory and work from there. 
