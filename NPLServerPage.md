@@ -27,7 +27,7 @@ When a HTTP request come and redirected to NPL page handler, a special sandbox e
 However, the sandbox environment also have read/write access to the global per-thread NPL runtime environment, where all NPL classes are loaded. 
 
 #### `NPL.load` vs `include`
-In a page file, one can call `NPL.load` to load a given NPL class, such as `mysql.lua`; or one can also use the page command `include` to load another page file into sandbox environment. The difference is that classes loaded by `NPL.load` will be loaded only once per thread; where `include` will be loaded for every HTTP request handled by a worker thread. Moreover, NPL web server will monitor file changes for all page files and recompile them when modified by a developer;  for files with `NPL.load`, you need to restart your server, or use special code to reload it. 
+In a page file, one can call `NPL.load` to load a given NPL class, such as `mysql.lua`; or one can also use the page command `include` to load another page file into sandbox environment. The difference is that classes loaded by `NPL.load` will be loaded only once per thread; where `include` will be loaded for every HTTP request handled by its worker thread. Moreover, NPL web server will monitor file changes for all page files and recompile them when modified by a developer;  for files with `NPL.load`, you need to restart your server, or use special code to reload it. 
 
 ## Page Commands
 The following commands can only be called from inside an NPL page file. They are shortcut to long commands. 
