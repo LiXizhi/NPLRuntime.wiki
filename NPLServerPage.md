@@ -11,7 +11,7 @@ For example
 <?npl  end ?>
 </body></html>
 ```
-Above server page will be first processed into following NPL page script
+Above server page will be pre-processed into following NPL page script, and cached for subsequent requests.
 ```lua
 echo ("<html><body>");
 for i=1,5 do
