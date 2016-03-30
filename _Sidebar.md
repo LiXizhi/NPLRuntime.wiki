@@ -37,9 +37,10 @@
  * [[Terrain Engine|TerrainEngine]]
  * [[Block Engine|BlockEngine]]
 * [[Web Server|WebServer]]
- * [[Web Server Setup|WebServerSetup]]
  * [[NPL Server Page|NPLServerPage]]
  * [[Admin Site Framework|AdminSiteFramework]]
+ * [[Using MySql|UsingMySql]]
+
 * [[Resources]]
  * [NPL Reference](https://codedocs.xyz/LiXizhi/NPLRuntime/)
  * [ParaEngine Book](http://lixizhi.github.io/downloads/DisGameEngineVol1_review.pdf)
