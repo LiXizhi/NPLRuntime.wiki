@@ -1,6 +1,8 @@
 ## Using MySql Client
 
-Before you can use mysql, you must manually install the mysql client connector plugin.
+### Install Guide
+* On linux platform, mysql client is by default installed when you build NPLRuntime from source code. You should find a `libluasql.so` in NPL runtime directory.
+* On windows platform, you must manually install the mysql client connector plugin.
 > [[https://github.com/LiXizhi/luasql]]
 
 Once installed, you can use it like below:
