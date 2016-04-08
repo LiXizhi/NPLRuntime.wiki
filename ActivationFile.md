@@ -49,13 +49,14 @@ NPL.AddPublicFile(filename, id);
 * "0.0.0.0" means all IP addresses, one can also use "127.0.0.1", "localhost" or whatever IP addresses. 
 * 8080: is the port number. Pick any one you like.
 
-The second parameter to `NPL.AddPublicFile` is an integer, which is transmit on behalf of the long filename to save bandwidth. So it must be unique if you add multiple public files. 
+The second parameter to `NPL.AddPublicFile` is an integer, which is transmitted on behalf of the long filename to save bandwidth. So it must be unique if you add multiple public files. 
+
+> Please note, that file name must be relative to working directory. such as `NPL.AddPublicFile("script/test/test.lua", 1)`. Absolute path is not supported at the moment.
 
 ## Trusted Connections and NID
 In the receiver's activate function, it can assign any name or `nid` to incoming connection's NPL runtime. 
 
-
-## Example
+## HelloWorld Example
 Now, here comes a more complicated helloworld. It turns an ordinary `helloworld.lua` file into a neuron file, by associating an `activate` function with it. The file is then callable from any NPL thread or remote computer by its NPL address(url). 
 ~~~lua
 local function activate()
@@ -66,3 +67,127 @@ local function activate()
 end
 NPL.this(activate);
 ~~~
+
+## Simple Web Server Example
+NPL uses a HTTP-compatible protocol, so it is possible to handle standard HTTP request using the same NPL server. 
+When NPL runtime receives a HTTP request message, it will send it to a publicly visible file with id `-10`. 
+So we can create a simple HTTP web server with just a number of lines, like below:
+
+filename: `main.lua`
+```lua
+NPL.load("(gl)script/ide/commonlib.lua");
+
+local function StartWebServer()
+	local host = "127.0.0.1";
+	local port = "8099";
+	-- tell NPL runtime to route all HTTP message to the public neuron file `http_server.lua`
+	NPL.AddPublicFile("source/SimpleWebServer/http_server.lua", -10);
+	NPL.StartNetServer(host, port);
+	LOG.std(nil, "system", "WebServer", "NPL Server started on ip:port %s %s", host, port);
+end
+StartWebServer();
+
+local function activate()
+end
+NPL.this(activate);
+```
+
+filename: `http_server.lua`
+```lua
+NPL.load("(gl)script/ide/Json.lua");
+NPL.load("(gl)script/ide/LuaXML.lua");
+
+local tostring = tostring;
+local type = type;
+
+local npl_http = commonlib.gettable("MyCompany.Samples.npl_http");
+
+-- whether to dump all incoming stream;
+npl_http.dump_stream = false;
+
+-- keep statistics
+local stats = {
+	request_received = 0,
+}
+
+local default_msg = "HTTP/1.1 200 OK\r\nContent-Length: 31\r\nContent-Type: text/html\r\n\r\n<html><body>hello</body></html>";
+
+local status_strings = {
+	ok ="HTTP/1.1 200 OK\r\n",
+	created ="HTTP/1.1 201 Created\r\n",
+	accepted ="HTTP/1.1 202 Accepted\r\n",
+	no_content = "HTTP/1.1 204 No Content\r\n",
+	multiple_choices = "HTTP/1.1 300 Multiple Choices\r\n",
+	moved_permanently = "HTTP/1.1 301 Moved Permanently\r\n",
+	moved_temporarily = "HTTP/1.1 302 Moved Temporarily\r\n",
+	not_modified = "HTTP/1.1 304 Not Modified\r\n",
+	bad_request = "HTTP/1.1 400 Bad Request\r\n",
+	unauthorized = "HTTP/1.1 401 Unauthorized\r\n",
+	forbidden = "HTTP/1.1 403 Forbidden\r\n",
+	not_found = "HTTP/1.1 404 Not Found\r\n",
+	internal_server_error = "HTTP/1.1 500 Internal Server Error\r\n",
+	not_implemented = "HTTP/1.1 501 Not Implemented\r\n",
+	bad_gateway = "HTTP/1.1 502 Bad Gateway\r\n",
+	service_unavailable = "HTTP/1.1 503 Service Unavailable\r\n",
+};
+npl_http.status_strings = status_strings;
+
+-- make an HTML response
+-- @param return_code: nil if default to "ok"(200)
+function npl_http.make_html_response(nid, html, return_code, headers)
+	if(type(html) == "table") then
+		html = commonlib.Lua2XmlString(html);
+	end
+	npl_http.make_response(nid, html, return_code, headers);
+end
+
+-- make a json response
+-- @param return_code: nil if default to "ok"(200)
+function npl_http.make_json_response(nid, json, return_code, headers)
+	if(type(html) == "table") then
+		json = commonlib.Json.Encode(json)
+	end
+	npl_http.make_response(nid, json, return_code, headers);
+end
+
+-- make a string response
+-- @param return_code: nil if default to "ok"(200)
+-- @param body: must be string
+-- @return true if send. 
+function npl_http.make_response(nid, body, return_code, headers)
+	if(type(body) == "string" and nid) then
+		local out = {};
+		out[#out+1] = status_strings[return_code or "ok"] or return_code["not_found"];
+		if(body~="") then
+			out[#out+1] = format("Content-Length: %d\r\n", #body);
+		end
+		if(headers) then
+			local name, value;
+			for name, value in pairs(headers) do
+				if(name ~= "Content-Length") then
+					out[#out+1] = format("%s: %s\r\n", name, value);
+				end
+			end
+		end
+		out[#out+1] = "\r\n";
+		out[#out+1] = body;
+
+		-- if file name is "http",  the message body is raw http stream
+		return NPL.activate(format("%s:http", nid), table.concat(out));
+	end
+end
+
+
+local function activate()
+	stats.request_received = stats.request_received + 1;
+	local msg=msg;
+	local nid = msg.tid or msg.nid;
+	if(npl_http.dump_stream) then
+		log("HTTP:"); echo(msg);
+	end
+	npl_http.make_response(nid, format("<html><body>hello world. req: %d. input is %s</body></html>", stats.request_received, commonlib.serialize_compact(msg)));
+end
+NPL.this(activate)
+```
+
+For a full-fledged build-in HTTP server framework in NPL, please see [[WebServer]]
