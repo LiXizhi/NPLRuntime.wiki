@@ -54,7 +54,7 @@ The second parameter to `NPL.AddPublicFile` is an integer, which is transmitted 
 > Please note, that file name must be relative to working directory. such as `NPL.AddPublicFile("script/test/test.lua", 1)`. Absolute path is not supported at the moment.
 
 ## Activating remote file
-Once a server NPL runtime exposes a public file, other client NPL runtime can activate it with the `NPL.activate` function. Please note that, an NPL runtime can be both server and client. The one who started the connection is usually called server. Pure client do not need to call `NPL.StartNetServer` in order to activate the server. 
+Once a server NPL runtime exposes a public file, other client NPL runtime can activate it with the `NPL.activate` function. Please note that, an NPL runtime can be both server and client. The one who started the connection is usually called server. Pure client must also call `NPL.StartNetServer` in order to activate the server. But it can specify `port="0"` to indicate that it will not listen for incoming connections.
 
 However, on the client, we need to assign a local name to the remote server using the `NPL.AddNPLRuntimeAddress`, so that we can refer to this server by name in all subsequent `NPL.activate` call. 
 
@@ -67,6 +67,95 @@ Usually we do this during initialization time only once. After that we can activ
 NPL.activate("server1:helloworld.lua", {})
 ```
 Please note the name specified by `nid` is arbitrary and used only on the client computer to refer to a computer. In other words, different clients can name the same remote computer differently. 
+
+### Example Client/Server app
+To run the example, call following. 
+
+```lua
+npl "script/test/network/SimpleClientServer.lua" server="true"
+npl "script/test/network/SimpleClientServer.lua" client="true"
+```
+
+The source code of this demo is also included in `ParaCraftSDK/examples` folder.
+
+filename: `script/test/network/SimpleClientServer.lua`
+
+```lua
+--[[
+Author: Li,Xizhi
+Date: 2009-6-29
+Desc: start one server, and at least one client. 
+-----------------------------------------------
+npl "script/test/network/SimpleClientServer.lua" server="true"
+npl "script/test/network/SimpleClientServer.lua" client="true"
+-----------------------------------------------
+]]
+NPL.load("(gl)script/ide/commonlib.lua"); -- many sub dependency included
+
+local nServerThreadCount = 2;
+local initialized;
+local isServerInstance = ParaEngine.GetAppCommandLineByParam("server","false") == "true";
+
+-- expose these files. client/server usually share the same public files
+local function AddPublicFiles()
+    NPL.AddPublicFile("script/test/network/SimpleClientServer.lua", 1);
+end
+
+-- NPL simple server
+local function InitServer()
+    AddPublicFiles();
+    
+    NPL.StartNetServer("127.0.0.1", "60001");
+	
+	for i=1, nServerThreadCount do
+		local rts_name = "worker"..i;
+		local worker = NPL.CreateRuntimeState(rts_name, 0);
+		worker:Start();
+	end
+    
+    LOG.std(nil, "info", "Server", "server is started with %d threads", nServerThreadCount);
+end
+
+-- NPL simple client
+local function InitClient()
+    AddPublicFiles();
+
+    -- since this is a pure client, no need to listen to any port. 
+	NPL.StartNetServer("0", "0");
+    
+	-- add the server address
+	NPL.AddNPLRuntimeAddress({host="127.0.0.1", port="60001", nid="simpleserver"})
+	
+    LOG.std(nil, "info", "Client", "started");
+    
+	-- activate a remote neuron file on each thread on the server
+	for i=1, nServerThreadCount do
+		local rts_name = "worker"..i;
+		while( NPL.activate(string.format("(%s)simpleserver:script/test/network/SimpleClientServer.lua", rts_name), 
+            {TestCase = "TP", data="from client"}) ~=0 ) do
+            -- if can not send message, try again.
+            echo("failed to send message");
+            ParaEngine.Sleep(1);
+        end
+	end
+end
+
+local function activate()
+    if(not initialized) then
+        initialized = true;
+        if(isServerInstance) then
+            InitServer();
+        else
+            InitClient();
+        end
+	elseif(msg and msg.TestCase) then
+    	LOG.std(nil, "info", "test", "%s got a message", isServerInstance and "server" or "client");
+		echo(msg);
+	end
+end
+NPL.this(activate);
+```
+The above server is actually multi-threaded, please see [[MultiThreading]] for details.
 
 ## Trusted Connections and NID
 In the receiver's activate function, it can assign any name or `nid` to incoming connection's NPL runtime. 
