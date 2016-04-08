@@ -53,11 +53,27 @@ The second parameter to `NPL.AddPublicFile` is an integer, which is transmitted 
 
 > Please note, that file name must be relative to working directory. such as `NPL.AddPublicFile("script/test/test.lua", 1)`. Absolute path is not supported at the moment.
 
+## Activating remote file
+Once a server NPL runtime exposes a public file, other client NPL runtime can activate it with the `NPL.activate` function. Please note that, an NPL runtime can be both server and client. The one who started the connection is usually called server. Pure client do not need to call `NPL.StartNetServer` in order to activate the server. 
+
+However, on the client, we need to assign a local name to the remote server using the `NPL.AddNPLRuntimeAddress`, so that we can refer to this server by name in all subsequent `NPL.activate` call. 
+
+```lua
+NPL.AddNPLRuntimeAddress({host = "127.0.0.1", port = "8099", nid = "server1"})
+```
+Usually we do this during initialization time only once. After that we can activate public files on the remote server like below:
+
+```lua
+NPL.activate("server1:helloworld.lua", {})
+```
+Please note the name specified by `nid` is arbitrary and used only on the client computer to refer to a computer. In other words, different clients can name the same remote computer differently. 
+
 ## Trusted Connections and NID
 In the receiver's activate function, it can assign any name or `nid` to incoming connection's NPL runtime. 
 
 ## HelloWorld Example
 Now, here comes a more complicated helloworld. It turns an ordinary `helloworld.lua` file into a neuron file, by associating an `activate` function with it. The file is then callable from any NPL thread or remote computer by its NPL address(url). 
+
 ~~~lua
 local function activate()
    if(msg) then
