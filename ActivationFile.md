@@ -157,6 +157,8 @@ NPL.this(activate);
 ```
 The above server is actually multi-threaded, please see [[MultiThreading]] for details.
 
+> The first time, `NPL.activate` calls a new remote server (with which we have not established TCP connection), the message is dropped and returned a non-zero value. `NPLExtension.lua` contains a number of helper functions to help you for sending a guaranteed message, such as `NPL.activate_with_timeout`.You need to include [[commonlib]] to use it.
+
 ## Trusted Connections and NID
 In the receiver's activate function, it can assign any name or `nid` to incoming connection's NPL runtime. 
 
