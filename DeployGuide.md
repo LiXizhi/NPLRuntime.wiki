@@ -19,8 +19,8 @@ NPL.CompileFiles("script/*.lua", nil, 100);
 
 ## Buddle Scripts in Zip files
 You can buddle your script and assets in zip files. 
-There are two kinds of zip files: one is the standard *.zip file, the other is called *.pkg file. 
-You can create *.pkg file from a standard zip file with the NPL runtime like below. `*.pkg` use a simple encription algorithm over the zip file.
+There are two kinds of zip files: one is the standard `*.zip` file, the other is called `*.pkg` file. 
+You can create `*.pkg` file from a standard zip file with the NPL runtime like below. `*.pkg` use a simple encription algorithm over the zip file.
 ```lua
 ParaAsset.GeneratePkgFile("main.zip", "main.pkg");
 ```
@@ -31,7 +31,7 @@ Please note that loading `pkg` file is very fast, it only copys the file into me
 
 A programmer can also programmatically load or unload any archive file using the NPL API like below.
 ```lua
-ParaAsset.OpenArchive("main_res.pkg", true);
+ParaAsset.OpenArchive("pluginABC.pkg", true);
 ```
 The second parameter is whether to use relative path.
 
