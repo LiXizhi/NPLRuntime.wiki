@@ -30,7 +30,7 @@ local function activate()
 end
 NPL.this(activate);
 ```
-* `msg` is passed in a global `msg` variable which is visible to all files, and the `msg` variable  will last until the the thread receive the next activation message.
+* `msg` is passed in a global `msg` variable which is visible to all files, and the `msg` variable  will last until the the thread receives the next activation message.
 * In NPL's C++ plugin, you need to define a `C` function. Please see ParacraftSDK's example folder for details.
 * In NPL's mono C# plugin, you simply define a class with a static `activate` function. Please see ParacraftSDK's example folder for details.
 
