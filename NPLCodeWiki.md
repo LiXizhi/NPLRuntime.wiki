@@ -3,7 +3,7 @@ NPL Code Wiki
 NPL Code Wiki is a web site which can be served directly from your local computer using NPL Runtime. 
 It provides you a way to communicate with NPL Runtime via any web browser. 
 * NPL Code Wiki is designed to help people learn and practice NPL programming. 
-* It provides a way to inspect the internal states of NPL Runtime via HTTP protocol. 
+* It provides a way to inspect or debug NPL Runtime via HTTP protocol. 
 * Providing an interactive console to edit/debug NPL code at runtime.
 
 ## Start Code Wiki
@@ -23,6 +23,23 @@ Alternatively, you can start it via following code. Press `F12` in any world in 
 NPL.load("(gl)script/apps/WebServer/WebServer.lua");
 WebServer:Start("script/apps/WebServer/admin");
 ```
+## NPL Debugger
+NPL debugger is a HTTP protocol based debugger. It can be opened from `menu::tools::NPL debugger`. 
+![npldebugger](https://cloud.githubusercontent.com/assets/94537/14600035/5c626b10-058d-11e6-886f-be5954010bf4.png)
+
+Because it is based on HTTP and served from the same NPL runtime you are debugging, you can debug your running application from any modern web browser. For example, you can debug apps running on linux server or mobile device remotely from a windows client. However, you must make sure that the apps are started with full source code available in its running directory. 
+
+### How to Attach 
+There is no need to start your app in debug mode. Instead, just launch NPL code wiki, and follow the steps:
+* In the web page, open your script files and press F9 or click the left margin of the line to set breakpoints. 
+* Click `Attach` button to begin debugging. 
+  * You can then press F10, F11, Shift+F11 or press the buttons to step through your code. 
+  * In the watcher window, you can evaluate any code or variable. Just type the variable name or code and click `evaluate`
+* When debugger is attached, your program may run pretty slow, so once you are finished, click `Stop` button to detach.
+
+### Limitations
+Currently only the main thread can be debugged, if you want to debug other thread, you can write your own debugger in NPL, the complete source code of the NPL debugger web site is only 400 lines. 
+
 ## Object Inspector
 Click `Menu::View::ObjectInspect` to open `object inspector`. Here you can view and edit all objects in NPL Runtime.
 
