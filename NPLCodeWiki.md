@@ -40,6 +40,20 @@ There is no need to start your app in debug mode. Instead, just launch NPL code 
 ### Limitations
 Currently only the main thread can be debugged, if you want to debug other thread, you can write your own debugger in NPL, the complete source code of the NPL debugger web site is only 400 lines. 
 
+## NPL Code Editor
+This is a multi-tab code editor for NPL. 
+
+* Enter file name and press enter to open the file.
+* Click the `sync` button on left top corner to navigate to the active document's directory.
+* Even if you close your computer, your last opened files will be remembered when you open it again.
+* Right click on the file name tab for a list of commands, such as `open containing folder`, `reload`, etc. 
+* Modified files will be marked with `*` in its tab, and need to be confirmed before closing it. 
+* `Ctrl+S` to save to disk.
+* Filter files as you type in the left top's directory text box. 
+
+![nplcodeeditor](https://cloud.githubusercontent.com/assets/94537/14739623/5772a710-08bb-11e6-95b0-06d569df897a.png)
+
+
 ## Object Inspector
 Click `Menu::View::ObjectInspect` to open `object inspector`. Here you can view and edit all objects in NPL Runtime.
 
