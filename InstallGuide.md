@@ -21,7 +21,7 @@ redist\paracraft.exe
 NPLRuntime\install.bat
 ```
  * `redist\paracraft.exe` will install the most recent version of `Paracraft` to  `./redist` folder
-   * if your failed to install, manually download from [Paracraft](http://www.paracraft.cn) and copy all files to `redist` folder.
+   * if you failed to install, please manually download from [Paracraft](http://www.paracraft.cn) and copy all files to `redist` folder.
  * Inside `./NPLRuntime/install.bat`
    * The NPL Runtime will be copied from `./redist` folder to `./NPLRuntime/win/bin`
    * The above path will be added to your `%path%` variable, so that you can run npl script from any folder. 
