@@ -4,6 +4,7 @@ You can redistribute NPLRuntime side-by-side with your scripts and resource file
 However, this section is only about installing NPL runtime to your development computer and setting up a recommended coding environment for NPL. 
 
 ## Install on Windows
+### Install from Windows Installer 
 It is very easy to install on windows. The win32 executable of NPL runtime is currently released with the ParacraftSDK.
 [Paracraft](http://www.paracraft.cn) is an IDE written completely in NPL. 
 Follow the steps:
@@ -25,6 +26,21 @@ NPLRuntime\install.bat
    * The NPL Runtime will be copied from `./redist` folder to `./NPLRuntime/win/bin`
    * The above path will be added to your `%path%` variable, so that you can run npl script from any folder. 
 
+### Install on Windows From Source
+* You need to download and build [boost](http://www.boost.org/) from source code. Version `1.55.0` and `1.60.0` are tested,but the latest version should be fine.
+Suppose you have unzipped the boost to `D:\boost`, you can build with following command.
+```
+bootstrap
+b2
+```
+* Download [NPLRuntime source code](https://github.com/LiXizhi/NPLRuntime), or clone it by running:
+```
+git clone https://github.com/LiXizhi/NPLRuntime.git
+```
+* Download [cmake](https://cmake.org/) and run `NPLRuntime/NPLRuntime/CMakeList.txt`  in `NPLRuntime/bin/win32` folder (any folder is fine, but do not use the `cmakelist.txt` source folder), please refer to `./build_win32.bat` for details
+* If successful, you will have visual studio solution files generated. Open it with visual studio and build.
+* The final executable is in `./ParaWorld/bin/` directory.  
+
 ## Install on Linux
 Under linux, it is highly recommended to build NPL from source code with latest packages and build tools on your dev/deployment machine. 
 * Download [NPLRuntime source code](https://github.com/LiXizhi/NPLRuntime), or clone it by running:
@@ -44,9 +60,13 @@ git clone https://github.com/LiXizhi/NPLRuntime.git
 
 
 ## Editors and Debuggers
-You can use your preferred editors that support lua syntax highlighting. It is highly recommended that you install NPL Runtime on windows, and use following editors:
+You can use your preferred editors that support lua syntax highlighting. 
+NPL Runtime has a built-in web server called [[NPL Code Wiki|NPLCodeWiki]], it allows you to edit and debug via HTTP from any web browser on any platform.
+* [[NPL Code Wiki|NPLCodeWiki]]: build-in debugger and editor.
+
+It is though highly recommended that you install NPL Runtime on windows, and use following editors:
 * [Visual Studio Code](https://code.visualstudio.com/): a very good free editor based on `Atom`
-* [Visual Studio Community Edition](https://www.visualstudio.com/): the free version of `visual studio`
+* [Visual Studio Community Edition](https://www.visualstudio.com/): the free version of `visual studio`. This one is what I use.
 
 We have developed several useful open-source NPL language plugins for visual studio products:
 In visual studio, select `menu::Tools::Extensions`, and search online for `npl` to install following plugins:
