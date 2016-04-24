@@ -33,6 +33,8 @@ Suppose you have unzipped the boost to `D:\boost`, you can build with following 
 bootstrap
 b2
 ```
+and then add a system environment variable called `BOOST_ROOT`, with value `D:\boost`(or where your boost is located), so that our build-tool will find boost for you.
+
 * Download [NPLRuntime source code](https://github.com/LiXizhi/NPLRuntime), or clone it by running:
 ```
 git clone https://github.com/LiXizhi/NPLRuntime.git
