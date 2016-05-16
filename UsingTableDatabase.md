@@ -1,5 +1,5 @@
 # Table Database
-Table database is implemented in NPL and is the default and recommended database engine. It can be used without any external dependency or configuration. 
+`Table database` is implemented in NPL and is the default and recommended database engine. It can be used without any external dependency or configuration. 
 
 ## Introduction to Table Database
 A schema-less, server-less, NoSQL database able to process big data in multiple NPL threads, with extremly intuitive table-like API, 
