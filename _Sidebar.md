@@ -39,6 +39,7 @@
 * [[Web Server|WebServer]]
  * [[NPL Server Page|NPLServerPage]]
  * [[Admin Site Framework|AdminSiteFramework]]
+ * [[Using TableDatabase|UsingTableDatabase]]
  * [[Using MySql|UsingMySql]]
 * [[Resources]]
  * [NPL Reference](https://codedocs.xyz/LiXizhi/NPLRuntime/)
