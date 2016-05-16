@@ -1,0 +1,94 @@
+# Table Database
+Table database is implemented in NPL and is the default and recommended database engine. It can be used without any external dependency or configuration. 
+
+## Introduction to Table Database
+A schema-less, server-less, NoSQL database able to process big data in multiple NPL threads, with extremly intuitive table-like API, 
+automatic indexing and extremly fast searching, keeping data and algorithm in one system *just like how the human brain works*.
+
+## Performance
+Following is tested on my Intel-i7-3GHZ CPU. See `test` folder for details.
+
+### Run With Conservative Mode
+Averaged value from 10000 operations:
+
+* Random inserts: `6329 query/s`
+   * i.e. start next operation immediately, without waiting for the first one to return.
+* Random select with auto-index: `7407 query/s`
+   * i.e. same as above, but with findOne operation
+* Randomly mixing CRUD operations: `6451 query/s`
+   * i.e. same as above, but randomly calling Create/Read/Update/Delete (CRUD) on the same auto-indexed table.
+* Round trip latency: `11ms` or 85 query/s
+   * i.e. Round strip means start next operation after previous one is returned. This is latency test.
+
+### Run With Aggressive Mode
+One can also use in-memory journal file or ignore OS disk write feedback to further increase DB throughput by 30-100% percent.
+See `Store.lua` for details. By default, this feature is off.
+
+Code Examples:
+```lua
+	NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+	local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+	-- this will start both db client and db server if not.
+	local db = TableDatabase:new():connect("temp/mydatabase/", function() end);
+	
+	-- Note: `db.User` will automatically create the `User` collection table if not.
+	-- clear all data
+	db.User:makeEmpty({}, function(err, count) end);
+	-- add record
+	local user = db.User:new({name="LXZ", password="123"});
+	user:save(function(err, data)  echo(data) end);
+	-- implicit update record
+	local user = db.User:new({name="LXZ", password="1", email="lixizhi@yeah.net"});
+	user:save(function(err, data)  echo(data) end);
+	-- insert another one
+	db.User:insertOne({name="LXZ2", password="123", email="lixizhi@yeah.net"}, function(err, data)  echo(data) 	end)
+	-- update one
+	db.User:updateOne({name="LXZ2", password="2", email="lixizhi@yeah.net"}, function(err, data)  echo(data) end)
+	-- force flush to disk, otherwise the db IO thread will do this at fixed interval
+    db.User:flush({}, function(err, bFlushed) echo("flushed: "..tostring(bFlushed)) end);
+	-- select one
+	db.User:findOne({name="LXZ"}, function(err, user) echo(user);	end)
+	-- search on non-indexed rows
+	db.User:find({password="2"}, function(err, rows) echo(rows); end);
+	-- find all rows with custom timeout 1 second
+	db.User:find({}, function(err, rows) echo(rows); end, 1000);
+	-- remove item
+	db.User:deleteOne({name="LXZ2"}, function(err, count) echo(count);	end);
+	-- find all rows
+	db.User:find({}, function(err, rows) echo(rows); end);
+```
+
+## Why A New Database System?
+Current SQL/NoSQL implementation can not satisfy following requirements at the same time.
+* Keeping data close to computation, much like our brain. 
+* Store arbitrary data without schema. 
+* Automatic indexing based on query usage.
+* Provide both blocking/non-blocking API.
+* Multithreaded architecture without using network connections for maximum local performance.
+* Capable of storing hundreds of Giga Bytes of data locally.
+* Native document storage format for NPL tables. 
+* Super easy client API just like manipulating standard NPL/lua tables.
+* Easy to setup and deploy with NPL runtime.
+* No server configuration, calling client API will automatically start the server on first use. 
+
+## Implementation Details
+* Each data table(collections of data) is stored in a single sqlite database file.
+* Each database file contains a indexed mapping from object-id to object-table(document). 
+* Each database file contains a schema table telling additional index keys used. 
+* Each database file contains a key to object-id table for each custom index key. 
+* All DB IO operations are performanced in a single dedicated NPL thread. 
+
+## Opinion on Software Achitecture
+Like the brain, we recommend that each computer manages its own chunk of data. 
+As modern computers are having more computing cores, it is possible for a single (virtual) machine 
+to manage 100-500GB of data locally or 1000 requests per second. Using a local database engine is the best choice 
+in such situation for both performance and ease of deployment. 
+
+To scale up to even more data and requests, we devide data with machines and use higher level
+programming logics for communications. In this way, we control all the logics with our own code, 
+rather than using general-purpose solutions like memcached, MangoDB(NoSQL), or SQLServer, etc. 
+
+```
+NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+```
