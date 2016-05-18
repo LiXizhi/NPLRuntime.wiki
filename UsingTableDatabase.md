@@ -46,7 +46,7 @@ Code Examples:
 	db.User:updateOne({name="LXZ2", password="2", email="lixizhi@yeah.net"}, function(err, data)  echo(data) end)
 	-- force flush to disk, otherwise the db IO thread will do this at fixed interval
     db.User:flush({}, function(err, bFlushed) echo("flushed: "..tostring(bFlushed)) end);
-	-- select one
+	-- select one, this will automatically create `name` index
 	db.User:findOne({name="LXZ"}, function(err, user) echo(user);	end)
 	-- search on non-indexed rows
 	db.User:find({password="2"}, function(err, rows) echo(rows); end);
@@ -56,6 +56,12 @@ Code Examples:
 	db.User:deleteOne({name="LXZ2"}, function(err, count) echo(count);	end);
 	-- find all rows
 	db.User:find({}, function(err, rows) echo(rows); end);
+	-- set cache to 2000KB, turn synchronous IO off, and use in-memory journal and 
+	db.User:exec({CacheSize=-2000, IgnoreOSCrash=true, IgnoreAppCrash=true}, function(err, data) end);
+	-- run sql command 
+	db.User:exec("PRAGMA synchronous = ON", function(err, data) echo("mode changed") end);
+	-- run select command from Collection 
+	db.User:exec("Select * from Collection", function(err, rows) echo(rows) end);
 ```
 
 ## Why A New Database System?
