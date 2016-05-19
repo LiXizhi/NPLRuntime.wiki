@@ -13,6 +13,7 @@
  * [[common library|commonlib]]
  * [[Object oriented programming|ObjectOriented]]
  * [[Deploy your app|DeployGuide]]
+ * [[NPL Packages|npl_packages]]
 * [[C/C++ NPL Runtime API|NPLRuntimeAPI]]
  * [[Core API|CoreAPI]]
  * [[Attribute System|AttributeSystem]]
