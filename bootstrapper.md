@@ -29,7 +29,7 @@ The content of the xml should look like below.
 
 To start it, we can use 
 ```
-npl script/apps/Taurus/boostrapper.xml
+npl script/apps/Taurus/bootstrapper.xml
 ```
 
 ### Understanding File Path
@@ -39,5 +39,7 @@ When programming with NPL, the code will reference other script or asset file by
 * check if file exists in any loaded archive files (mainXXX.PKG or world/plugins ZIP files) in their loading order.
 * if the file is NPL script file, look for precompiled binary file at ./bin/_filename_.o also in above places and order.
 * if the file is listed in `asset_manifest.txt`, we will download it or open it from `./temp/cache` if already downloaded.
+* check if disk file exists in all search paths of [[npl_packages]].
 * if none of above places are found, we will report file not found. 
 Please also note, some API allows you to use specify search order, temporarily disable some places, or include certain directory like the current writable directory. Please refer to the usage of each API for details. 
+
