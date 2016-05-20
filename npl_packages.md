@@ -63,7 +63,7 @@ i.e. It is the developer's job to resolve dependencies, in case multiple version
 Please see the [[DeployGuide]] for details.
 
 ## Where To Find NPL Packages
-Each repository under [NPLPackages](https://github.com/NPLPackages/) (except this one) is a valid npl_package managed by the community.
+Each repository under [NPLPackages](https://github.com/NPLPackages/) is a valid npl_package managed by the community.
 > Click [here](https://github.com/LiXizhi/NPLRuntime/wiki/npl_packages) for more details on NPL packages.
 
 If one want to upload their own package here, please make an [issue here](https://github.com/NPLPackages/NPLPackages/issues), and provide links to its code.
