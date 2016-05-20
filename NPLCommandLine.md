@@ -1,6 +1,5 @@
 # Build-in NPL CommandLine
 
-
 ## Native Params
 The following command line is built-in to NPL executable.
 
@@ -18,4 +17,4 @@ The following params are handled by the NPL system module
 ## Paracraft Module Params
 The following params are handled by the Paracraft Package
 * `world="worlds/DesignHouse/myworld"` : Load a given world at start up.
-* `mc=true`: force paracraft (in case of running from MagicHaqi directory)
+* `mc="true"`: force paracraft (in case of running from MagicHaqi directory)
