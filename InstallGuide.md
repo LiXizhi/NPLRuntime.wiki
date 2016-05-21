@@ -44,6 +44,8 @@ git clone https://github.com/LiXizhi/NPLRuntime.git
 * The final executable is in `./ParaWorld/bin/` directory.  
 
 ## Install on Linux
+> Click here for [NPL Runtime linux 64bits release](https://github.com/LiXizhi/NPLRuntime/releases).
+
 Under linux, it is highly recommended to build NPL from source code with latest packages and build tools on your dev/deployment machine. 
 * Download [NPLRuntime source code](https://github.com/LiXizhi/NPLRuntime), or clone it by running:
 ```
