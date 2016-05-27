@@ -5,6 +5,7 @@ NPL or Neural Parallel Language is an open source, high-performance, scripting l
 ### Install Guide
 ```
 git clone https://github.com/LiXizhi/NPLRuntime.git
+git submodule init && git submodule update
 ./build_linux.sh
 ```
 See [Install Guide](InstallGuide) for details
