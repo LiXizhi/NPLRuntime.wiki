@@ -11,8 +11,9 @@ Follow the steps:
 * Download [ParacraftSDK](https://github.com/LiXizhi/ParaCraftSDK/archive/master.zip)
   * or you can clone it with following commands (you need [git](https://git-scm.com/) installed): 
 ```bash
-# clone repository
+# clone repository & sub modules
 git clone https://github.com/LiXizhi/ParaCraftSDK.git
+git submodule init && git submodule update
 # Go into the repository
 cd ParaCraftSDK
 # install paracraft
@@ -50,6 +51,7 @@ Under linux, it is highly recommended to build NPL from source code with latest 
 * Download [NPLRuntime source code](https://github.com/LiXizhi/NPLRuntime), or clone it by running:
 ```
 git clone https://github.com/LiXizhi/NPLRuntime.git
+git submodule init && git submodule update
 ```
 * Install third-party packages and latest build tools. 
   * see [.travis.yml](https://github.com/LiXizhi/NPLRuntime/blob/master/.travis.yml) or our [build output](https://travis-ci.org/LiXizhi/NPLRuntime) for reference (on debian/ubuntu). 
