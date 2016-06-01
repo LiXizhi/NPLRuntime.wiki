@@ -22,7 +22,7 @@ A static/dynamic buffer, textures, draw 3d/2d api, fonts, etc.
 It is like a GDI engine used by 2D Engine for drawing 2D and simple 3d objects, like lines, rectangles, etc.
 #### 2D Engine: GUIBase is the base class to all 2d object.
 * GUIRoot: root node of all GUI objects.
-* GUIContainer, GUIButton, GUIText, ...
+* GUIContainer, GUIButton, GUIText, etc
 #### 3D Engine: BaseObject is the base class to all 3D object.
 * ViewportManager: manages 2D viewport into which we can render 3d or 2d objects.
 * SceneObject: root node of all 3D objects. It manages all objects like adding, deleting, searching, rendering, physics, etc
@@ -34,10 +34,10 @@ It is like a GDI engine used by 2D Engine for drawing 2D and simple 3d objects, 
 * MinisceneGraph: it is a simplified version of SceneObject, which usually manages a small number of 3d objects which can be rendered separately in to a 2D texture. 
 * TerrainEngine: infinitely large terrain with a heightmap, and multiple texture layers. It is rendered with dynamic level-of-detail algorithm.
 * Other Scene objects:
-* [[BlockEngine]]: it manages rendering of 32000*32000*256 blocks. 
-   * BlockRegion: manages 512*512*256 blocks, which are saved into a single file
-   * ChunkColumn: 16*16*256
-   * Chunk: 16*16*16, a static renderable object.
+* [[BlockEngine]]: it manages rendering of `32000x32000x256` blocks. 
+   * BlockRegion: manages `512x512x256` blocks, which are saved into a single file
+   * ChunkColumn: `16x16x256`
+   * Chunk: `16x16x16`, a static renderable object.
 
 ### Physics Engine
 It uses the open source Bullet physics engine for static mesh objects in the scene. 
@@ -49,12 +49,13 @@ All assets are loaded asynchronously by default from either IO disk or remote ne
   * TextureEntity: 2d textures
   * MeshEntity: static mesh file like `.x`
   * ParaXEntity: animated mesh file which can be loaded from `.x`, `.fbx`
-  * Audio, bmax model, etc. 
-  * EffectFile: shader files, which can be loaded from directX '.fx'.
+  * Audio, bmax model, database, font, etc. 
+  * EffectFile: shader files, which can be loaded from directX `.fx`.
 
 ### IO and Util
   * FileManager: manages all files and search paths.
   * CParaFile: manages a single file read/write.
+  * math: 2d/3d math libs like vectors and matrices
 
 ### ParaScripting API: 
    * C++ --> NPL: exposing all above functions and modules to NPL scripting environment. 
