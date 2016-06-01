@@ -36,9 +36,9 @@ To run with GUI, use:
 ```    
 To run in server mode, use:
 ```	
-	npls [filename] [parameters...]
+    npls [filename] [parameters...]
 ```    
 For example:
 ```	
-	npls hello.lua
+    npls hello.lua
 ```    
