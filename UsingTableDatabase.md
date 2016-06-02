@@ -84,6 +84,16 @@ Current SQL/NoSQL implementation can not satisfy following requirements at the s
 * Each database file contains a key to object-id table for each custom index key. 
 * All DB IO operations are performanced in a single dedicated NPL thread. 
 
+## About Transactions
+Each `write/insert` operation is by default a write command (virtual transaction). 
+We will periodically (default is 3 seconds, see `Store.AutoFlushInterval`) flush all queued commands into disk. 
+Everything during these period will either succeed or fail. 
+If you are worried about data lose, you can manually invoke `flush` command, however doing so 
+will greatly compromise performance. Please note `flush` command will affect the overall throughput of the entire DB system.
+In general, you can only get about `20-100` flush(real transactions) per second. Without enforcing transaction on each command, you 
+can easily get a throughput of `6000` write commands per second (i.e. could be `100 times` faster). 
+
+
 ## Opinion on Software Achitecture
 Like the brain, we recommend that each computer manages its own chunk of data. 
 As modern computers are having more computing cores, it is possible for a single (virtual) machine 
