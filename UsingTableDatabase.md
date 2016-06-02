@@ -93,6 +93,8 @@ will greatly compromise performance. Please note `flush` command will affect the
 In general, you can only get about `20-100` flush(real transactions) per second. Without enforcing transaction on each command, you 
 can easily get a throughput of `6000` write commands per second (i.e. could be `100 times` faster). 
 
+> There is one solution to get both high throughput and transaction.
+After issuing an really important group of commands, and you want to ensure that these commands are actually successful like a transaction, the client can issue a `waitflush` command to check if the previous commands are successful. Please note that `waitflush` command may take up to 3 seconds or `Store.AutoFlushInterval` to return. You can make all calls asynchronous, so 99.99% times user get a fast feed back, but there is a very low chance that user may be informed of failure after 3 seconds.
 
 ## Opinion on Software Achitecture
 Like the brain, we recommend that each computer manages its own chunk of data. 
