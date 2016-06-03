@@ -79,13 +79,6 @@ Current SQL/NoSQL implementation can not satisfy following requirements at the s
 * Easy to setup and deploy with NPL runtime.
 * No server configuration, calling client API will automatically start the server on first use. 
 
-## Implementation Details
-* Each data table(collections of data) is stored in a single sqlite database file.
-* Each database file contains a indexed mapping from object-id to object-table(document). 
-* Each database file contains a schema table telling additional index keys used. 
-* Each database file contains a key to object-id table for each custom index key. 
-* All DB IO operations are performanced in a single dedicated NPL thread. 
-
 ## About Transactions
 Each `write/insert` operation is by default a write command (virtual transaction). 
 We will periodically (default is 3 seconds, see `Store.AutoFlushInterval`) flush all queued commands into disk. 
@@ -114,3 +107,13 @@ rather than using general-purpose solutions like memcached, MangoDB(NoSQL), or S
 NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
 local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
 ```
+
+## Implementation Details
+* Each data table(collections of data) is stored in a single sqlite database file.
+* Each database file contains a indexed mapping from object-id to object-table(document). 
+* Each database file contains a schema table telling additional index keys used. 
+* Each database file contains a key to object-id table for each custom index key. 
+* All DB IO operations are performaned in a single dedicated NPL thread. 
+
+The above general idea can also be found in commercial database engine like [CortexDB](http://cortex-ag.com/), see below.
+![tabledb](https://cloud.githubusercontent.com/assets/94537/15766809/45a99964-2975-11e6-8e02-0ee797b1d4ce.png)
