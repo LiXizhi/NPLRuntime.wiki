@@ -60,7 +60,7 @@ git submodule init && git submodule update
 ./build_linux.sh
 ```
 
-> Please note, you need to have at least 2GB memory to build with gcc. 
+> Please note, you need to have at least 2GB memory to build with gcc, or you need to step up [swap memory](http://www.cyberciti.biz/faq/linux-add-a-swap-file-howto/) 
   
 * The final executable is in `./ParaWorld/bin64/` directory. A symbolic link to the executable is created in `/usr/local/bin/npl`, so that you can run NPL script from anywhere.
 
