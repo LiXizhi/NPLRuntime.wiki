@@ -36,5 +36,5 @@ These benchmarks, while not comprehensive, do test compiler performance on a ran
 
 ## References
 There are a few benchmark compare sites: 
-- [[https://github.com/attractivechaos/plb]]: [[Website|http://attractivechaos.github.io/plb/]]
-- [TechEmpower/](https://github.com/TechEmpower/FrameworkBenchmarks): compare web server framework only
+- [[https://github.com/attractivechaos/plb]]: [[algorithm compare |http://attractivechaos.github.io/plb/]]
+- [TechEmpower](https://github.com/TechEmpower/FrameworkBenchmarks): compare web server framework only
