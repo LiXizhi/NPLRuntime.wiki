@@ -6,7 +6,7 @@ A schema-less, server-less, NoSQL database able to process big data in multiple 
 automatic indexing and extremly fast searching, keeping data and algorithm in one system *just like how the human brain works*.
 
 ## Performance
-Following is tested on my Intel-i7-3GHZ CPU. See `test` folder for details.
+Following is tested on my Intel-i7-3GHZ CPU. See [test folder](https://github.com/NPLPackages/main/blob/master/script/ide/System/Database/test/test_TableDatabase.lua) for test source code.
 
 ### Run With Conservative Mode
 Averaged value from 10000 operations:
