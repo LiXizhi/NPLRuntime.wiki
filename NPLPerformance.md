@@ -6,7 +6,9 @@ In general, luajit is believed to be one of the fastest JIT compiler in the worl
 However, special care needs to be taken when writing test cases, since badly written test case can make the same code 100 times slower. 
 
 ### Compare Chart
-Following is from [Julia](http://julialang.org/).
+Following is from [Julia](http://julialang.org/). Source code: 
+ [C](https://github.com/JuliaLang/julia/blob/master/test/perf/micro/perf.c), [Fortran](https://github.com/JuliaLang/julia/blob/master/test/perf/micro/perf.f90), [Python](https://github.com/JuliaLang/julia/blob/master/test/perf/micro/perf.py), [Matlab/Octave](https://github.com/JuliaLang/julia/blob/master/test/perf/micro/perf.m), [R](https://github.com/JuliaLang/julia/blob/master/test/perf/micro/perf.R), [JavaScript](https://github.com/JuliaLang/julia/tree/master/test/perf/micro/java/src/main/java), [Java](https://github.com/JuliaLang/julia/tree/master/test/perf/micro/java/src/main/java), [Go](https://github.com/JuliaLang/julia/blob/master/test/perf/micro/perf.go), [Lua](https://github.com/JuliaLang/julia/blob/master/test/perf/micro/perf.lua).
+
 The following micro-benchmark results were obtained on a single core (serial execution) on an Intel(R) Xeon(R) CPU E7-8850 2.00GHz CPU with 1TB of 1067MHz DDR3 RAM, running Linux:
 
 |            |C/Fortran |Python |*NPL* 	|Java|JavaScript|Go	|R	    |Matlab |Octave	 
@@ -35,5 +37,4 @@ These benchmarks, while not comprehensive, do test compiler performance on a ran
 ## References
 There are a few benchmark compare sites: 
 - [[https://github.com/attractivechaos/plb]]: [[Website|http://attractivechaos.github.io/plb/]]
-
 
