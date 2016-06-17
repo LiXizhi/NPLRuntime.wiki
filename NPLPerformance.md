@@ -39,3 +39,4 @@ There are a few benchmark compare sites:
 - [[https://github.com/attractivechaos/plb]]: [[algorithm compare |http://attractivechaos.github.io/plb/]]
 - [TechEmpower](https://github.com/TechEmpower/FrameworkBenchmarks): compare web server framework only
 - [Luajit Performance](http://luajit.org/performance.html)
+- [Computer benchmark game](http://benchmarksgame.alioth.debian.org/): No luajit.
