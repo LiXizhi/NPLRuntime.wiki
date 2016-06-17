@@ -11,16 +11,16 @@ Following is from [Julia](http://julialang.org/). Source code:
 
 The following micro-benchmark results were obtained on a single core (serial execution) on an Intel(R) Xeon(R) CPU E7-8850 2.00GHz CPU with 1TB of 1067MHz DDR3 RAM, running Linux:
 
-|            |C/Fortran |Python |*NPL* 	|Java|JavaScript|Go	|R	    |Matlab |Octave	 
-|---------------|-------|-------|-------|----|------|-------|-------|-------|--------
-|               |gcc5.1 |3.4.3	| 1.0   |1.8 |V8    |go1.5	|3.2.2	|R2015b	|4.0.0	 
-|mandel	        |0.81	|15.32	|0.67	|1.35|0.66	|1.11	|53.16	|7.58	|451.81	 
-|fib	        |0.70	|77.76	|1.71	|1.21|3.36	|1.86	|533.52 |26.89	|9324.35 
-|rand_mat_mul	|3.48	|1.14	|1.16	|2.36|15.07	|1.42	|1.57	|1.12	|1.12	 
-|rand_mat_stat	|1.45	|17.93	|3.27	|3.92|2.30	|2.96	|14.56	|14.52	|30.93	 
-|parse_int      |5.05	|17.02	|5.77	|3.35|6.06	|1.20	|45.73	|802.52	|9581.44 
-|quicksort      |1.31	|32.89	|2.03	|2.60|2.70	|1.29	|264.54 |4.92	|1866.01 
-|pi_sum	        |1.00	|21.99	|1.00	|1.00|1.01	|1.00	|9.56	|1.00	|299.31	 
+|            |C/Fortran |Python |**NPL** |Java|JavaScript|Go	|R	|Matlab |Octave	 
+|---------------|-------|-------|--------|----|------|------|-------|-------|--------
+|               |gcc5.1 |3.4.3	| 1.0    |1.8 |V8    |go1.5	|3.2.2	|R2015b	|4.0.0	 
+|mandel	        |0.81	|15.32	|**0.67**|1.35|0.66	|1.11	|53.16	|7.58	|451.81	 
+|fib	        |0.70	|77.76	|**1.71**|1.21|3.36	|1.86	|533.52 |26.89	|9324.35 
+|rand_mat_mul	|3.48	|1.14	|**1.16**|2.36|15.07|1.42	|1.57	|1.12	|1.12	 
+|rand_mat_stat	|1.45	|17.93	|**3.27**|3.92|2.30	|2.96	|14.56	|14.52	|30.93	 
+|parse_int      |5.05	|17.02	|**5.77**|3.35|6.06	|1.20	|45.73	|802.52	|9581.44 
+|quicksort      |1.31	|32.89	|**2.03**|2.60|2.70	|1.29	|264.54 |4.92	|1866.01 
+|pi_sum	        |1.00	|21.99	|**1.00**|1.00|1.01	|1.00	|9.56	|1.00	|299.31	 
 
 _Figure: benchmark times relative to C (smaller is better, C performance = 1.0)._
 
@@ -37,4 +37,3 @@ These benchmarks, while not comprehensive, do test compiler performance on a ran
 ## References
 There are a few benchmark compare sites: 
 - [[https://github.com/attractivechaos/plb]]: [[Website|http://attractivechaos.github.io/plb/]]
-
