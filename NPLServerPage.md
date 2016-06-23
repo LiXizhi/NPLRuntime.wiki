@@ -29,6 +29,52 @@ However, the sandbox environment also have read/write access to the global per-t
 #### `NPL.load` vs `include`
 In a page file, one can call `NPL.load` to load a given NPL class, such as `mysql.lua`; or one can also use the page command `include` to load another page file into sandbox environment. The difference is that classes loaded by `NPL.load` will be loaded only once per thread; where `include` will be loaded for every HTTP request handled by its worker thread. Moreover, NPL web server will monitor file changes for all page files and recompile them when modified by a developer;  for files with `NPL.load`, you need to restart your server, or use special code to reload it. 
 
+### Mixing Async Code with Yield/Resume
+
+The processing of a web page usually consists of two phases. 
+* One is fetching data from database engine, which usually takes over 95% of the total time. 
+* The other is page rendering, which is CPU-bound and takes only 5% of total request time. 
+
+|    |query database and wait for database result            | MVC Render |
+|----|-------------------------------------------------------|------------|
+| duration |95%                                              | 5%         |
+
+With NPL's `yield` method, it allows other web requests to be processed concurrently in the 90% interval while waiting database result on the `same` system-level thread. See following code to see how easy to mix async-code with template-based page rendering code. This allows us to serve `5000 requests/sec` in a single NPL thread concurrently, even if each request takes 30ms seconds to fetch from database.
+
+Following is excerpt from our `helloworld.page` example.
+```lua
+<?
+-- connect to TableDatabase (a NoSQL db engine written in NPL)
+db = TableDatabase:new():connect("database/npl/", function() end);
+
+-- insert 5 records to database asynchronously.
+local finishedCount = 0;
+for i=1, 5 do
+	db.TestUser:insertOne({name=("user"..i), password="1"}, function(err, data)
+		finishedCount = finishedCount + 1;
+		if(finishedCount == 5) then
+			resume();
+		end
+	end);
+end
+yield(); -- async wait when job is done
+
+-- fetch all users from database asynchronously.
+db.TestUser:find({}, function(err, users)  resume(err, users); end);
+err, users = yield(true); -- async wait when job is done
+?>
+
+<?npl for i, user in ipairs(users) do ?>
+	i = <?=i?>, name=<? echo(user.name) ?> <br/>
+<?npl end ?>
+```
+**Code Explanation**:
+When the first `yield()` is called, the execution of page rendering is paused. It will be resumed by the result of a previous async task. In our case, when all five users have been inserted to our database, we will call `resume()`, which will immediately resume page execution from last yield (paused) code position. 
+
+Then we started another async task to fetch all users in the database, and called yield immediately to wait for its results. This time we passed some parameter `resume(err, users)`,  everything passed to resume will be returned from yield() function. So `err, users = yield(true)` will return the `users` table when it returns. 
+
+Please note, we recommend you pass a boolean `err` as first parameter to `resume`, since all of our async API follows the same rule. Also note that we passed true to the second `yield` function, which tells to page renderer to output error and stop execution immediately. If you want to handle the error yourself, please pass nothing to yield like `err, users = yield()`
+
 ## Page Commands
 The following commands can only be called from inside an NPL page file. They are shortcut to long commands. 
 
@@ -61,8 +107,8 @@ following are exposed via meta class:
 	get_file_text(filename) 
 	util.GetUrl(url, function(err, msg, data) end): 
 	util.parse_str(query_string): 
-	yield()  pause execution until resume() is called.
-	resume()  in async callback, call this function to resume execution from last yield() position.
+	err, msg = yield(bExitOnError)  pause execution until resume() is called.
+	resume(err, msg)  in async callback, call this function to resume execution from last yield() position.
 ```
 
-see `script/apps/WebServer/npl_page_env.lua` for detailed documentation.
+see [script/apps/WebServer/npl_page_env.lua](https://github.com/NPLPackages/main/tree/master/script/apps/WebServer/npl_page_env.lua) for detailed documentation.
