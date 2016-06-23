@@ -1,9 +1,10 @@
 NPL Web Server 
 --------------------
-NPL Runtime provides a build-in framework for writing web server applications in a way similar to PHP. 
+NPL Runtime provides a build-in framework for writing web server applications in a way similar to [PHP](http://php.net/). 
+> NPL Web Server recommends the async programming model like [Nodejs](https://nodejs.org), but without losing the simplicity of synchronous mixed code programming like in PHP. 
 
 Following is an example `helloworld.page` server page. 
-```asp
+```lua
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html>
 <head>
@@ -16,8 +17,29 @@ Following is an example `helloworld.page` server page.
 	?>
 </p>
 
-<?npl for i = 1, 5 do ?>
-	i = <?=i?> <br/>
+<?
+-- connect to TableDatabase (a NoSQL db engine written in NPL)
+db = TableDatabase:new():connect("database/npl/", function() end);
+
+-- insert 5 records to database asynchronously.
+local finishedCount = 0;
+for i=1, 5 do
+	db.TestUser:insertOne({name=("user"..i), password="1"}, function(err, data)
+		finishedCount = finishedCount + 1;
+		if(finishedCount == 5) then
+			resume();
+		end
+	end);
+end
+yield(); -- async wait when job is done
+
+-- fetch all users from database asynchronously.
+db.TestUser:find({}, function(err, users)  resume(err, users); end);
+err, users = yield(); -- async wait when job is done
+?>
+
+<?npl for i, user in ipairs(users) do ?>
+	i = <?=i?>, name=<? echo(user.name) ?> <br/>
 <?npl end ?>
 
 <p>
@@ -86,11 +108,11 @@ The output of above server page, when viewed in a web browser, such as `http://l
 <p>
 	Hi, I'm a NPL script!</p>
 
-	i = 1 <br/>
-	i = 2 <br/>
-	i = 3 <br/>
-	i = 4 <br/>
-	i = 5 <br/>
+	i = 1, name=user1 <br/>
+	i = 2, name=user2 <br/>
+	i = 3, name=user3 <br/>
+	i = 4, name=user4 <br/>
+	i = 5, name=user5 <br/>
 <p>
 	1.  if you want to serve NPL code in XHTML or XML documents, use these tags</p>
 <p>
