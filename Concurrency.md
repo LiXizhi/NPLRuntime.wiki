@@ -36,7 +36,7 @@ Comparison:
 
 ### Scala
 [Scala](http://www.scala-lang.org/) is a meta language over higher general purpose language like java. 
-Scala is like a rewrite of Erlang in java. Its syntax is in object-oriented fashion with a mixture of Erlang's functional style. So please refer to erlang for comparision.
+Scala is like a rewrite of Erlang in java. Its syntax is in object-oriented fashion with a mixture of Erlang's functional style. So please refer to erlang for comparision. However, Scala is not-preemptive as erlang, it also rely on the programmer to yield in its event based library. Therefore, the implementation of Scala or NPL have much in common than with erlang. 
 
 ### Final Words
 - Unlike erlang, go, scala, NPL is a dynamic and weak type language. In NPL, it is faster to invoke C/C++ code, its byte code is as fast as most strongly typed languages. See [[NPLPerformance]] for details.
