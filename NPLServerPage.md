@@ -44,19 +44,25 @@ Following objects and functions can be used inside page script:
 following are exposed via meta class:
 	include(filename, bReload):  inplace include another script
 	include_once(filename):  include only once, mostly for defining functions
-	print(...):  output html with formatted string.   
+	print(...):  output html with formated string.   
 	nplinfo():   output npl information.
 	exit(text), die():   end the request
 	dirname(__FILE__):   get directory name
+	site_config(): get the web site configuration table
 	site_url(path, scheme): 
 	addheader(name, value):
 	file_exists(filename):
 	log(obj)
 	sanitize(text)  escape xml '<' '>' 
-	json_encode(value)   to json string
+	json_encode(value, bUseEmptyArray)   to json string
+	json_decode(str)  decode from json string
 	xml_encode(value)    to xml string
 	include_pagecode(code, filename):  inplace include page code. 
 	get_file_text(filename) 
+	util.GetUrl(url, function(err, msg, data) end): 
+	util.parse_str(query_string): 
+	yield()  pause execution until resume() is called.
+	resume()  in async callback, call this function to resume execution from last yield() position.
 ```
 
 see `script/apps/WebServer/npl_page_env.lua` for detailed documentation.
