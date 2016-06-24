@@ -1,6 +1,5 @@
 ## Deploy NPL Web Server With SSL (https)
 This post shows `How To Configure Nginx with SSL as a Reverse Proxy for NPL Web Server`.
-> This is a rewrite of this [post](https://www.digitalocean.com/community/tutorials/how-to-configure-nginx-with-ssl-as-a-reverse-proxy-for-jenkins) in terms of NPL. 
 
 ### Why NPL Does Not Support SSL Natively?
 NPL protocol is TCP based, which can run HTTP and NPL's TCP protocol on the `same` port. 
@@ -154,3 +153,6 @@ You should now be able to visit your domain using either HTTP or HTTPS, and the 
 The only thing left to do is verify that everything worked correctly. As mentioned above, you should now be able to browse to your newly configured URL - npl.domain.com - over either HTTP or HTTPS. You should be redirected to the secure site, and should see some site information, including your newly updated SSL settings. As noted previously, if you are not using hostnames via DNS, then your redirection may not work as desired. In that case, you will need to modify the proxy_pass section in the Nginx config file.
 
 You may also want to use your browser to examine your certificate. You should be able to click the lock to look at the certificate properties from within your browser.
+
+### References
+> This is a rewrite of this [post](https://www.digitalocean.com/community/tutorials/how-to-configure-nginx-with-ssl-as-a-reverse-proxy-for-jenkins) in terms of NPL. 
