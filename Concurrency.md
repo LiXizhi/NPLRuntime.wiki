@@ -120,6 +120,19 @@ function test_concurrency:testMemorySize()
 	end
 	-- TODO: use a timer to check when it will finish. 
 end
+
+function test_concurrency:testThroughput()
+	__rts__:SetMsgQueueSize(100000);
+	for i=1, 10000 do
+		NPL.this(function() 
+			local msg = msg;
+			while(true) do
+				echo(msg)
+			end
+		end, {PreemptiveCount = 10, MsgQueueSize=3, filename="tests/testThroughput"..i});
+		NPL.activate("tests/testThroughput"..i, {index=i});	
+	end
+end
 ```
 ## NPL Message Scheduling
 Each NPL runtime can have one or more NPL states/threads (i.e. real system threads).
