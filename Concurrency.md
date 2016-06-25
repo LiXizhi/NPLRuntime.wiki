@@ -121,6 +121,18 @@ function test_concurrency:testMemorySize()
 	-- TODO: use a timer to check when it will finish. 
 end
 ```
+## NPL Message Scheduling
+Each NPL runtime can have one or more NPL states/threads (i.e. real system threads).
+Each NPL state has a single message queue for input and output with other NPL threads or remote processes. 
+Programmer can set the maximum size of this queue, so when it is full, messages are automatically dropped. 
+
+On each time slice, NPL state will process `ALL` messages in its message queue in priority order. 
+- If a message belongs to a non-preemptive file, it will invoke its activate function immediately.
+- If a message belongs to a preemptive file, it will remove the message from the queue and insert it to the target
+file's message queue, which may has a different message queue size. If message queue of the file is full, it will drop 
+the message immediately. 
+
+In another native thread timer, all active preemptive files (with pending/half-processed messages) will be processed/resumed in `preemptive` way. I.e. we will count VM(virtual machine) instructions for each activate function and pause it if necessary. 
 
 ## Language Compare: The Mental Picture
 We will compare concurrency model in several languages in terms of programmer's mental picture and implementation. 
