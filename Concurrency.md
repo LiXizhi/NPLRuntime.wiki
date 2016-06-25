@@ -134,6 +134,8 @@ the message immediately.
 
 In another native thread timer, all active preemptive files (with pending/half-processed messages) will be processed/resumed in `preemptive` way. I.e. we will count VM(virtual machine) instructions for each activate function and pause it if necessary. 
 
+> Note: all TCP/IP network connections are managed by a single global network IO thread. In this way you can have tens of thousands of live TCP connections without using much system memory. A global NPL dispatcher automatically dispatch incoming network messages to the message queue of the target NPL state/thread. Normally, the number of NPL threads used is close to the number of CPU cores on the computer.
+
 ### Causions on Preemptive Programming
 Since preemptive code and non-preemptive code can coexit in the same NPL state (thread).
 It is the programmers' job to ensure preemptive code does not modify global data.
