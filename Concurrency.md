@@ -9,7 +9,7 @@ There are many implementations of concurrency model in different languages, they
 > NPL uses a hybrid approach, which give you the ability to run tens of thousands of tasks in a single thread or across multiple threads. More importantly, you do not need to write any code to spawn a virtual process or write error-prone message loops.  In short, NPL is very fast, scalable and give programmers a mental picture that is close to neurons in the brain.
 
 ## Concurrent Activation in NPL
-### Preemptive NPL Neuron File Actication
+### Preemptive vs Non-Preemptive File Activation
 By default NPL activate function is non-preemptive, it is the programmer's job to finish 
 execution within reasonable time slice. The default non-preemptive mode gives the programmer 
 full control of how code is executed and different neuron files can easily share data using global tables in the same thread.
