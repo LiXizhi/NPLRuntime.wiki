@@ -1,6 +1,6 @@
 Welcome to the NPL wiki!
 -------------------------
-NPL or Neural Parallel Language is an open source, high-performance, scripting language. Its syntax is 100%-compatible with [lua](http://www.lua.org). NPL runtime provides essential functionality for building `3D/2D/Server` applications that runs on `windows/linux/android/iOS`. It is similar to [java](www.java.com), but is more flexible in nature.
+NPL or Neural Parallel Language is an open source, fast, general purpose scripting language. Its syntax is 100%-compatible with [lua](http://www.lua.org). NPL runtime provides essential functionality for building `3D/2D/Server` applications that runs on `windows/linux/android/iOS`. NPL can mix user-mode preemptive and non-preemptive code. It gives you the concurrency of [Erlang](http://www.erlang.org/) and speed of `Java/C++` in the same dynamic and weakly-typed language.
 
 ### Install Guide
 ```
