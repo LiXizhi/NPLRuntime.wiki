@@ -8,6 +8,120 @@ There are many implementations of concurrency model in different languages, they
 
 > NPL uses a hybrid approach, which give you the ability to run tens of thousands of tasks in a single thread or across multiple threads. More importantly, you do not need to write any code to spawn a virtual process or write error-prone message loops.  In short, NPL is very fast, scalable and give programmers a mental picture that is close to neurons in the brain.
 
+## Concurrent Activation in NPL
+### Preemptive NPL Neuron File Actication
+By default NPL activate function is non-preemptive, it is the programmer's job to finish 
+execution within reasonable time slice. The default non-preemptive mode gives the programmer 
+full control of how code is executed and different neuron files can easily share data using global tables in the same thread.
+
+On the other hand, NPL also allows you to do preemptive activation, in which the NPL runtime will count
+virtual machine instructions until it reaches a user-defined value (such as 1000) and then 
+automatically yield(pause) the activate function. The function will be resumed automatically
+in the next time slice. NPL time slice is by default about 16ms (i.e. 60FPS). 
+
+To make file activate function preemptive, simply pass a second parameter `{PreemptiveCount, MsgQueueSize, [filename|name], clear}` to `NPL.this` like below:
+- PreemptiveCount: is the number of VM instructions to count before it yields. If nil or 0, it is non-preemptive.
+- MsgQueueSize: Max message queue size of this file, if not specified, it is same as the NPL thread's message queue size. 
+- filename|name: virtual filename, if not specified, the current file being loaded is used. 
+- clear: clear all memory used by the file, including its message queue. Normally one never needs to clear. 
+A neuron file without messages takes less than 100 bytes of memory (mostly depending on the length's of its filename)
+
+```lua
+-- this is a demo of how to use preemptive activate function. 
+NPL.this(function() 
+	local msg = msg; -- important to keep a copy on stack since we go preemptive.
+	local i=0;
+	while(true) do
+		i = i + 1;
+		echo(tostring(msg.name)..i);
+		if(i==400) then
+			error("test runtime error");
+		end
+	end
+end, {PreemptiveCount = 100, MsgQueueSize=10, filename="yourfilename.lua"});
+```
+You can test your code with:
+```lua
+NPL.activate("yourfilename.lua", {name="hi"});
+```
+Facts about preemptive activate function:
+- It allows you to run tens of thousands of jobs concurrently in the same system thread. 
+Each running job has its own stack and the memory overhead is about 450bytes. 
+A neuron file without pending messages takes less than 100 bytes of memory (mostly depending on the length's of its filename).
+The only limitation to the number of concurrent jobs is your system memory.
+- There is a slight performance penalty on program speed due to counting VM instructions. 
+- With preemptive activate function, the programmer should pay attention when 
+making changes to shared data in the thread, since your function may be paused at any instruction.
+The golden rule here is never make any changes to shared data, but use messages to exchange data.
+- C/C++ API call is counted as one instruction, so if you call ParaEngine.Sleep(10), 
+it will block all concurrent jobs on that NPL thread for 10 seconds. 
+- Code in async callbacks (such as timer, remote api call) in activate function are NOT preemptive. 
+Because callbacks are invoked from the context of other concurrent activate functions.
+
+### Test Cases and Examples:
+see also `script/ide/System/test/test_concurrency.lua` for more tests cases.
+```lua
+local test_concurrency = commonlib.gettable("System.Core.Test.test_concurrency");
+
+function test_concurrency:testRuntimeError()
+	NPL.this(function() 
+		local msg = msg; -- important to keep a copy on stack since we go preemptive.
+		local i=0;
+		while(true) do
+			i = i + 1;
+			echo(tostring(msg.name)..i);
+			if(i==40) then
+				error("test runtime error");
+			end
+		end
+	end, {PreemptiveCount = 100, MsgQueueSize=10, filename="tests/testRuntimeError"});
+	NPL.activate("tests/testRuntimeError", {name="1"});
+	NPL.activate("tests/testRuntimeError", {name="1000"});
+end
+
+function test_concurrency:testLongTask()
+	NPL.this(function() 
+		local msg = msg; -- important to keep a copy on stack since we go preemptive.
+		local i=0;
+		while(true) do
+			i = i + 1;
+			echo(i);
+		end
+	end, {PreemptiveCount = 100, MsgQueueSize=10, filename="tests/testLongTask"});
+	NPL.activate("tests/testLongTask", {name="1"});
+end
+
+function test_concurrency:testMessageQueueFull()
+	NPL.this(function() 
+		local msg = msg; -- important to keep a copy on stack since we go preemptive.
+		local i=0;
+		for i=1, 1000 do
+			i = i + 1;
+		end
+		echo({"finished", msg});
+	end, {PreemptiveCount = 100, MsgQueueSize=3, filename="tests/testMessageQueueFull"});
+	for i=1, 10 do
+		NPL.activate("tests/testMessageQueueFull", {index=i});	
+	end
+	-- result: only the first three calls will finish.
+end
+
+function test_concurrency:testMemorySize()
+	__rts__:SetMsgQueueSize(100000);
+	for i=1, 10000 do
+		NPL.this(function() 
+			local msg = msg; -- important to keep a copy on stack since we go preemptive.
+			for i=1, math.random(1,1000) do
+				msg.i = i;	
+			end
+			echo(msg);
+		end, {PreemptiveCount = 10, MsgQueueSize=1000, filename="tests/testMemorySize"..i});
+		NPL.activate("tests/testMemorySize"..i, {index=i});	
+	end
+	-- TODO: use a timer to check when it will finish. 
+end
+```
+
 ## Language Compare: The Mental Picture
 We will compare concurrency model in several languages in terms of programmer's mental picture and implementation. 
 
@@ -24,7 +138,7 @@ Comparison:
     - Both NPL and erlang copies messages when sending them
     - Both use user mode code to simulate processes, so that there is almost no limit to the total number of asynchronous entities created.
 - Differences: 
-    - Erlang is `preemptive`; NPL reply on the programmer to yield.
+    - Erlang is `preemptive`; NPL can be not `preemptive` and `non-preemptive`. 
     - NPL use source code file name as the entity name, and it does not require the programmer to create and manually write the message loop. Thus the mental picture is `each NPL file has a hidden message loop`. 
     - Erlang does not give you explicit control over which real system thread your process is running (instead, it automatically does it for you). In NPL, each neuron file can be explicitly instanced on one or more system-level thread. 
 
@@ -36,7 +150,7 @@ Comparison:
 
 ### Scala
 [Scala](http://www.scala-lang.org/) is a meta language over higher general purpose language like java. 
-Scala is like a rewrite of Erlang in java. Its syntax is in object-oriented fashion with a mixture of Erlang's functional style. So please refer to erlang for comparision. However, Scala is not-preemptive as erlang, it also rely on the programmer to yield in its event based library. Therefore, the implementation of Scala or NPL have much in common than with erlang. 
+Scala is like a rewrite of Erlang in java. Its syntax is in object-oriented fashion with a mixture of Erlang's functional style. So please refer to erlang for comparision. However, Scala is not-preemptive as erlang, it relies on the programmer to yield in its event based library, while NPL supports `preemptive` mode in additional to `non-preemptive` mode.
 
 ### Final Words
 - Unlike erlang, go, scala, NPL is a dynamic and weak type language. In NPL, it is faster to invoke C/C++ code, its byte code is as fast as most strongly typed languages. See [[NPLPerformance]] for details.
