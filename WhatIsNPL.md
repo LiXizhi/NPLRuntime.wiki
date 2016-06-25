@@ -1,10 +1,13 @@
 # What is NPL?
 
 NPL is short for neural parallel language.  
-* NPL is an open source collection of libraries based on C/C++ and [Lua](http://www.lua.org/).
+* NPL is a general-purpose open-source language. Its syntax is 100% compatible with [Lua](http://www.lua.org/). 
+* NPL provides rich C/C++ [API](https://codedocs.xyz/LiXizhi/NPLRuntime/) and large collections of [libraries](https://github.com/NPLPackages/main/tree/master/script/ide) written in NPL.
 * NPL provides essential functionality for building `3D/2D/Server` applications.
-* NPL is a single language solution for advanced and interactive GUI, complex opengl/DirectX 3D graphics, scalable webserver and distributed software frameworks. It is cross-platform, high performance, extensible and debuggable.
+* NPL is a single language solution for advanced and interactive GUI, complex opengl/DirectX 3D graphics, scalable webserver and distributed software frameworks. It is cross-platform, [high performance](NPLPerformance), extensible and [debuggable](NPLCodeWiki).
 * NPL is a language system initially designed to operate like the brain. Nodes and connections are ubiquitous; threading and networking logics are hidden from developers.
+* NPL can mix user-mode `preemptive` and `non-preemptive` code. It gives you the concurrency of [Erlang](http://www.erlang.org/) and speed of `Java/C++` in the same dynamic and weakly-typed language.
+
 
 ## Facts You Should Know
 * NPL runtime is written in C/C++. It can utilize the [luajit](http://luajit.org/) compiler, which dynamically compiles script/byte code into native machine code, thus it can approach native C/C++ performance with some caveats. 
@@ -39,6 +42,7 @@ You may write your next big project in NPL, if you meet any following condition,
 * Coming from the C/C++ world, yet looking for a replacement language for java/C#, that can handle heavy load of 2d/3d graphical client or server applications, easier than C/C++.
 * Looking for a scripting language for both client and server development that is small and easy to deploy on windows and other platforms. 
 * Looking for a dynamic language that can be just-in-time compiled and modified at run time. 
+* Mix user-mode `preemptive` and `non-preemptive` code for massive concurrent computation.
 
 > Note: calling API between C++/scripting runtime, usually requires a context switch which is computationally expensive most language also involves type translation (such as string parameter), managed/unmanaged environment transition (garbage collection), etc. NPL/LUA has the smallest cost among all languages, and with luajit, type translation is even unnecessary. Thus making it ideal to choose NPL when some part of your responsive app needs to be developed in C/C++.
  
