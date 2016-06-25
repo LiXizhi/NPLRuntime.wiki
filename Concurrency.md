@@ -134,6 +134,12 @@ the message immediately.
 
 In another native thread timer, all active preemptive files (with pending/half-processed messages) will be processed/resumed in `preemptive` way. I.e. we will count VM(virtual machine) instructions for each activate function and pause it if necessary. 
 
+### Causions on Preemptive Programming
+Since preemptive code and non-preemptive code can coexit in the same NPL state (thread).
+It is the programmers' job to ensure preemptive code does not modify global data.
+
+> Note: when NPL debugger is attached, all preemptive code temporarily becomes non-preemptive code to make debugging possible.
+
 ## Language Compare: The Mental Picture
 We will compare concurrency model in several languages in terms of programmer's mental picture and implementation. 
 
