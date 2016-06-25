@@ -15,7 +15,7 @@ NPL is short for neural parallel language.
 * Instead, we use NPL libraries, which are pure NPL/lua script files, distributed open sourced or in a zip/pkg file. Over 1 million lines of fully-documented NPL script code are available for use. Try to search in the repository of NPL source code, before writing your own.
 * NPL libraries are all written in `object oriented` fashion, code is organized in folders and table namespaces. 
 * Because NPL is written in C/C++, it is cross-platform, extensible and easy to integrate with other thirty-party tools. For examples, NPLRuntime is distributed with following built in plugins: [bullet](http://bulletphysics.org/)(a robust 3d physics engine), [mono](http://www.mono-project.com/)(C# scripting module with NPL API), [mysql](https://www.mysql.com/)/[sqlite](https://www.sqlite.org/)(database engine), [libcurl](https://curl.haxx.se/)(a robust http/ssh client). 
- 
+* There are two ways to use Lua, one is embedding, the other is extending it. NPL takes the former approach. For example, true preemptive programming would NOT be possible with the second approach. The embedding approach also allows NPL to expose all of its API and language features to other compiler, for example, each NPL runtime states can host Lua/Mono C#/C++ compiler states all together. 
 
 ## `Hello World` in NPL
 Run in command line `npl helloworld.lua`. 
