@@ -142,6 +142,15 @@ It is the programmers' job to ensure preemptive code does not modify global data
 
 > Note: when NPL debugger is attached, all preemptive code temporarily becomes non-preemptive code to make debugging possible.
 
+### Priority of Concurrent Activation
+PreemptiveCount is the total number of instructions (or Byte code) executed in an activate function before we pause it. 
+In NPL, `PreemptiveCount` can be specified per activate function, thus giving you fine control over how much computation each activate function can run in a given time slice. 
+
+The NPL scheduler for preemptive activation file will guarantee each function will run precisely PreemptiveCount instructions after PreemptiveCount * total_active_process_count instructions every time slice.
+
+So there is absolutely no dead-lock conditions in our user-mode `preemptive` scheduler. The only thing that may break your application is running out of memory. However, each active (running) function only take 400-2000 bytes according to usage. even 1 million concurrently running jobs takes only about 1GB memory. If only half of those jobs are busy doing calculation on average, you get only a little over 500MB memory usage.
+
+
 ## Language Compare: The Mental Picture
 We will compare concurrency model in several languages in terms of programmer's mental picture and implementation. 
 
@@ -156,11 +165,14 @@ is something new in the message queue, or as soon as the receive timer (receive 
 Comparison:
 - Similarity: 
     - Both NPL and erlang copies messages when sending them
+    - Both support `preemptive` concurrent scheduler.
     - Both use user mode code to simulate processes, so that there is almost no limit to the total number of asynchronous entities created.
 - Differences: 
     - Erlang is `preemptive`; NPL can be not `preemptive` and `non-preemptive`. 
     - NPL use source code file name as the entity name, and it does not require the programmer to create and manually write the message loop. Thus the mental picture is `each NPL file has a hidden message loop`. 
     - Erlang does not give you explicit control over which real system thread your process is running (instead, it automatically does it for you). In NPL, each neuron file can be explicitly instanced on one or more system-level thread. 
+    - Erlang scheduler does not give you control over Instruction Count per process before it is preemptied. In NPL, one can specify different instruction count per activate function, thus giving you a much finer control over priority.
+    - In NPL we count each C API as a single instruction, while Erlang tries to convert C API to the number of ByteCode executed in the same time. 
 
 ### Go
 To me, [GO](https://golang.org/)'s concurrency model is a wrapper of C/C++ threading model. Its syntax and library can greatly simply the code (if written in C/C++). It uses real system threads, so you can not have many concurrent jobs like erlang or NPL. 
