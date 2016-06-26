@@ -20,7 +20,7 @@ automatically yield(pause) the activate function. The function will be resumed a
 in the next time slice. NPL time slice is by default about 16ms (i.e. 60FPS). 
 
 To make file activate function preemptive, simply pass a second parameter `{PreemptiveCount, MsgQueueSize, [filename|name], clear}` to `NPL.this` like below:
-- PreemptiveCount: is the number of VM instructions to count before it yields. If nil or 0, it is non-preemptive.
+- PreemptiveCount: is the number of VM instructions to count before it yields. If nil or 0, it is non-preemptive. Please note JIT-compiled code does not count as instruction by default, see below.
 - MsgQueueSize: Max message queue size of this file, if not specified, it is same as the NPL thread's message queue size. 
 - filename|name: virtual filename, if not specified, the current file being loaded is used. 
 - clear: clear all memory used by the file, including its message queue. Normally one never needs to clear. 
