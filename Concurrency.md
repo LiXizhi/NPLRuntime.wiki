@@ -153,12 +153,11 @@ In another native thread timer, all active preemptive files (with pending/half-p
 Since preemptive code and non-preemptive code can coexit in the same NPL state (thread).
 It is the programmers' job to ensure preemptive code does not modify global data.
 
-> Note: when NPL debugger is attached, all preemptive code are paused to make debugging possible.
-
-> Also, please note that JIT-compiled code does NOT call hooks by
+- Note: when NPL debugger is attached, all preemptive code are paused to make debugging possible.
+- Also, please note that JIT-compiled code does NOT call hooks by
 default. Either disable the JIT compiler or edit src/Makefile:
 `XCFLAGS= -DLUAJIT_ENABLE_CHECKHOOK` This comes with a speed penalty even hook is not set.
-Our recommendation is to count NPL API functions instead. 
+Our recommendation is to call `dummy()` or any NPL API functions and count that. 
 
 ### Priority of Concurrent Activation
 PreemptiveCount is the total number of instructions (or Byte code) executed in an activate function before we pause it. 
