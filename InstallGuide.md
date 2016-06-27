@@ -13,7 +13,9 @@ Follow the steps:
 ```bash
 # clone repository & sub modules
 git clone https://github.com/LiXizhi/ParaCraftSDK.git
-git submodule init && git submodule update
+cd ParaCraftSDK
+git submodule init
+git submodule update
 # Go into the repository
 cd ParaCraftSDK
 # install paracraft
