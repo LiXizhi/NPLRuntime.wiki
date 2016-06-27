@@ -22,11 +22,11 @@ git clone https://github.com/LiXizhi/ParaCraftSDK.git
    * The above path will be added to your %path% variable, so that you can run npl script from any folder.
 
 To write NPL code, we recommend using either or both of following editors (and plugins):
-* [Visual Studio Code](https://code.visualstudio.com/): a very good free editor based on [Atom](https://atom.io/)
 * [Visual Studio Community Edition](https://www.visualstudio.com/): the free version of `visual studio`
   * In visual studio, select `menu::Tools::Extensions`, and search online for `npl` to install following plugins:
      * [NPL/Lua language service for visual studio](https://visualstudiogallery.msdn.microsoft.com/7782dc20-924a-4726-8656-d876cdbb3417)
      * [NPL Debugger for visual studio](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db)
+* [Visual Studio Code](https://code.visualstudio.com/): a cross-platform free editor based on [Atom](https://atom.io/)
 
 ## Hello World Program
 
