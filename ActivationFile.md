@@ -68,6 +68,24 @@ NPL.activate("server1:helloworld.lua", {})
 ```
 Please note the name specified by `nid` is arbitrary and used only on the client computer to refer to a computer. In other words, different clients can name the same remote computer differently. 
 
+### Message Delivery Guarantees
+Please note that the first time that a computer activate a remote file, a TCP connection is automatically established, but the first message is NOT delivered. This is because `NPL.activate()` is asynchronous, it must return a value before the new connection is established. It always returns 0 when your message is delivered via an existing path, and non-zero in case of first message to a remote system. 
+
+If there is no already established path (i.e no TCP connection), NPL will immediately try to establish it. 
+However, please note, the message that returns non-zero is NOT delivered, even if NPL successfully established a path to the remote system soon afterwards. Thus it is the programmer's job to activate again until `NPL.activate` returns 0. This guarantees that a message with 0 return value is always delivered at least in the viewpoint of NPL runtime. 
+
+The same mechanism can be used to recover lost-connections. 
+
+To write fault-tolerant message passing code, consider following. 
+- When a NPL runtime process start, ping remote process with NPL.activate until it returns 0 to establish TCP connections. This ensures that all subsequent NPL.activate across these two systems can be delivered. 
+- Discover Lost Connections: 
+  - Method1: Use a timer to ping or listen for disconnect system event and reconnect in case connection is lost. However, individual messages may be lost during these time. 
+  - Method2: Use a wrapper function to call NPL.activate, which checks its return value. If it is non-zero, either reconnect with timeout or put message to a pending queue in case connection can be recovered shortly and resend queued messages. 
+
+We leave it to the programmer to handle all occasions when NPL.activate returns non-zero values, since different business logic may use a different approach.
+
+* [Akka Reference](http://doc.akka.io/docs/akka/2.2.5/general/message-delivery-guarantees.html)
+
 ### Example Client/Server app
 To run the example, call following. 
 
