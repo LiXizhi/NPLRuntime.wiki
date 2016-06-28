@@ -38,8 +38,10 @@ and there is module file at `/home/myapp/npl_packages/test/script/any_module_fol
 Then you can load it with relative file path. `NPL.load("script/any_module_folder/test.lua")`
 However, if there is a file at your working directory such as `/home/myapp/script/any_module_folder/test.lua`, this file will be loaded rather than the one in the global search path. 
 
-### Package Dependencies
+### File Search Order
 Files in current working directory are always searched first (including those in zipped archive files) before we resolve to global search path. Moreover, search path added last is actually searched first.
+There is one exception, if NPL is run with dev directory in its command line `dev="dev_folder"`, NPL packages in `dev_folder` are loaded before zipped archive files. This allows one to use the latest source code during development.
+
 For example: 
 ```lua
 NPL.load("npl_packages/A/")
