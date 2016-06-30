@@ -1,4 +1,4 @@
-# Drawing With 2D 
+# Drawing With 2D API
 There are two low-level ways to draw 2d graphical objects. 
 - One is via creating ParaUIObject controls (like buttons, containers, editbox). These controls are managed in C++ and created in NPL scripts. 
 - The other is creating owner draw ParaUIObject, and do all the drawings with Painting API in NPL scripts, such as draw rect, lines, text, etc. 
