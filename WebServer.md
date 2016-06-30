@@ -187,30 +187,38 @@ npl bootstrapper="script/apps/WebServer/shell_loop_webserver.lua" config="script
 ### Web Server configuration file
 More info, see `script/apps/WebServer/test/webserver.config.xml`
 ```xml
-  <!--which HTTP ip and port this server listens to. -->
+<?xml version="1.0" encoding="utf-8"?>
+<!-- web server configuration file: this node can be child node, thus embedded in shared xml -->
+<WebServer>
+<!--which HTTP ip and port this server listens to. -->
   <servers>
-    <!-- currently only one server per thread is supported. In future we will support multiple. 
-    @param host: which ip port to listen to. if * it means all.
-    @thread_name: which NPL host_state_name (thread) this server runs on. if "" or omitted, it means the calling thread. 
+    <!--
+    @param host, port: which ip port to listen to. if * it means all.
+    @param polling_interval: time in milliseconds to poll(socket.select) to sending/receiving data. default to 10 milliseconds, which is as fast as possible.
+    @param thread_name: which NPL host_state_name (thread) this server runs on. if "" or omitted, it means the calling thread. 
      one thread can only host one http server. 
     -->
-    <server host="*" port="8080" host_state_name="">
+    <server host="*" port="8080" polling_interval="100" host_state_name="">
       <defaultHost rules_id="simple_rule"></defaultHost>
       <virtualhosts>
         <host name="www.sitename.com" rules_id="simple_rule"></host>
       </virtualhosts>
     </server>
   </servers>
-
+  
   <!--rules used when starting a web server. Multiple rules with different id can be defined. --> 
   <rules id="simple_rule">
     <!--URI remapping example-->
-    <rule match="^[^%./]*/$" with="WebServer.redirecthandler" params='{"readme.txt"}'></rule>
-    <!--cgiluahandler example-->
-    <!--<rule match='{"%.lp$", "%.lp/.*$", "%.lua$", "%.lua/.*$" }' with="WebServer.cgiluahandler.makeHandler" params='web/test'></rule>-->
-    <!--filehandler example, base dir is where the root file directory is. -->
+    <rule match="^[^%./]*/$" with="WebServer.redirecthandler" params='{"/index.html"}'></rule>
+    <!--npl script example-->
+    <!--<rule match="%.lua$" with="WebServer.makeGenericHandler" params='{docroot="script/apps/WebServer/test", params={}, extra_vars=nil}'></rule>-->
+    <rule match='{"%.lua$", "^[/%w_]+$"}' with="WebServer.npl_script_handler" params='%CD%'></rule>
+    <!--npl server page example-->
+    <rule match="%.page$" with="WebServer.npl_page_handler" params='%CD%'></rule>
+    <!--filehandler example, base dir is where the root file directory is. %CD% means current file's directory-->
     <rule match="." with="WebServer.filehandler" params='{baseDir = "%CD%"}'></rule>
   </rules>
+</WebServer>
 ```
 
 Each server can have a default host and multiple virtual hosts.  Each host must be associated with a rule_id.
