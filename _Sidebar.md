@@ -2,6 +2,7 @@
 * [[What is NPL?|WhatIsNPL]]
   * [[Install Guide|InstallGuide]]
   * [[Projects written in NPL|projects]]
+  * [[NPL vs Lua|NPLVsLua]]
 * [[Getting Started|GettingStarted]]
   * [[Tutorial: HelloWorld|TutorialHelloWorld]]
   * [[Source Code Overview|SourceCodeOverview]]
