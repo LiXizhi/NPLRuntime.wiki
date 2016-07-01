@@ -6,6 +6,7 @@
   * [[Tutorial: HelloWorld|TutorialHelloWorld]]
   * [[Source Code Overview|SourceCodeOverview]]
   * [[NPL Code Wiki|NPLCodeWiki]]
+  * [[Debugging And Logs|DebugAndLog]]
 * [[Basic Concepts|BasicConcept]]
   * [[bootstrapper]]
   * [[Activation file|ActivationFile]]
