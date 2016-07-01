@@ -9,7 +9,7 @@ All dynamic language runtimes must embed one or more compiler implementations in
 
 For example, some version of JAVA, python, mono C#, objective C are first compiled into [LLVM](http://llvm.org/) bytecode, and then the LLVM runtime compiles the bytecode to machine code.  LLVM byte code is similar to lua or luajit byte code. Java/Python/MonoC# runtime embeds LLVM compiler in the same way as we embed lua/luajit in NPL. The difference is that LLVM is large and based on C/C++ syntax; but luajit is really small, and based on lua syntax. Languages like Java/Python/C# also have tons of host API in additional to LLVM in the same way of NPL hosting lua. This is why lua is designed to be an [embedded language](https://www.lua.org/ddj.html) over which other host languages can be devised. 
 
-Here are some facts about NPL vs Lua:
+### Facts about NPL vs Lua:
 - NPL provides its own set of libraries written in NPL scripts, whose syntax is 100% compatible with Lua. This means that one can use any existing Lua code in NPL script, but the reverse is NOT possible. 
 - NPL runtime has over 700 000 lines of C/C++ [NPL Host API](https://codedocs.xyz/LiXizhi/NPLRuntime/) code (not counting third-party library files), on which all  NPL library files depends on. In NPL, we advise writing NPL modules in our recommend way, rather than using Lua's `require` function to load any external third-party modules. 
 - NPL library has over 1 000 000 lines of NPL script code covering many aspects of general-purpose programming. They are distributed as open source [[NPL packages|npl_packages]]. You are welcome to contribute your own NPL package utilizing our rich set of host API and libraries.
