@@ -28,6 +28,7 @@ Sometimes inserting logs into code can be inefficient. One can also use NPL debu
 
 We also provide open source NPL debugger that is integrated with visual studio and vscode, see [[NPLCodeWiki]] for details.
 
+![npldebugger](https://cloud.githubusercontent.com/assets/94537/14600035/5c626b10-058d-11e6-886f-be5954010bf4.png)
 
 
 
