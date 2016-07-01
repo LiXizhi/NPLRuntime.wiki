@@ -24,7 +24,7 @@ A good practice is to insert permanent log line with debug level set to `debug` 
 
 
 ## Use A Graphical Debugger
-Sometimes inserting logs into code can be inefficient. One can also use NPL debugger to debug code via HTTP in a HTML5 web browser with nice GUI. 
+Sometimes inserting logs into code can be inefficient. One can also use NPL HTTP debugger to debug code via HTTP in a HTML5 web browser with nice GUI. NPL HTTP Debugger allows you to debug remote process, such as debugging linux/android/ios NPL process on a windows or mac computer. 
 
 We also provide open source NPL debugger that is integrated with visual studio and vscode, see [[NPLCodeWiki]] for details.
 
