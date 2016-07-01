@@ -3,7 +3,10 @@
 
 ## Introduction to Table Database
 A schema-less, server-less, NoSQL database able to process big data in multiple NPL threads, with extremly intuitive table-like API, 
-automatic indexing and extremly fast searching, keeping data and algorithm in one system *just like how the human brain works*.
+automatic indexing and extremely fast searching, keeping data and algorithm in one system *just like how the human brain works*.
+
+## Local Storage API vs Full-Database solution 
+The raw table database has no configuration file. Please regard the raw table database as a local storage API provided by NPL, rather than a full-featured database solution. However its performance is good enough to be used as the database engine for medium sized projects. You need to write application-level code to have something like authentication, and data replication/hashing on multiple computers, etc. However, in future, some of these functions may be provided as additional libraries on top of the raw table database to provide enterprise level database solution that runs on multiple nodes.  
 
 ## Performance
 Following is tested on my Intel-i7-3GHZ CPU. See [test folder](https://github.com/NPLPackages/main/blob/master/script/ide/System/Database/test/test_TableDatabase.lua) for test source code.
