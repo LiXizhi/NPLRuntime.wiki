@@ -25,7 +25,8 @@ NPL runtime state can run on top of three compiler frameworks simultaneously:
 - C/C++
 - Mono/C# compiler
 Which means that you can write code with all NPL API and framework features in either of the above three compilers, and these code can communicate with one another with `NPL.activate` in the same NPL runtime process.  Please see [[NPL Architecture|NPLArchitecture]] for details. 
-Code targeting C/C++ should be pre-compiled. The other two can be compiled on the fly. 
+
+> Code targeting C/C++ should be pre-compiled. The other two can be compiled on the fly. 
 
 
 
