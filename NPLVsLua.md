@@ -28,6 +28,11 @@ Which means that you can write code with all NPL API and framework features in e
 
 > Code targeting C/C++ should be pre-compiled. The other two can be compiled on the fly. 
 
+## References
+Figure 1.0: [NPL Architecture Stack](https://sketchboard.me/NzZQDl1sCrGu#/)
+
+![NPL Architecture Stack](https://github.com/LiXizhi/wiki/blob/master/images/nplarchitecturestack.png)
+
 
 
 
