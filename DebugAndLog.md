@@ -1,0 +1,35 @@
+## Debugging And Logs
+There are many ways to debug your NPL scripts, including printing logs, via [[NPL Code Wiki|NPLCodeWiki]], or via IDE like visual studio or vscode, etc.  
+
+## Logs in NPL
+`log.txt` file is the most important place to look for errors. When your application starts, NPL runtime will create a new `log.txt` in the current working directory. 
+
+### Rule of Silence
+The entire Unix system is built on top of the philosophy of [rule of silence](http://www.linfo.org/rule_of_silence.html), which advocate every program to output nothing to standard library unless absolutely necessary. 
+
+So by default, NPL runtime output nothing to standard output. All NPL standard output API like `log`, `print`, `echo` write content to `log.txt` instead of standard output. There is only one hidden API `io.write` which can be used to write to standard output. 
+
+By default, NPL runtime and its libraries output many info to log files. This log file can grow big if your server runs for days. There are two ways to do it, use a timer (or external shell script) to backup or redirect log.txt` to a different file everyday, or change the default log level to error, which only output fatal errors to log. Application developers can also write their own logs to several files simultaneously, please see `script/ide/log.lua` for details.
+
+When application starts, one can also change the default log file name, or whether it will overwrite existing `log.txt` or append to it. Please refer to log interface C++ API for details.
+
+### Use Logs For Debugging
+The default log level of NPL write lots of logs to `log.txt`. At development time, it is good practice to keep this file open in a text editor that can automatically refresh when file content is changed. 
+
+When you feel something goes wrong, search for `error` or `runtime error` in `log.txt`. NPL Code Wiki may provide a filter, where you can filter logs via GUI. 
+
+Many script programmers like to insert `echo({params, ...})` in code to output debug info to `log.txt`, and when code is working, these `echo` lines are commented out. 
+
+A good practice is to insert permanent log line with debug level set to `debug` like `LOG.std(nil, "debug", "modulename", "some text", ...)`.
+
+
+## Use A Graphical Debugger
+Sometimes inserting logs into code can be inefficient. One can also use NPL debugger to debug code via HTTP in a HTML5 web browser with nice GUI. 
+
+We also provide open source NPL debugger that is integrated with visual studio and vscode, see [[NPLCodeWiki]] for details.
+
+
+
+
+
+
