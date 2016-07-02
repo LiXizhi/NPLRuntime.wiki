@@ -110,11 +110,6 @@ To scale up to even more data and requests, we devide data with machines and use
 programming logics for communications. In this way, we control all the logics with our own code, 
 rather than using general-purpose solutions like memcached, MangoDB(NoSQL), or SQLServer, etc. 
 
-```
-NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
-local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
-```
-
 ## Implementation Details
 * Each data table(collections of data) is stored in a single sqlite database file.
 * Each database file contains a indexed mapping from object-id to object-table(document). 
