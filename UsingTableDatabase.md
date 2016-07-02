@@ -98,7 +98,7 @@ can easily get a throughput of `6000` write commands per second (i.e. could be `
 The following solution give you ACID of a single command. After issuing a really important group of commands, and you want to ensure that these commands are actually successful like a transaction, the client can issue a `waitflush` command to check if the previous commands are successful. Please note that `waitflush` command may take up to 3 seconds or `Store.AutoFlushInterval` to return. You can make all calls asynchronous, so 99.99% times user get a fast feed back, but there is a very low chance that user may be informed of failure after 3 seconds. On client side, you may also need to prevent user to issue next transaction in 3 seconds,
 In most cases, users do not click mouse that quick, so this hidden logic goes barely noticed.
 
-The limitation of the above approach is that you can only know whether a group of commands has been successful flushed to disk, but you can not rollback your changes, nor can you know which commands fail and which are successful in case of multiple commands.  
+The limitation of the above approach is that you can only know whether a group of commands has been successfully flushed to disk, but you can not rollback your changes, nor can you know which commands fail and which are successful in case of multiple commands.  
 
 ## Opinion on Software Achitecture
 Like the brain, we recommend that each computer manages its own chunk of data. 
