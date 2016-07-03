@@ -163,10 +163,38 @@ Some notes:
 ### Bulk Operations and Message Deliver Guarantee
 Table database usually has a high throughout such as 5000-10000 requests/sec. However, if you are doing bulk insertion of millions of records. You should do chunk by chunk using callbacks, otherwise you will either reach the limit of NPL thread buffer or TCP socket buffer(in case it is remote process).  A good way is to send 1000 requests in each chunk, and when all is completed, you can send another chunk. This way you can get a good throughput with message delivery guarantees.
 
-Following is example of inserting 100000 records.
+Following is example of inserting 100000 records. You can paste following code to NPL Code Wiki's console to test.
 ```lua
-```
+	NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+	local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+	local db = TableDatabase:new():connect("temp/mydatabase/");
+	db.TestBulkOps:makeEmpty({}, function()  end);
 
+	local total_records = 100000;
+	local chunk_size = 1000;
+
+	local count = 0;
+	local function DoNextChunk()
+		local finished = 0;
+		for i=1, chunk_size do
+			count = count + 1;
+			if(count > total_records) then
+				break;
+			end
+			db.TestBulkOps:insertOne({count=count, data=math.random(), }, function(err, data)
+				finished = finished +1;
+				if(count == total_records) then
+					echo({"all operations are finished"});
+				elseif(finished == chunk_size) then
+					echo({"a chunk is done", count});
+					DoNextChunk();
+				end
+			end)
+		end
+	end
+	DoNextChunk();
+```
+> Never use synchronous API to do bulk operation, it will only give you 20 requests per second.
 
 ### Async vs Sync API
 Table database provides only asynchronous API. However, it also has a synchronous interface which is built on top of async API, but one has to manually enable it during initialization. 
