@@ -149,3 +149,5 @@ In the following example, only one record is inserted and updated in the databas
     -- let's fetch again, this will only give one record with updated email="firstone"
     db.User:find({name="LXZ2"}, function(err, user) echo(user);   end)
 ```
+
+> In table database, the programmer should be very careful, not to call `findOne` with field that is not unique. Instead one should use `find` command to get records with non-unique keys. In case, you make a mistake during development, please use `DB manager` in NPL code wiki to remove any unique-index that you accidentally create. 
