@@ -119,3 +119,31 @@ rather than using general-purpose solutions like memcached, MangoDB(NoSQL), or S
 
 The above general idea can also be found in commercial database engine like [CortexDB](http://cortex-ag.com/), see below.
 ![tabledb](https://cloud.githubusercontent.com/assets/94537/15766809/45a99964-2975-11e6-8e02-0ee797b1d4ce.png)
+
+
+## User Guide
+
+### Auto Key Index
+By default, when you are inserting records into the database, it will have only one internal unique key called `_id`.
+When you issue a `findOne` command on a given field, such as `name`. The database will add a new unique-key called `name`, and rebuild the index table for all existing records. In case, there are duplicated keys in existing records, only the first one is used. 
+
+When there is already a unqiue-key on `name`, any subsequent insertOne command will actually be turned to updateOne commands automatically if any of unique-keys has matching record in the database.
+```lua
+    NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+    local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+    -- this will start both db client and db server if not.
+    local db = TableDatabase:new():connect("temp/mydatabase/", function() end);
+
+    -- Note: `db.User` will automatically create the `User` collection table if not.
+    -- clear all data
+    db.User:makeEmpty({}, function(err, count) end);
+    -- insert  one
+    db.User:insertOne({name="LXZ2", password="123", email="firstone"}, function(err, data)  echo(data)  end)
+    -- this will auto-add  unique-index on `name` field
+    db.User:findOne({name="LXZ2"}, function(err, user) echo(user);   end)
+    -- insert recording with unique name again.
+    -- Since there is already a unique key, it will actually turn insert into update command
+    db.User:insertOne({name="LXZ2", email="insert duplicate with same key"}, function(err, data)  echo(data)  end)
+    -- let's fetch again, this will only give one record with updated email="firstone"
+    db.User:find({name="LXZ2"}, function(err, user) echo(user);   end)
+```
