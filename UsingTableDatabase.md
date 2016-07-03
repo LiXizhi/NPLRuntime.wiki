@@ -128,6 +128,8 @@ By default, when you are inserting records into the database, it will have only 
 When you issue a `findOne` command on a given field, such as `name`. The database will add a new unique-key called `name`, and rebuild the index table for all existing records. In case, there are duplicated keys in existing records, only the first one is used. 
 
 When there is already a unqiue-key on `name`, any subsequent insertOne command will actually be turned to updateOne commands automatically if any of unique-keys has matching record in the database.
+
+In the following example, only one record is inserted and updated in the database.
 ```lua
     NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
     local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
