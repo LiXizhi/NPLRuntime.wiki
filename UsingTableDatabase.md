@@ -160,6 +160,13 @@ Some notes:
 - `find` current implementation for fetching records without unique-index is very slow, since we have to do a linear search of all records. This may be changed in future. 
 - calling `find` with multiple fields is currently not supported yet.  The current implementation will simply try all fields provided and check to see if it contains an index table and create one if index does not exists. In future, this may be changed
 
+### Bulk Operations and Message Deliver Guarantee
+Table database usually has a high throughout such as 5000-10000 requests/sec. However, if you are doing bulk insertion of millions of records. You should do chunk by chunk using callbacks, otherwise you will either reach the limit of NPL thread buffer or TCP socket buffer(in case it is remote process).  A good way is to send 1000 requests in each chunk, and when all is completed, you can send another chunk. This way you can get a good throughput with message delivery guarantees.
+
+Following is example of inserting 100000 records.
+```lua
+```
+
 
 ### Async vs Sync API
 Table database provides only asynchronous API. However, it also has a synchronous interface which is built on top of async API, but one has to manually enable it during initialization. 
