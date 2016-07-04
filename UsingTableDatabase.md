@@ -20,7 +20,7 @@ Averaged value from 10000 operations:
    * i.e. same as above, but with findOne operation
 * Randomly mixing CRUD operations: `6451 query/s`
    * i.e. same as above, but randomly calling Create/Read/Update/Delete (CRUD) on the same auto-indexed table.
-* Round trip latency: `11ms` or 85 query/s
+* Round trip latency call: 12000 query/s (sync mode),  11ms or 85 query/s (async mode due to NPL time slice)
    * i.e. Round strip means start next operation after previous one is returned. This is latency test.
 
 ### Run With Aggressive Mode
@@ -257,4 +257,3 @@ When the first `yield()` is called, the execution of page rendering is paused. I
 Then we started another async task to fetch all users in the database, and called yield immediately to wait for its results. This time we passed some parameter `resume(err, users)`,  everything passed to resume will be returned from yield() function. So `err, users = yield(true)` will return the `users` table when it returns. 
 
 Please note, we recommend you pass a boolean `err` as first parameter to `resume`, since all of our async API follows the same rule. Also note that we passed true to the second `yield` function, which tells to page renderer to output error and stop execution immediately. If you want to handle the error yourself, please pass nothing to yield like `err, users = yield()`
-
