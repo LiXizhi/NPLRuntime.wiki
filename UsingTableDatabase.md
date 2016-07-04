@@ -47,10 +47,8 @@ Code Examples:
 	db.User:insertOne({name="LXZ2", password="123", email="lixizhi@yeah.net"}, function(err, data)  echo(data) 	end)
 	-- update one
 	db.User:updateOne({name="LXZ2",}, {name="LXZ2", password="2"}, function(err, data)  echo(data) end)
-	-- add some new field
-	db.User:updateOne({name="LXZ2", some_new_field="new"}, function(err, data)  echo(data) end)
 	-- force flush to disk, otherwise the db IO thread will do this at fixed interval
-    db.User:flush({}, function(err, bFlushed) echo("flushed: "..tostring(bFlushed)) end);
+	db.User:flush({}, function(err, bFlushed) echo("flushed: "..tostring(bFlushed)) end);
 	-- select one, this will automatically create `name` index
 	db.User:findOne({name="LXZ"}, function(err, user) echo(user);	end)
 	-- search on non-indexed rows
