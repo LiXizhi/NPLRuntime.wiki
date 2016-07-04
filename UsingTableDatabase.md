@@ -195,26 +195,25 @@ Following is example of inserting 100000 records. You can paste following code t
 > Never use synchronous API to do bulk operation, it will only give you 20 requests per second.
 
 ### Async vs Sync API
-Table database provides only asynchronous API. However, it also has a synchronous interface which is built on top of async API, but one has to manually enable it during initialization. 
+Table database provides both sync and asynchronous API, and they can be use simultaneously. 
+However, sync interface is disabled by default. One has to manually enable it, such as during initialization.
+In sync interface, if you do not provide a callback function, then the API block until result is returned, otherwise the API return AsyncTask object immediately. See following example:
 
-The sync interface is that if you do not provide a callback function then it is a sync API. See following example:
 ```lua
-    -- enable sync mode once and for all in current thread.
-    local IORequest = commonlib.gettable("System.Database.IORequest");
-    IORequest.EnableSyncMode = true;
-
-    -- asynchrounous call
-    db.User:insertOne({name="LXZ2", password="123", email="firstone"}, function(err, data)  echo(data)  end)
-    -- synchronous call
-    local err, data = db.User:insertOne({name="LXZ2", email="sync mode"})
+-- enable sync mode once and for all in current thread.
+db:EnableSyncMode(true);
+-- synchronous call will block until data is fetched. 
+local err, data = db.User:insertOne({name="LXZ2", email="sync mode"})
+-- async call return a task object immediately without waiting result. 
+local task = db.User:insertOne({name="LXZ2", email="sync mode"}, function(err, data) end)
 ```
-Synchronous call will pause the entire NPL thread, and is `NOT` the recommended to use, that is why we disabled this feature `IORequest.EnableSyncMode` by default. 
+
+Synchronous call will pause the entire NPL thread, and is `NOT` the recommended to use, that is why we disabled this feature by default. 
 
 Instead, during web development, there is another way to use async API in synchronous way, which is to use coroutine.
 In NPL web server, we provide `resume/yield`. See [[NPLServerPage]]'s mixing sync/async code section. 
 
 #### Mixing Async Code with Yield/Resume
-
 The processing of a web page usually consists of two phases. 
 * One is fetching data from database engine, which usually takes over 95% of the total time. 
 * The other is page rendering, which is CPU-bound and takes only 5% of total request time. 
