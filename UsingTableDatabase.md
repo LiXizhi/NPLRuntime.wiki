@@ -12,18 +12,21 @@ The raw table database has no configuration file. Please regard the raw table da
 Following is tested on my Intel-i7-3GHZ CPU. See [test folder](https://github.com/NPLPackages/main/blob/master/script/ide/System/Database/test/test_TableDatabase.lua) for test source code.
 
 ### Run With Conservative Mode
-Averaged value from 10000 operations:
+Following is averaged value from 100000+ operations in a single thread
 
-* Random inserts: `6329 query/s`
-   * i.e. start next operation immediately, without waiting for the first one to return.
-* Random select with auto-index: `7407 query/s`
-   * i.e. same as above, but with findOne operation
-* Randomly mixing CRUD operations: `6451 query/s`
-   * i.e. same as above, but randomly calling Create/Read/Update/Delete (CRUD) on the same auto-indexed table.
+* Random non-index insert: `43478 inserts/second`
+   * Async API tested with default configuration with 1 million records on a single thread.
 * Round trip latency call: 
-   * Blocking API: `12000 query/s`
-   * Non-blocking API: 11ms or 85 query/s (due to NPL time slice)
+   * Blocking API: `20000 query/s`
+   * Non-blocking API: `11ms` or `85 query/s` (due to NPL time slice)
    * i.e. Round strip means start next operation after previous one is returned. This is latency test.
+* Random indexed inserts: `17953 query/s`
+   * i.e. start next operation immediately, without waiting for the first one to return.
+* Random select with auto-index: `18761 query/s`
+   * i.e. same as above, but with findOne operation. 
+* Randomly mixing CRUD operations: `965-7518` query/s
+   * i.e. same as above, but randomly calling Create/Read/Update/Delete (CRUD) on the same auto-indexed table.
+   * Mixing read/write can be slow when database grows bigger. e.g. you can get `18000 CRUD/s` for just 10000 records. 
 
 ### Run With Aggressive Mode
 One can also use in-memory journal file or ignore OS disk write feedback to further increase DB throughput by 30-100% percent.
@@ -63,7 +66,7 @@ Code Examples:
 	db.User:waitflush({}, function(err, data) echo({data, "data is flushed"}) end);
 	-- find all rows
 	db.User:find({}, function(err, rows) echo(rows); end);
-	-- set cache to 2000KB, turn synchronous IO off, and use in-memory journal and 
+	-- set cache to 2000KB (default), turn synchronous IO off, and use in-memory journal and 
 	db.User:exec({CacheSize=-2000, IgnoreOSCrash=true, IgnoreAppCrash=true}, function(err, data) end);
 	-- run sql command 
 	db.User:exec("PRAGMA synchronous = ON", function(err, data) echo("mode changed") end);
@@ -86,17 +89,15 @@ Current SQL/NoSQL implementation can not satisfy following requirements at the s
 
 ## About Transactions
 Each `write/insert` operation is by default a write command (virtual transaction). 
-We will periodically (default is 3 seconds, see `Store.AutoFlushInterval`) flush all queued commands into disk. 
+We will periodically (default is 50ms, see `Store.AutoFlushInterval`) flush all queued commands into disk. 
 Everything during these period will either succeed or fail. 
 If you are worried about data lose, you can manually invoke `flush` command, however doing so 
 will greatly compromise performance. Please note `flush` command will affect the overall throughput of the entire DB system.
-In general, you can only get about `20-100` flush(real transactions) per second. Without enforcing transaction on each command, you 
-can easily get a throughput of `6000` write commands per second (i.e. could be `100 times` faster). 
+In general, you can only get about `20-100` flush(real transactions) per second. Without enforcing transaction on each command, you can easily get a throughput of `6000` write commands per second (i.e. could be `100 times` faster). 
 
 > There is one solution to get both high throughput and transaction.
 
-The following solution give you ACID of a single command. After issuing a really important group of commands, and you want to ensure that these commands are actually successful like a transaction, the client can issue a `waitflush` command to check if the previous commands are successful. Please note that `waitflush` command may take up to 3 seconds or `Store.AutoFlushInterval` to return. You can make all calls asynchronous, so 99.99% times user get a fast feed back, but there is a very low chance that user may be informed of failure after 3 seconds. On client side, you may also need to prevent user to issue next transaction in 3 seconds,
-In most cases, users do not click mouse that quick, so this hidden logic goes barely noticed.
+The following solution give you ACID of a single command. After issuing a really important group of commands, and you want to ensure that these commands are actually successful like a transaction, the client can issue a `waitflush` command to check if the previous commands are successful. Please note that `waitflush` command may take up to 50ms or `Store.AutoFlushInterval` to return. You can make all calls asynchronous, so 99.99% times user get a fast feed back, but there is a very low chance that user may be informed of failure after 50ms. On client side, you may also need to prevent user to issue next transaction in 50ms,In most cases, users do not click mouse that quick, so this hidden logic goes barely noticed.
 
 The limitation of the above approach is that you can only know whether a group of commands has been successfully flushed to disk, but you can not rollback your changes, nor can you know which commands fail and which are successful in case of multiple commands.  
 
@@ -160,41 +161,70 @@ Some notes:
 - `find` current implementation for fetching records without unique-index is very slow, since we have to do a linear search of all records. This may be changed in future. 
 - calling `find` with multiple fields is currently not supported yet.  The current implementation will simply try all fields provided and check to see if it contains an index table and create one if index does not exists. In future, this may be changed
 
-### Bulk Operations and Message Deliver Guarantee
-Table database usually has a high throughout such as 5000-10000 requests/sec. However, if you are doing bulk insertion of millions of records. You should do chunk by chunk using callbacks, otherwise you will either reach the limit of NPL thread buffer or TCP socket buffer(in case it is remote process).  A good way is to send 1000 requests in each chunk, and when all is completed, you can send another chunk. This way you can get a good throughput with message delivery guarantees.
 
-Following is example of inserting 100000 records. You can paste following code to NPL Code Wiki's console to test.
+### Write-Ahead-Log and Checkpointing
+By default, TableDatabase uses [write-ahead-log](https://www.sqlite.org/wal.html). 
+We will flush data to WAL file every 50ms; and we will do WAL checkpoint every 5 seconds or 1000 dirty pages. 
+One can configure these two intervals, like below. However, it is not recommended to change these values.
+```lua
+NPL.load("(gl)script/ide/System/Database/Store.lua");
+local Store = commonlib.gettable("System.Database.Store");
+-- We will wait for this many milliseconds when meeting the first non-queued command before commiting to disk. So if there are many commits in quick succession, it will not be IO bound. 
+Store.AutoFlushInterval = 50;
+Store.AutoCheckPointInterval = 5000;
+```
+> Checkpointing may take 10ms-1000ms depending on usage, during which time it will block all write operations, so one may experience a latency in API once in a while.
+
+### Message Queue Size
+One can set the message queue size for both the calling thread and db processor thread. 
+The default value is good enough for most situations. 
+```lua
+db.name:exec({QueueSize=10001});
+```
+
+### Memory Cache Size
+Change the suggested maximum number of database disk pages that TableDatabase will hold in memory at once per open database file. The default suggested cache size is -2000, which means the cache size is limited to 2048KB of memory. You can set it to a much bigger value, since it is only allocated on demand. Negative value is KB, Positive is number of pages, each page is 4KB. 
+```lua
+db.name:exec({CacheSize=-2000});
+```
+
+### Bulk Operations and Message Deliver Guarantee
+Table database usually has a high throughout such as 5000-40000 requests/sec. However, if you are doing bulk insertion of millions of records. You should do chunk by chunk using callbacks, otherwise you will either reach the limit of NPL thread buffer or TCP socket buffer(in case it is remote process).  A good way is to keep at most 1000 active requests at any one time (`System.Concurrency` has helper class for this kind of jobs). This way you can get a good throughput with message delivery guarantees.
+
+Following is example of inserting 1 million records (takes about 23 seconds). You can paste following code to NPL Code Wiki's console to test.
 ```lua
 	NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
 	local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+
+        -- this will start both db client and db server if not.
 	local db = TableDatabase:new():connect("temp/mydatabase/");
-	db.TestBulkOps:makeEmpty({}, function()  end);
+	
+	db.insertNoIndex:makeEmpty({});
+	db.insertNoIndex:flush({});
+		
+	NPL.load("(gl)script/ide/Debugger/NPLProfiler.lua");
+	local npl_profiler = commonlib.gettable("commonlib.npl_profiler");
+	npl_profiler.perf_reset();
 
-	local total_records = 100000;
-	local chunk_size = 1000;
-
-	local count = 0;
-	local function DoNextChunk()
-		local finished = 0;
-		for i=1, chunk_size do
-			count = count + 1;
-			if(count > total_records) then
-				break;
+	npl_profiler.perf_begin("tableDB_BlockingAPILatency", true)
+	local total_times = 1000000; -- a million non-indexed insert operation
+	local max_jobs = 1000; -- concurrent jobs count
+	NPL.load("(gl)script/ide/System/Concurrent/Parallel.lua");
+	local Parallel = commonlib.gettable("System.Concurrent.Parallel");
+	local p = Parallel:new():init()
+	p:RunManyTimes(function(count)
+		db.insertNoIndex:insertOne({count=count, data=math.random()}, function(err, data)
+			if(err) then
+				echo({err, data});
 			end
-			db.TestBulkOps:insertOne({count=count, data=math.random(), }, function(err, data)
-				finished = finished +1;
-				if(count == total_records) then
-					echo({"all operations are finished"});
-				elseif(finished == chunk_size) then
-					echo({"a chunk is done", count});
-					DoNextChunk();
-				end
-			end)
-		end
-	end
-	DoNextChunk();
+			p:Next();
+		end)
+	end, total_times, max_jobs):OnFinished(function(total)
+		npl_profiler.perf_end("tableDB_BlockingAPILatency", true)
+		log(commonlib.serialize(npl_profiler.perf_get(), true));			
+	end);
 ```
-> Never use synchronous API to do bulk operation, it will only give you 20 requests per second.
+> In future version, we may support build-in Bulk API.
 
 ### Async vs Sync API
 Table database provides both sync and asynchronous API, and they can be use simultaneously. 
@@ -214,48 +244,3 @@ Synchronous call will pause the entire NPL thread, and is `NOT` the recommended 
 
 Instead, during web development, there is another way to use async API in synchronous way, which is to use coroutine.
 In NPL web server, we provide `resume/yield`. See [[NPLServerPage]]'s mixing sync/async code section. 
-
-#### Mixing Async Code with Yield/Resume
-The processing of a web page usually consists of two phases. 
-* One is fetching data from database engine, which usually takes over 95% of the total time. 
-* The other is page rendering, which is CPU-bound and takes only 5% of total request time. 
-
-|    |query database and wait for database result            | MVC Render |
-|----|-------------------------------------------------------|------------|
-| duration |95%                                              | 5%         |
-
-With NPL's `yield` method, it allows other web requests to be processed concurrently in the 90% interval while waiting database result on the `same` system-level thread. See following code to see how easy to mix async-code with template-based page rendering code. This allows us to serve `5000 requests/sec` in a single NPL thread concurrently, even if each request takes 30ms seconds to fetch from database.
-
-Following is excerpt from our `helloworld.page` example.
-```lua
-<?
--- connect to TableDatabase (a NoSQL db engine written in NPL)
-db = TableDatabase:new():connect("database/npl/", function() end);
-
--- insert 5 records to database asynchronously.
-local finishedCount = 0;
-for i=1, 5 do
-	db.TestUser:insertOne({name=("user"..i), password="1"}, function(err, data)
-		finishedCount = finishedCount + 1;
-		if(finishedCount == 5) then
-			resume();
-		end
-	end);
-end
-yield(); -- async wait when job is done
-
--- fetch all users from database asynchronously.
-db.TestUser:find({}, function(err, users)  resume(err, users); end);
-err, users = yield(true); -- async wait when job is done
-?>
-
-<?npl for i, user in ipairs(users) do ?>
-	i = <?=i?>, name=<? echo(user.name) ?> <br/>
-<?npl end ?>
-```
-**Code Explanation**:
-When the first `yield()` is called, the execution of page rendering is paused. It will be resumed by the result of a previous async task. In our case, when all five users have been inserted to our database, we will call `resume()`, which will immediately resume page execution from last yield (paused) code position. 
-
-Then we started another async task to fetch all users in the database, and called yield immediately to wait for its results. This time we passed some parameter `resume(err, users)`,  everything passed to resume will be returned from yield() function. So `err, users = yield(true)` will return the `users` table when it returns. 
-
-Please note, we recommend you pass a boolean `err` as first parameter to `resume`, since all of our async API follows the same rule. Also note that we passed true to the second `yield` function, which tells to page renderer to output error and stop execution immediately. If you want to handle the error yourself, please pass nothing to yield like `err, users = yield()`
