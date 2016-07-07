@@ -248,7 +248,7 @@ In NPL web server, we provide `resume/yield`. See [[NPLServerPage]]'s mixing syn
 ### Always Use Models
 In typical web applications, we use model/view/controller (or MVC) architecture. 
 A model is usually a wrapper of a single schema-less database record in TableDatabase. 
-Usually a model should provide CRUB(create/read/update/delete) operations according to user-defined query. 
+Usually a model should provide CRUD(create/read/update/delete) operations according to user-defined query. 
 It is the model's responsibility to ensure input/output are valid, such as whether a string is too long, or whether the caller is querying with a non-indexed key. 
 
 In case, you are using client side controllers, one can use a router page to automatically redirect URL AJAX queries to the model's function calls. 
