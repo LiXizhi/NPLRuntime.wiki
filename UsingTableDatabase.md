@@ -255,8 +255,9 @@ In case, you are using client side controllers, one can use a router page to aut
 
 For a complete example of url redirection and model class, please see `script/apps/WebServer/admin/wp-content/pages/wiki/routes.page` and `script/apps/WebServer/admin/wp-content/pages/models/base.page`
 
-Following code illustrate the basic ideas
-router page
+Following code illustrates the basic ideas.
+
+Router page such as in `routes.page`
 ```lua
 		local model = models and models[modelname];
 		if(not model) then
