@@ -244,3 +244,75 @@ Synchronous call will pause the entire NPL thread, and is `NOT` the recommended 
 
 Instead, during web development, there is another way to use async API in synchronous way, which is to use coroutine.
 In NPL web server, we provide `resume/yield`. See [[NPLServerPage]]'s mixing sync/async code section. 
+
+### Always Use Models
+In typical web applications, we use model/view/controller (or MVC) architecture. 
+A model is usually a wrapper of a single schema-less database record in TableDatabase. 
+Usually a model should provide CRUB(create/read/update/delete) operations according to user-defined query. 
+It is the model's responsibility to ensure input/output are valid, such as whether a string is too long, or whether the caller is querying with a non-indexed key. 
+
+In case, you are using client side controllers, one can use a router page to automatically redirect URL AJAX queries to the model's function calls. 
+
+For a complete example of url redirection and model class, please see `script/apps/WebServer/admin/wp-content/pages/wiki/routes.page` and `script/apps/WebServer/admin/wp-content/pages/models/base.page`
+
+Following code illustrate the basic ideas
+router page
+```lua
+		local model = models and models[modelname];
+		if(not model) then
+			return response:status(404):send({message="model not found"});
+		else
+			model = model:new();
+		end
+
+		-- redirect CRUB URL to method in model.
+		if(request:GetMethod() == "GET") then
+			if(model.get) then
+				local result = model:get(request:getparams());
+				return response:send(result);
+			end
+		elseif(request:GetMethod() == "PUT") then
+			if(params and params:match("^new")) then
+				if(model.create) then
+					local result = model:create(request:getparams());
+					return response:send(result);
+				end
+			else
+				if(model.update) then
+					local result = model:update(request:getparams());
+					return response:send(result);
+				end
+			end
+		elseif(request:GetMethod() == "DELETE") then
+			if(model.delete) then
+				local result = model:delete(request:getparams());
+				return response:send(result);
+			end
+		end
+```
+
+And in model class, such as `models/site.page`
+```lua
+<?npl
+--[[
+Title: a single web site of a user
+Author: LiXizhi
+Date: 2016/6/28
+]]
+include_once("base.page");
+
+local site = inherit(models.base, gettable("models.site"));
+
+site.db_name = "site";
+
+function site:ctor()
+	-- unique name of the website, usually same as owner name
+	self:addfield("name", "string", true, 30);
+	-- markdown text description
+	self:addfield("desc", "string");
+	-- such as "https://github.com/LiXizhi/wiki"
+	self:addfield("store", "string", false, 200);
+	-- owner name, not unique
+	self:addfield("owner", "string", false, 30);
+end
+```
