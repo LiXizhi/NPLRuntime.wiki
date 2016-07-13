@@ -24,7 +24,7 @@ NPL.load("(gl)script/apps/WebServer/WebServer.lua");
 WebServer:Start("script/apps/WebServer/admin");
 ```
 ## NPL Debugger
-NPL debugger is a HTTP protocol based debugger. It can be opened from `menu::tools::NPL debugger`. 
+NPL debugger is a HTTP protocol based debugger. It can be opened from `menu::tools::NPL debugger`, or with `Ctrl+Alt+I` in paracraft.
 ![npldebugger](https://cloud.githubusercontent.com/assets/94537/14600035/5c626b10-058d-11e6-886f-be5954010bf4.png)
 
 Because it is based on HTTP and served from the same NPL runtime you are debugging, you can debug your running application from any modern web browser. For example, you can debug apps running on linux server or mobile device remotely from a windows client. However, you must make sure that the apps are started with full source code available in its running directory. 
