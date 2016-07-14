@@ -29,6 +29,15 @@ Sometimes inserting temporary log lines into code can be inefficient. One can al
 
 ![npldebugger](https://cloud.githubusercontent.com/assets/94537/14600035/5c626b10-058d-11e6-886f-be5954010bf4.png)
 
+If you have installed [NPL/Lua language service for visual studio](https://visualstudiogallery.msdn.microsoft.com/7782dc20-924a-4726-8656-d876cdbb3417), one can set HTTP-based breakpoints directly inside visual studio. 
+
+In visual studio, open your NPL script or page file, right click the line where you want to set breakpoint, and from the context menu, select `NPL Set Breakpoint Here`.  
+
+![setbreakpoint](https://cloud.githubusercontent.com/assets/94537/16826877/ccc6e736-49b3-11e6-9937-a72703a84ef2.png)
+
+If you have started your NPL process, visual studio will open the HTTP debugger page with your default web browser. This is usually something like `http://localhost:8099/debugger`. Breakpoints will be automatically set and file opened in the browser.
+
+![httpdebugger](https://cloud.githubusercontent.com/assets/94537/16826881/d7df6e04-49b3-11e6-881b-7c07324994d4.png)
 
 ### Debugger Plugin for Visual Studio 
 We also provide open source NPL debugger plugins that is integrated with visual studio and vscode, see [[InstallGuide]] for details.However, it is a little complex to install visual studio debugger plugin, please follow instruction [here: How To Install NPL Debugger for VS](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db)
