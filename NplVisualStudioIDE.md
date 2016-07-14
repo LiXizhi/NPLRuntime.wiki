@@ -71,5 +71,12 @@ One can also click `goto definition ...'  on NPL files that contains `NPL.load(.
 
 In the top toolbar of `solution explorer` of visual studio, one can click `Show All Files` icon to reveal all files relative to your project's directory, even these files are not added to your solution. This is kind of useful when browsing source code in third-party NPL packages that your project depends on. 
 
+### Debugging And Setting Breakpoint
+There are two exclusive ways to debug NPL process. 
+- One is to install [NPL_LuaDebuggerPackage](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db)
+- The other is to use the [[NPL Http Debugger|DebugAndLog]]: this is always the recommended way to debug both lua and page script files. 
 
+#### Using NPL HTTP Debugger in Visual Studio
+Make sure you have installed the [NPL/Lua language service for visual studio](https://visualstudiogallery.msdn.microsoft.com/7782dc20-924a-4726-8656-d876cdbb3417)
+In visual studio, open your NPL script or page file, right click the line where you want to set breakpoint, and from the context menu, select `NPL Set Breakpoint Here`. See [[NPL Http Debugger|DebugAndLog]] for details. 
 
