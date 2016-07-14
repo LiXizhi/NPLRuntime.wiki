@@ -81,3 +81,4 @@ Make sure you have installed the [NPL/Lua language service for visual studio](ht
 
 In visual studio, open your NPL script or page file, right click the line where you want to set breakpoint, and from the context menu, select `NPL Set Breakpoint Here`. See [[NPL Http Debugger|DebugAndLog]] for details. 
 
+![setbreakpoint](https://cloud.githubusercontent.com/assets/94537/16826877/ccc6e736-49b3-11e6-9937-a72703a84ef2.png)
