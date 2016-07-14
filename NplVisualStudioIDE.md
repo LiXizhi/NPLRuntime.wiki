@@ -77,6 +77,7 @@ There are two exclusive ways to debug NPL process.
 - The other is to use the [[NPL Http Debugger|DebugAndLog]]: this is always the recommended way to debug both lua and page script files. 
 
 #### Using NPL HTTP Debugger in Visual Studio
-Make sure you have installed the [NPL/Lua language service for visual studio](https://visualstudiogallery.msdn.microsoft.com/7782dc20-924a-4726-8656-d876cdbb3417)
+Make sure you have installed the [NPL/Lua language service for visual studio](https://visualstudiogallery.msdn.microsoft.com/7782dc20-924a-4726-8656-d876cdbb3417).
+
 In visual studio, open your NPL script or page file, right click the line where you want to set breakpoint, and from the context menu, select `NPL Set Breakpoint Here`. See [[NPL Http Debugger|DebugAndLog]] for details. 
 
