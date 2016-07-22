@@ -1,3 +1,5 @@
+> We highly recommend the native database system in NPL: [[TableDatabase|UsingTableDatabase]]. It is way faster and built-in with NPL runtime. 
+
 ## Using MySql Client
 
 ### Install Guide
