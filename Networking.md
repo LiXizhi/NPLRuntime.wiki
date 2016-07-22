@@ -51,6 +51,19 @@ The following is from [[WebServer]]'s config file. You can have a general pictur
 ``` 
 Please note, the `IdleTimeout` should be set for both client and server, because timeout may occur on either side, see below for best timeout practice. `TCPKeepAlive` is only for server side. 
 
+To programmatically set parameters, see following example:
+```lua
+        local att = NPL.GetAttributeObject();
+	att:SetField("TCPKeepAlive", true);
+	att:SetField("KeepAlive", false);
+	att:SetField("IdleTimeout", false);
+	att:SetField("IdleTimeoutPeriod", 1200000);
+	NPL.SetUseCompression(true, true);
+	att:SetField("CompressionLevel", -1);
+	att:SetField("CompressionThreshold", 1024*16);
+	-- npl message queue size is set to really large
+	__rts__:SetMsgQueueSize(5000);
+```
 ### TCP Keep Alive
 If you want a persistent already-authenticated connection even there are no messages sent for duration longer than 20 seconds, you probably want to generate some kind of regular ping messages. Because otherwise, either the server or the client may consider the TCP connection is dead, and you will lose your authenticated session on the server side. 
 
