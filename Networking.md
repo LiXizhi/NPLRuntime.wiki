@@ -49,6 +49,7 @@ The following is from [[WebServer]]'s config file. You can have a general pictur
       <number name='MaxPendingConnections'>1000</number>
     </table>
 ``` 
+Please note, the `IdleTimeout` should be set for both client and server, because timeout may occurs on either side, see below for best timeout practice. `TCPKeepAlive` is only for server side. 
 
 ### TCP Keep Alive
 If you want a persistent already-authenticated connection even there are no messages sent for duration longer than 20 seconds, you probably want to generate some kind of regular ping messages. Because otherwise, either the server or the client may consider the TCP connection is dead, and you will lose your authenticated session on the server side. 
@@ -58,4 +59,3 @@ Although NPL allows you to configure server side application level ping messages
 The recommended way is that the client should initiate the ping messages to all remote processes on regular intervals.
 
 For a robust client application, the client also needs to handle connection lost and recover or re-authenticate at application level. 
-
