@@ -47,7 +47,7 @@ The following is from [[WebServer]]'s config file. You can have a general pictur
 ### TCP Keep Alive
 If you want a persistent already-authenticated connection even there are no messages sent for duration longer than 20 seconds, you probably want to generate some kind of regular ping messages. Because otherwise, either the server or the client may consider the TCP connection is dead, and you will lose your authenticated session on the server side. 
 
-Although NPL allows you to configure server side application level ping messages globally with `KeepAlive` attribute, it is not recommended to enable it on the server or sett its value to a very large value (such as several minutes).
+Although NPL allows you to configure server side application level ping messages globally with `KeepAlive` attribute, it is not recommended to enable it on the server or set its value to a very large value (such as several minutes).
 
 The recommended way is that the client should initiate the ping messages to all remote processes on regular intervals.
 
