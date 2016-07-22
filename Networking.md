@@ -53,7 +53,7 @@ Please note, the `IdleTimeout` should be set for both client and server, because
 
 To programmatically set parameters, see following example:
 ```lua
-        local att = NPL.GetAttributeObject();
+	local att = NPL.GetAttributeObject();
 	att:SetField("TCPKeepAlive", true);
 	att:SetField("KeepAlive", false);
 	att:SetField("IdleTimeout", false);
