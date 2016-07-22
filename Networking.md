@@ -8,7 +8,13 @@ Instead, all communications are managed by NPL very efficiently (see [[NPLArchit
 By default, NPL is started without listening on any port, unless you called some library, such as the [[WebServer]]. 
 To enable networking in NPL, one needs to call
 ```lua
+-- a server that listen on 8080 for all IP addresses
 NPL.StartNetServer("0.0.0.0", 8080);
+```
+The client also needs to call `NPL.StartNetServer`. 
+```lua
+-- a client that does not listen on any port. Just start the network interface. 
+NPL.StartNetServer("127.0.0.1", "0");
 ```
 Please see [[Activation File|ActivationFile]] for details. 
 
