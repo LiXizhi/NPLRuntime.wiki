@@ -255,7 +255,7 @@ It is the model's responsibility to ensure input/output are valid, such as wheth
 
 In case, you are using client side controllers, one can use a router page to automatically redirect URL AJAX queries to the model's function calls. 
 
-For a complete example of url redirection and model class, please see `script/apps/WebServer/admin/wp-content/pages/wiki/routes.page` and `script/apps/WebServer/admin/wp-content/pages/models/base.page`
+For a complete example of url redirection and model class, please see `script/apps/WebServer/admin/wp-content/pages/wiki/routes.page` and `script/apps/WebServer/admin/wp-content/pages/models/abstract/base.page`
 
 Following code illustrates the basic ideas.
 
