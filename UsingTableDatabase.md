@@ -138,40 +138,44 @@ Because Table database is schema-less.  It requires some caution of the programm
 
 ### Auto Key Index
 By default, when you are inserting records into the database, it will have only one internal unique key called `_id`.
-When you issue a `findOne` command on a given field, such as `name`. The database will add a new unique-key called `name`, and rebuild the index table for all existing records. In case, there are duplicated keys in existing records, only the first one is used. 
+When you issue `findOne` or `find` or `insertOne` command with query fields, such as `name`. The database will add a new index key called `name`, and rebuild the index table for all existing records. Please note, all indices are NOT-constraint to be unique, it is up to the caller to ensure index usage. Different records with the same key value are all stored in the index table. One can also force not-to-use index when querying by using array items rather than key,value pairs in the query parameter, see below. 
 
-When there is already a unqiue-key on `name`, any subsequent insertOne command will actually be turned to updateOne commands automatically if any of unique-keys has matching record in the database.
-
-In the following example, only one record is inserted and updated in the database.
 ```lua
-    NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
-    local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
-    -- this will start both db client and db server if not.
-    local db = TableDatabase:new():connect("temp/mydatabase/", function() end);
-
-    -- Note: `db.User` will automatically create the `User` collection table if not.
-    -- clear all data
-    db.User:makeEmpty({}, function(err, count) end);
-    -- insert  one
-    db.User:insertOne({name="LXZ2", password="123", email="firstone"}, function(err, data)  echo(data)  end)
-    -- this will auto-add  unique-index on `name` field
-    db.User:findOne({name="LXZ2"}, function(err, user) echo(user);   end)
-    -- insert recording with unique name again.
-    -- Since there is already a unique key, it will actually turn insert into update command
-    db.User:insertOne({name="LXZ2", email="insert duplicate with same key"}, function(err, data)  echo(data)  end)
-    -- let's fetch again, this will only give one record with updated email="firstone"
-    db.User:find({name="LXZ2"}, function(err, user) echo(user);   end)
+	NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+	local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+	-- this will start both db client and db server if not.
+	local db = TableDatabase:new():connect("temp/mydatabase/", function() end);
+	
+	-- Note: `db.User` will automatically create the `User` collection table if not.
+	-- clear all data
+	db.User:makeEmpty({}, function(err, count) echo("deleted"..(count or 0)) end);
+	-- insert 1
+	db.User:insertOne(nil, {name="1", email="1@1",}, function(err, data)  echo(data) 	end)
+	-- insert 1 with duplicate name
+	db.User:insertOne(nil, {name="1", email="1@1.dup",}, function(err, data)  echo(data) 	end)
+	
+	-- find or findOne will automatically create index on `name` and `email` field.
+	-- indices are NOT forced to be unique. The caller needs to ensure this see `insertOne` below. 
+	-- this will return two records using one index table `name`
+	db.User:find({name="1",}, function(err, rows) echo(rows); end);
+	-- this will return one record using two index table `name` and `email`
+	db.User:find({name="1", email="1@1"}, function(err, rows) echo(rows); end);
+	
+	-- force insert, insertOne with no query parameter will force insertion.
+	db.User:insertOne(nil, {name="LXZ", password="123"}, function(err, data)  echo(data) 	end)
+	-- this is an update or insert command, if the query has result, it will actually update first matching row rather than inserting one. 
+	-- this is usually a good way to force uniqueness on key or compound keys 
+	-- so the following will update existing record rather than inserting a new one
+	db.User:insertOne({name="LXZ"}, {name="LXZ", password="1", email="lixizhi@yeah.net"}, function(err, data)  echo(data) 	end)
+	-- array fields such as {"password", "1"} are additional checks, but does not use index. 
+	db.User:findOne({name="LXZ", {"password", "1"}, {"email", "lixizhi@yeah.net"}}, function(err, user) echo(user);	end)
 ```
-
-In table database, the programmer should be very careful, not to call `findOne` with field that is not unique. Instead one should use `find` command to get records with non-unique keys. In case, you make a mistake during development, please use `DB manager` in NPL code wiki to remove any unique-index that you accidentally create. 
-
-In short, once a unique key-index is created, it guarantee no future duplicate records can be inserted with the same key, even you call `insertOne`.
+In case, you make a mistake with index during development, please use `DB manager` in NPL code wiki to remove any index that you accidentally create. or simply call `removeIndex` to remove all or given index keys. 
 
 Some notes:
-- `find` and `findOne` are identical and very fast if the queried field has existing unique-index. 
-- `find` current implementation for fetching records without unique-index is very slow, since we have to do a linear search of all records. This may be changed in future. 
-- calling `find` with multiple fields is currently not supported yet.  The current implementation will simply try all fields provided and check to see if it contains an index table and create one if index does not exists. In future, this may be changed
-
+- `find`, `findOne`, `insertOne` will automatically create index for fields in query parameter, unless field is specified in array format. 
+- Query with mixed index and non-index is done by fetching using index first and then filter result with non-indexed fields. If there is no indexed fields, then non-indexed query can be very slow, since it will linearly search on all records, which can be very slow. 
+- Query with multiple fields is supported. It will first fetch ids using each index field, and calculate the shared ids and then fetch these rows in a batch. 
 
 ### Write-Ahead-Log and Checkpointing
 By default, TableDatabase uses [write-ahead-log](https://www.sqlite.org/wal.html). 
@@ -224,7 +228,7 @@ Following is example of inserting 1 million records (takes about 23 seconds). Yo
 	local Parallel = commonlib.gettable("System.Concurrent.Parallel");
 	local p = Parallel:new():init()
 	p:RunManyTimes(function(count)
-		db.insertNoIndex:insertOne({count=count, data=math.random()}, function(err, data)
+		db.insertNoIndex:insertOne(nil, {count=count, data=math.random()}, function(err, data)
 			if(err) then
 				echo({err, data});
 			end
@@ -246,9 +250,9 @@ In sync interface, if you do not provide a callback function, then the API block
 -- enable sync mode once and for all in current thread.
 db:EnableSyncMode(true);
 -- synchronous call will block until data is fetched. 
-local err, data = db.User:insertOne({name="LXZ2", email="sync mode"})
+local err, data = db.User:insertOne(nil, {name="LXZ2", email="sync mode"})
 -- async call return a task object immediately without waiting result. 
-local task = db.User:insertOne({name="LXZ2", email="sync mode"}, function(err, data) end)
+local task = db.User:insertOne(nil, {name="LXZ2", email="sync mode"}, function(err, data) end)
 ```
 
 Synchronous call will pause the entire NPL thread, and is `NOT` the recommended to use, that is why we disabled this feature by default. 
