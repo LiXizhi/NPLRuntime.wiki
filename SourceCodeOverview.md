@@ -28,7 +28,7 @@ When you program, you can search by text in all NPL source code.
 
 ### Object Oriented
 * [script/ide/oo.lua](https://github.com/NPLPackages/main/tree/master/script/ide/oo.lua): class inheritance implementation
-* [script/ide/System/Core/ToolBase.lua](https://github.com/NPLPackages/main/tree/master/script/ide/System/Core/ToolBase.lua): a power base class with signal/property support.
+* [script/ide/System/Core/ToolBase.lua](https://github.com/NPLPackages/main/tree/master/script/ide/System/Core/ToolBase.lua): a powerful base class with signal/property support.
 
 ### Web Server Source Code
  * [script/apps/WebServer](https://github.com/NPLPackages/main/tree/master/script/apps/WebServer): implementation of a web server (like Apache) in NPL. 
