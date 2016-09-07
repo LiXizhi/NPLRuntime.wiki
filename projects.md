@@ -14,6 +14,12 @@ It was my exploration of CAD(computer aided design) using the vision brain (i.e.
 Paracraft is an extensible tool that everyone can learn to create videos and computer programs.
 I am using it to promote NPL language in self learning college to teach students programming.  
 
+## Wikicraft
+* Started: 2016-present
+* Website: [wikicraft.cn](http://wikicraft.cn)
+
+Project is still in development.
+
 ## Magic Haqi
 * Started: 2009-2014 (still operating)
 * Website: [haqi.61.com](http://haqi.61.com)
