@@ -1,6 +1,19 @@
-# Admin Site Framework
+# NPL Admin Site Framework
 
-`WebServer/admin` is a open source NPL-based web site framework. I have implemented it according to the famous `WordPress.org` blog site. The default theme template is based on "sensitive" which is a free theme of wordpress. "sensitive" theme has no dependency on media and can adjust display and layout according to screen width, which is suitable for showing on mobile phone device. 
+`WebServer/admin` is a open source NPL-based web site framework. It comes with the `main` package and contains all source code of [[NPLCodeWiki]]. It is served as a demo of writing web applications. 
+
+## How to run NPL Admin Site
+```
+npl script/apps/WebServer/WebServer.lua
+```
+or you can run with more options like
+```
+npl bootstrapper="script/apps/WebServer/WebServer.lua"  port="8099"
+```
+Once started, you can visit the admin site from [[http://localhost:8099]]
+
+## Introduction
+I have implemented it according to the famous `WordPress.org` blog site. The default theme template is based on "sensitive" which is a free theme of wordpress. "sensitive" theme has no dependency on media and can adjust display and layout according to screen width, which is suitable for showing on mobile phone device. 
 
 ## How to use
    * copy everything in this folder to your own web site root, say /www/MySite/
