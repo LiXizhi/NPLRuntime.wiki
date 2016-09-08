@@ -29,6 +29,11 @@ NPLRuntime\install.bat
    * The NPL Runtime will be copied from `./redist` folder to `./NPLRuntime/win/bin`
    * The above path will be added to your `%path%` variable, so that you can run npl script from any folder. 
 
+#### Update NPL Runtime to latest version
+We regularly update `paracraft` (weekly) on windows platform, you can update to latest version of NPL Runtime following following steps (p.s. compiling from source code is always the latest version, see next section). 
+- run `redist\paracraft.exe` to update paracraft's NPL runtime in `redist` folder
+- run `NPLRuntime\install.bat` to copy NPL runtime executable from `redist` to `NPLRuntime/win/bin` folder
+
 ### Install on Windows From Source
 * You need to download and build [boost](http://www.boost.org/) from source code. Version `1.55.0` and `1.60.0` are tested,but the latest version should be fine.
 Suppose you have unzipped the boost to `D:\boost`, you can build with following command.
