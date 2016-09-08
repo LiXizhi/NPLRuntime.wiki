@@ -45,7 +45,7 @@
   * [[Block Engine|BlockEngine]]
 * [[Web Server|WebServer]]
   * [[NPL Server Page|NPLServerPage]]
-  * [[Admin Site Framework|AdminSiteFramework]]
+  * [[NPL Admin Site|AdminSiteFramework]]
   * [[Using TableDatabase|UsingTableDatabase]]
   * [[Using MySql|UsingMySql]]
   * [[HTTPS SSL Server|SecureDeployServer]]
