@@ -7,6 +7,12 @@ It provides you a way to communicate with NPL Runtime via any web browser.
 * Providing an interactive console to edit/debug NPL code at runtime.
 
 ## Start Code Wiki
+### Start With NPL Runtime
+Run from console
+```
+npl script/apps/WebServer/WebServer.lua
+```
+### Start With Paracraft
 To launch NPL Code Wiki, you need to 
 * install [Paracraft](http://www.paracraft.cn) 
 * create an empty world
