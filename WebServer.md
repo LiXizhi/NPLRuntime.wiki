@@ -164,6 +164,7 @@ See below:
 
 ## Website Examples
    - [WebServerExample](https://github.com/NPLPackages/WebServerExample): a sample web site with NPL code wiki
+   - [Wikicraft](https://github.com/tatfook/wikicraft): full website example
    - `script/apps/WebServer/admin` is a NPL based web site framework similar to the famous `WordPress.org`. It is recommended that you xcopy all files in it to your own web root directory and work from there. See [[AdminSiteFramework]] for details.
    - `script/apps/WebServer/test` is a test site, where you can see the test code. 
 
