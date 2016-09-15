@@ -195,10 +195,10 @@ More info, see `script/apps/WebServer/test/webserver.config.xml`
   <!--which HTTP ip and port this server listens to. -->
   <servers>
     <!-- @param host, port: which ip port to listen to. if * it means all. -->
-    <server host="*" port="8080" host_state_name="">
+    <server host="*" port="8099" host_state_name="">
       <defaultHost rules_id="simple_rule"></defaultHost>
       <virtualhosts>
-        <!-- force "http://127.0.0.1/" to match npl code wiki site for debugging  -->
+        <!-- force "http://127.0.0.1/" to match to iternal npl_code_wiki site for debugging  -->
         <host name="127.0.0.1:8099" rules_id="npl_code_wiki" allow='{"127.0.0.1"}'></host>
       </virtualhosts>
     </server>
