@@ -192,29 +192,24 @@ More info, see `script/apps/WebServer/test/webserver.config.xml`
 <?xml version="1.0" encoding="utf-8"?>
 <!-- web server configuration file: this node can be child node, thus embedded in shared xml -->
 <WebServer>
-<!--which HTTP ip and port this server listens to. -->
+  <!--which HTTP ip and port this server listens to. -->
   <servers>
-    <!--
-    @param host, port: which ip port to listen to. if * it means all.
-    @param polling_interval: time in milliseconds to poll(socket.select) to sending/receiving data. default to 10 milliseconds, which is as fast as possible.
-    @param thread_name: which NPL host_state_name (thread) this server runs on. if "" or omitted, it means the calling thread. 
-     one thread can only host one http server. 
-    -->
-    <server host="*" port="8080" polling_interval="100" host_state_name="">
+    <!-- @param host, port: which ip port to listen to. if * it means all. -->
+    <server host="*" port="8080" host_state_name="">
       <defaultHost rules_id="simple_rule"></defaultHost>
       <virtualhosts>
-        <host name="www.sitename.com" rules_id="simple_rule"></host>
+        <!-- force "http://127.0.0.1/" to match npl code wiki site for debugging  -->
+        <host name="127.0.0.1:8099" rules_id="npl_code_wiki" allow='{"127.0.0.1"}'></host>
       </virtualhosts>
     </server>
   </servers>
-  
   <!--rules used when starting a web server. Multiple rules with different id can be defined. --> 
   <rules id="simple_rule">
     <!--URI remapping example-->
-    <rule match="^[^%./]*/$" with="WebServer.redirecthandler" params='{"/index.html"}'></rule>
+    <rule match='{"^[^%.]+$", "robots.txt"}' with="WebServer.redirecthandler" params='{"/index.page"}'></rule>
     <!--npl script example-->
     <!--<rule match="%.lua$" with="WebServer.makeGenericHandler" params='{docroot="script/apps/WebServer/test", params={}, extra_vars=nil}'></rule>-->
-    <rule match='{"%.lua$", "^[/%w_]+$"}' with="WebServer.npl_script_handler" params='%CD%'></rule>
+    <rule match='{"%.lua$", "%.npl$"}' with="WebServer.npl_script_handler" params='%CD%'></rule>
     <!--npl server page example-->
     <rule match="%.page$" with="WebServer.npl_page_handler" params='%CD%'></rule>
     <!--filehandler example, base dir is where the root file directory is. %CD% means current file's directory-->
@@ -224,7 +219,8 @@ More info, see `script/apps/WebServer/test/webserver.config.xml`
 ```
 
 Each server can have a default host and multiple virtual hosts.  Each host must be associated with a rule_id.
-The rule_id is looked up in the rules node, which contains multiple rules specifying how request url is mapped to their handlers. 
+The rule_id is looked up in the rules node, which contains multiple rules specifying how request url is mapped to their handlers. `npl_code_wiki` is an internal rule_id which is usually used for host `http://127.0.0.1/` for debugging purposes only, see above example code.
+
 Each rule contains three attributes: match, with and params. 
    * "match" is a regular expresion string or a array table of reg strings like shown in above sample code. 
    * "with" is a handler function which will be called when url matches "match". 
