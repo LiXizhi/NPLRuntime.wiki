@@ -177,7 +177,7 @@ Starting server from a web root directory:
 Open `http://localhost:8099/helloworld.lua` in your web browser to test. See `log.txt` for details.
 
 There can be a `webserver.config.xml` file in the web root directory. see below.
-if no config file is found, [`default.webserver.config.xml`](https://github.com/NPLPackages/main/blob/master/script/apps/WebServer/default.webserver.config.xml) is used, which will redirect all request with extension to `index.page` and serve *.lua, *.page, and all static files in the root directory and it will also host NPL code wiki at [[http://127.0.0.1:8099]]. 
+if no config file is found, [`default.webserver.config.xml`](https://github.com/NPLPackages/main/blob/master/script/apps/WebServer/default.webserver.config.xml) is used, which will redirect all request without extension to `index.page` and serve *.lua, *.page, and all static files in the root directory and it will also host NPL code wiki at [[http://127.0.0.1:8099]]. 
 
 #### starting a web server from shell loop
 You can bootstrap a webserver using the buildin file, run following commmand:
