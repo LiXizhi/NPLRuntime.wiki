@@ -1,5 +1,7 @@
 ## Tutorial: Create A Web Site
 
+[@video](TODO)
+
 In this tutorial, you will learn how to create a web site like [this](https://github.com/tatfook/wikicraft) with NPL. The following topics will be covered:
 - setup NPL web development environment
 - NPL server page programming model
