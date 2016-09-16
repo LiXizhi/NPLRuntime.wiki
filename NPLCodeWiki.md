@@ -12,6 +12,8 @@ Run from console
 ```
 npl script/apps/WebServer/WebServer.lua
 ```
+The default web address is [[http://127.0.0.1:8099/]]. For more information, please see [[WebServer]] section.
+
 ### Start With Paracraft
 To launch NPL Code Wiki, you need to 
 * install [Paracraft](http://www.paracraft.cn) 
