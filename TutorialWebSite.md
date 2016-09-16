@@ -63,6 +63,16 @@ git clone https://github.com/NPLPackages/main.git
    - visit [[http://localhost:8099/index.page]] in your browser.
 
 ### NPL server page programming model
+NPL web server itself is an open source application written completely in NPL. For its complete source code, please see `script/apps/WebServer/WebServer.lua` in the [main](https://github.com/NPLPackages/main/) npl_package.
+
+So to start a website in a given folder such as `./www/`, we need to call 
+```
+npl bootstrapper="script/apps/WebServer/WebServer.lua" port="8099" root="www/"
+```
+Normally, we also need to place a file called `webserver.config.xml` in the web root folder, for more information, please see [[WebServer]]
+
+
+
 ### Debugging and logs
 ### Use table database
 ### MVC frameworks for serious web development
