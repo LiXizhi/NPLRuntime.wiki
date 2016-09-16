@@ -76,13 +76,15 @@ If no config file is found, [`default.webserver.config.xml`](https://github.com/
 NPL server page is a mixed HTML/NPL file, usually with the extension `.page`. You can now play with it by creating new `*.page` file in `./www/` directory under visual studio. For more information, see [[NPLServerPage]].
 
 **Intellisense in visual studio** 
+
 If you have installed NPL language service plugin and added main package csproj to your solution, you should already noticed intellisense in your visual studio IDE for all `*.lua, *.npl, *.page` files. 
-Everything under `./Documentation` folder is used for auto-code completion.  Please see `npl_packages/main/Documentation/`, you can also add your own intellisense by adding xml files to './Documentation' folder. For more information, please see [[NplVisualStudioIDE]].
+Everything under `./Documentation` folder is used for auto-code completion.  Please see `npl_packages/main/Documentation/`, you can also add your own intellisense by adding xml files to your own project's './Documentation' folder. For more information, please see [[NplVisualStudioIDE]].
 
 ![NPL language service](https://visualstudiogallery.msdn.microsoft.com/site/view/file/205772/1/NPLLanguageService2.png)
 
 #### How Does It Work?
-At runtime time, server page is preprocessed into pure NPL script and then executed. 
+At runtime, server page is preprocessed into pure NPL script and then executed. 
+
 For example
 ```php
 <html><body>
@@ -107,12 +109,13 @@ Normally, a single NPL server can serve over 1000 dynamic page requests per seco
 Unlike other preprocessed page language like `PHP`, database queries inside npl page file are actually invoked asynchronously, but written in the more human-friendly synchronous fashion. Please see `Use table database` chapter for details.
 
 ### Debugging and logs
-Most page errors are output to the HTTP stream, which is usually directly visible in your browser. For complete or more hidden errors, please keep `./log.txt` in your working directory open, so that you can read most recent error logs in it. Your error is usually either a syntax error or a runtime error.  
+Most page errors are rendered to the HTTP stream, which is usually directly visible in your browser. For complete or more hidden errors, please keep `./log.txt` in your working directory open, so that you can read most recent error logs in it. Your error is usually either a `syntax` error or a `runtime` error.  
 
 **To debug with NPL Code wiki**
-- launch your website 
-- right click on the line in visual studio and select `NPL set breakpoint here` in the context menu. 
-- the `http://127.0.0.1:8099/debugger` page will be opened.
+
+- Launch your website 
+- Right click on a line in visual studio and select `NPL set breakpoint here` in the context menu. 
+- The `http://127.0.0.1:8099/debugger` page will be opened.
    - Please note, your actual web site is at `http://localhost:8099`. They are two different websites hosted on the same port by the same NPL process, you can use the first `127.0.0.1` website to debug the second `localhost` website, because both web sites share the same NPL runtime stack/memory/code. 
 
 ![setbreakpoint](https://cloud.githubusercontent.com/assets/94537/16826877/ccc6e736-49b3-11e6-9937-a72703a84ef2.png)
@@ -120,7 +123,7 @@ Most page errors are output to the HTTP stream, which is usually directly visibl
 Please see [[DebugAndLog]] for general purpose NPL debugging. 
 
 ### Use table database
-Table database is implemented in NPL and is the default and recommended database engine for your website. It can be used without any external dependency or configuration. 
+Table database is written in NPL and is the default and recommended database engine for your website. It can be used without any external dependency or configuration. 
 
 ```lua
 <html>
@@ -162,6 +165,36 @@ err, users = yield(); -- async wait when job is done
 </body>
 </html>
 ```
-Try above code. See [[UsingTableDatabase]] for details
+Try above code. See [[UsingTableDatabase]] for details.
 
 ### MVC frameworks for serious web development
+There are many ways to write MVC framework with NPL. For robust web development, we will introduce the MVC coding style used in [this](https://github.com/tatfook/wikicraft) sample web site. 
+
+The pros of using MVC framework is that:
+- Making your website robust and secure
+- Reuse the same code for both client/server side API calls. 
+- Writing less code for robust http `rest API`
+
+**It begins with a router page**
+
+All dynamic page requests are handled by a single file [`index.page`](https://github.com/tatfook/wikicraft/blob/master/www/index.page), which calls [`routes.page`](https://github.com/tatfook/wikicraft/blob/master/www/wiki/routes.page). 
+
+The router page will check whether the request is a ajax rest API request or a normal page request according to its url. 
+For example, every request url that begins with `/api/[name]/...` is regarded as an API request, and everything else is a normal page request. 
+
+If it is a ajax API request, we will simply route it by loading the corresponding page file in `models/[name].page`. 
+In other words, if you placed a `user.page` file in `models` directory, you have already created a set of ajax HTTP rest API on the url `/api/user/...`. 
+
+Normally, all of your model file should inherit from a carefully-written [`base`](https://github.com/tatfook/wikicraft/blob/master/www/wiki/models/abstract/base.page) model class. So that you can define a robust data-binding interface to your low-level database system or anything else.
+
+For example, the [models/project.page](https://github.com/tatfook/wikicraft/blob/master/www/wiki/models/project.page), defines basic CRUD interface to `create/get/update/delete` records in the `project.db` database table. It also defines a custom ajax api at `project:api_getminiproject()` which is automatically mapped to the url `api/project/getminiproject/` in the router page (i.e. every method that begins with `api_` in the model class is a public rest API).
+
+How you write your model class and define the mapping rules are completely up to you. The example website just gives you an example of writing model class.
+
+As a website developer, you can choose to query model data on the client side with HTTP calls, or on the server side by directly calling model class method. Generally speaking, client side frameworks like `angular`, etc prefer everything to be called on the client side. We also favors client side query in most cases unless it is absolutely necessary to do it on the server side, such as content needs to be rendered on the server so that it is search-engine friendly. 
+
+### Final Word
+NPL used to be targeted at `3D/TCP server` development since 2005. NPL for Web development was introduced in early 2016, which is relatively new. So if there are errors or questions, please report on our [issues](https://github.com/LiXizhi/NPLRuntime/issues). 
+
+**Hope you enjoy your NPL programming~**
+
