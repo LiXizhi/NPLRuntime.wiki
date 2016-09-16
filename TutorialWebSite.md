@@ -120,6 +120,48 @@ Most page errors are output to the HTTP stream, which is usually directly visibl
 Please see [[DebugAndLog]] for general purpose NPL debugging. 
 
 ### Use table database
+Table database is implemented in NPL and is the default and recommended database engine for your website. It can be used without any external dependency or configuration. 
 
+```lua
+<html>
+<body>
+<?
+-- connect to TableDatabase (a NoSQL db engine written in NPL)
+db = TableDatabase:new():connect("database/npl/", function() end);
+
+db.TestUser:findOne({name="user1"}, resume);
+local err, user = yield(); -- async wait when job is done
+
+if(not user) then
+	-- insert 5 records to database asynchronously.
+	local finishedCount = 0;
+	for i=1, 5 do
+		db.TestUser:insertOne({name=("user"..i)}, {name=("user"..i), password="1"}, function(err, data)
+			finishedCount = finishedCount + 1;
+			if(finishedCount == 5) then
+				resume();
+			end
+		end);
+	end
+	yield(); -- async wait when job is done
+
+	echo("<p>we just created "..finishedCount.." users in `./database/npl/TestUser.db`</p>")
+else
+	echo("<p>users already exist in database, print them</p>")
+end
+
+-- fetch all users from database asynchronously.
+db.TestUser:find({}, function(err, users)  resume(err, users); end);
+err, users = yield(); -- async wait when job is done
+?>
+
+<?npl for i, user in ipairs(users) do ?>
+	i = <?=i?>, name=<? echo(user.name) ?> <br/>
+<?npl end ?>
+
+</body>
+</html>
+```
+Try above code. See [[UsingTableDatabase]] for details
 
 ### MVC frameworks for serious web development
