@@ -57,7 +57,7 @@ git clone https://github.com/NPLPackages/main.git
    - working directory: `D:/lxzsrc/wikicraft/`
 ![image](https://cloud.githubusercontent.com/assets/94537/18578343/05c96428-7c22-11e6-8f98-fffcd3d22c78.png)
      - Note: the `dev` param and working directory should be the root of your web project directory. 
-- add main project at `npl_packages/main/*.csproj` to your newly created solution file, so that you have all the source code of NPL and NPL web server for debugging and documentation. 
+- add main project at `npl_packages/main/*.csproj` to your newly created solution file, so that you have all the source code of NPL and NPL web server for debugging and documentation. **Reopen your visual studio solution file for NPL documentation intellisense to take effect.** 
 - create `www/` directory and add `index.page` file to it. 
 - Press `Ctrl+F5` in visual studio, and you will launch the web server. 
    - visit [[http://localhost:8099/index.page]] in your browser.
@@ -69,10 +69,57 @@ So to start a website in a given folder such as `./www/`, we need to call
 ```
 npl bootstrapper="script/apps/WebServer/WebServer.lua" port="8099" root="www/"
 ```
-Normally, we also need to place a file called `webserver.config.xml` in the web root folder, for more information, please see [[WebServer]]
+Normally, we also need to place a file called `webserver.config.xml` in the web root folder.
+If no config file is found, [`default.webserver.config.xml`](https://github.com/NPLPackages/main/blob/master/script/apps/WebServer/default.webserver.config.xml) is used, which will redirect all request without extension to `index.page` and serve `*.npl`, `*.page`, and all static files in the root directory and it will also host NPL code wiki at [[http://127.0.0.1:8099]]. For more information, please see [[WebServer]]
 
+#### Play with Mixed Code Web Programming
+NPL server page is a mixed HTML/NPL file, usually with the extension `.page`. You can now play with it by creating new `*.page` file in `./www/` directory under visual studio. For more information, see [[NPLServerPage]].
 
+**Intellisense in visual studio** 
+If you have installed NPL language service plugin and added main package csproj to your solution, you should already noticed intellisense in your visual studio IDE for all `*.lua, *.npl, *.page` files. 
+Everything under `./Documentation` folder is used for auto-code completion.  Please see `npl_packages/main/Documentation/`, you can also add your own intellisense by adding xml files to './Documentation' folder. For more information, please see [[NplVisualStudioIDE]].
+
+![NPL language service](https://visualstudiogallery.msdn.microsoft.com/site/view/file/205772/1/NPLLanguageService2.png)
+
+#### How Does It Work?
+At runtime time, server page is preprocessed into pure NPL script and then executed. 
+For example
+```php
+<html><body>
+<?npl  for i=1,5 do ?>
+   <p>hello</p>
+<?npl  end ?>
+</body></html>
+```
+Above server page will be pre-processed into following NPL page script, and cached for subsequent requests.
+```lua
+echo ("<html><body>");
+for i=1,5 do
+ echo("<p>hello</p>")
+end
+echo ("</body></html>");
+```
+When running above page script, `echo` command will generate the final HTML response text to be sent back to client. 
+
+#### Internals and Performance
+Normally, a single NPL server can serve over 1000 dynamic page requests per seconds and with millions of concurrent connections (limited by your OS). It can serve over 40000 req/sec if it is very simple dynamic page without database query. See [[NPLPerformance]] and [[WebServer]] for details. 
+
+Unlike other preprocessed page language like `PHP`, database queries inside npl page file are actually invoked asynchronously, but written in the more human-friendly synchronous fashion. Please see `Use table database` chapter for details.
 
 ### Debugging and logs
+Most page errors are output to the HTTP stream, which is usually directly visible in your browser. For complete or more hidden errors, please keep `./log.txt` in your working directory open, so that you can read most recent error logs in it. Your error is usually either a syntax error or a runtime error.  
+
+**To debug with NPL Code wiki**
+- launch your website 
+- right click on the line in visual studio and select `NPL set breakpoint here` in the context menu. 
+- the `http://127.0.0.1:8099/debugger` page will be opened.
+   - Please note, your actual web site is at `http://localhost:8099`. They are two different websites hosted on the same port by the same NPL process, you can use the first `127.0.0.1` website to debug the second `localhost` website, because both web sites share the same NPL runtime stack/memory/code. 
+
+![setbreakpoint](https://cloud.githubusercontent.com/assets/94537/16826877/ccc6e736-49b3-11e6-9937-a72703a84ef2.png)
+
+Please see [[DebugAndLog]] for general purpose NPL debugging. 
+
 ### Use table database
+
+
 ### MVC frameworks for serious web development
