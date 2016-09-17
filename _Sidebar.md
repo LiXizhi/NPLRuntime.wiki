@@ -13,6 +13,7 @@
   * [[Visual Studio IDE|NplVisualStudioIDE]]
 * [[Basic Concepts|BasicConcept]]
   * [[bootstrapper]]
+  * [[NPLCommandLine]]
   * [[Activation File|ActivationFile]]
   * [[Networking|Networking]]
   * [[MultiThreading]]
