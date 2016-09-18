@@ -1,6 +1,6 @@
 ## Tutorial: Create A Web Site
 
-[@video](TODO)
+[video](http://pan.baidu.com/s/1c20GEi)
 
 In this tutorial, you will learn how to create a web site like [this](https://github.com/tatfook/wikicraft) with NPL. The following topics will be covered:
 - setup NPL web development environment
