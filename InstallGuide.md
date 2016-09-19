@@ -42,7 +42,7 @@ bootstrap
 b2 --build-type=complete
 ```
 and then add a system environment variable called `BOOST_ROOT`, with value `D:\boost`(or where your boost is located), so that our build-tool will find boost for you.
-* [optional] Install latest DirectX9 SDK. If you DX9 SDK is not found when building NPLRuntime, 3d graphics API will NOT be included.
+* **OPTIONAL:** Install latest DirectX9 SDK. If DX9 SDK is not found when building NPLRuntime, 3d graphics API will NOT be included.
 * Download [NPLRuntime source code](https://github.com/LiXizhi/NPLRuntime), or clone it by running:
 ```
 git clone https://github.com/LiXizhi/NPLRuntime.git
