@@ -39,7 +39,7 @@ We regularly update `paracraft` (weekly) on windows platform, you can update to 
 Suppose you have unzipped the boost to `D:\boost`, you can build with following command.
 ```
 bootstrap
-b2
+b2 --build-type=complete
 ```
 and then add a system environment variable called `BOOST_ROOT`, with value `D:\boost`(or where your boost is located), so that our build-tool will find boost for you.
 
