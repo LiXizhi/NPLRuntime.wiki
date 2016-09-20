@@ -49,7 +49,7 @@ git clone https://github.com/LiXizhi/NPLRuntime.git
 * Download [cmake](https://cmake.org/)
    * `Server` version: run `NPLRuntime/NPLRuntime/CMakeList.txt`  in `NPLRuntime/bin/win32` folder (any folder is fine, but do not use the `cmakelist.txt` source folder), please refer to `./build_win32.bat` for details
    * `Client` version: run `NPLRuntime/Client/CMakeList.txt`  in `NPLRuntime/bin/Client` folder (any folder is fine, but do not use the `cmakelist.txt` source folder)
-       * **REQUIRED:** Install latest DirectX9 SDK. If DX9 SDK is not found when building Client, 3d graphics API will NOT be included.
+       * **REQUIRED:** Install latest DirectX9 SDK in default location [here](https://github.com/LiXizhi/NPLRuntime/blob/master/NPLRuntime/ParaEngineClient/cmake/DirectX.cmake). 
 * If successful, you will have visual studio solution files generated. Open it with visual studio and build.
 * The final executable is in `./ParaWorld/bin/` directory.  
 * **Optional**: you can copy all `*_d.dll` to your application folder (such as `./ParacraftSDK/Redist/` ) and set executable's working directory to it, when debugging from source code. 
