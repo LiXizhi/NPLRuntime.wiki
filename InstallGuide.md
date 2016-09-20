@@ -42,12 +42,14 @@ bootstrap
 b2 --build-type=complete
 ```
 and then add a system environment variable called `BOOST_ROOT`, with value `D:\boost`(or where your boost is located), so that our build-tool will find boost for you.
-* **OPTIONAL:** Install latest DirectX9 SDK. If DX9 SDK is not found when building NPLRuntime, 3d graphics API will NOT be included.
 * Download [NPLRuntime source code](https://github.com/LiXizhi/NPLRuntime), or clone it by running:
 ```
 git clone https://github.com/LiXizhi/NPLRuntime.git
 ```
-* Download [cmake](https://cmake.org/) and run `NPLRuntime/NPLRuntime/CMakeList.txt`  in `NPLRuntime/bin/win32` folder (any folder is fine, but do not use the `cmakelist.txt` source folder), please refer to `./build_win32.bat` for details
+* Download [cmake](https://cmake.org/)
+   * `Server` version: run `NPLRuntime/NPLRuntime/CMakeList.txt`  in `NPLRuntime/bin/win32` folder (any folder is fine, but do not use the `cmakelist.txt` source folder), please refer to `./build_win32.bat` for details
+   * `Client` version: run `NPLRuntime/Client/CMakeList.txt`  in `NPLRuntime/bin/Client` folder (any folder is fine, but do not use the `cmakelist.txt` source folder)
+       * **REQUIRED:** Install latest DirectX9 SDK. If DX9 SDK is not found when building Client, 3d graphics API will NOT be included.
 * If successful, you will have visual studio solution files generated. Open it with visual studio and build.
 * The final executable is in `./ParaWorld/bin/` directory.  
 
