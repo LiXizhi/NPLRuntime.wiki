@@ -52,6 +52,7 @@ git clone https://github.com/LiXizhi/NPLRuntime.git
        * **REQUIRED:** Install latest DirectX9 SDK. If DX9 SDK is not found when building Client, 3d graphics API will NOT be included.
 * If successful, you will have visual studio solution files generated. Open it with visual studio and build.
 * The final executable is in `./ParaWorld/bin/` directory.  
+* **Optional**: you can copy all `*_d.dll` to your application folder (such as `./ParacraftSDK/Redist/` ) and set executable's working directory to it, when debugging from source code. 
 
 ## Install on Linux
 > Click here to download precompiled [NPL Runtime linux 64bits release](https://github.com/LiXizhi/NPLRuntime/releases).
