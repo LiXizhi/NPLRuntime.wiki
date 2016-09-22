@@ -82,6 +82,16 @@ Everything under `./Documentation` folder is used for auto-code completion.  Ple
 
 ![NPL language service](https://visualstudiogallery.msdn.microsoft.com/site/view/file/205772/1/NPLLanguageService2.png)
 
+#### Toggle Page Editing Mode 
+- One can toggle between two editing mode when writing `*.page` file in visual studio
+   - right click the page file in solution manager, and select `open with...`
+   - the default text editor will highlight NPL code in the page file, while all HTML text are greyed out
+   - the HTML editor will highlight all html tags and all npl code are greyed out. (see below)
+
+![image](https://cloud.githubusercontent.com/assets/94537/18735242/f9c59ce6-80ae-11e6-919e-f6d6c5bac157.png)
+
+You can toggle between these mode depending on whether you are working on HTML or code. 
+
 #### How Does It Work?
 At runtime, server page is preprocessed into pure NPL script and then executed. 
 
