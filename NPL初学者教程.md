@@ -2,8 +2,11 @@
 NPL（Neural Parallel Language）是神经元并行语言的缩写，是大富网络技术有限公司开发的一种基于Lua语言的编程环境。NPL的设计理念类似人类神经元的结构，将复杂计算分解到节点，简洁高效，特别适合于分布式计算、大型网络应用。
 
 #  2.	NPL运行时环境
-NPL是一种解释性语言，包含了一个运行时环境，提供了完善的组件和接口，包括基本组件、网络组件和一套完整的3D引擎系统，并且体积只有10MB，在任何一台计算机上都可以快速部署。NPL的官方文档在：https://github.com/LiXizhi/NPLRuntime/wiki
- 
+NPL是一种解释性语言，包含了一个运行时环境，提供了完善的组件和接口，包括基本组件、网络组件和一套完整的3D引擎系统，并且体积只有10MB，在任何一台计算机上都可以快速部署。
+
+NPL的官方文档：[NPLRuntime](https://github.com/LiXizhi/NPLRuntime/wiki)
+
+![NPL Runtime Architecture](https://cloud.githubusercontent.com/assets/22266739/18788825/fbf1e0f6-81da-11e6-9bac-31defc8a3ea8.png)
 NPL Runtime Architecture
 
 # 3.	NPL运行时环境的安装
