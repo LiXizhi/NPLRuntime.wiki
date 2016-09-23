@@ -31,9 +31,8 @@
   * [[ParaUIObject]]
 * [[System Libraries|system]] 
   - [[Timer]]
-  - [Serialization,Encoding,Logging](Serialization)
-  - [[Database]]
-  - [[HTTP]]
+  - [[Serialization,Encoding,Logging|Serialization]]
+  - [[HTTP Request|HTTP]]
   - [[Networking]]
   - [[FilesAndIO]]
 * [[User Interface|UIOverview]]
