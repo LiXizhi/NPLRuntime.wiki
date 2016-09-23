@@ -34,6 +34,40 @@ NPL.this(activate);
 * In NPL's C++ plugin, you need to define a `C` function. Please see ParacraftSDK's example folder for details.
 * In NPL's mono C# plugin, you simply define a class with a static `activate` function. Please see ParacraftSDK's example folder for details.
 
+### Input Message, `msg.nid` and `msg.tid`
+In above code, `msg` contains the information received from the sender, plus the `source id` of the sender. 
+For unauthenticated senders, the source id is stored in `msg.tid`, which is an auto-generated number string like "~1".
+The receiver can keep using this temporary id `msg.tid` to send message back, such as 
+```lua
+local function activate()
+   -- input is passed in a global "msg" variable
+   NPL.activate(format("%s:some_reply_file.lua", msg.tid or msg.nid), {"replied"});
+end
+NPL.this(activate);
+```
+The receiver can also rename the temporary `msg.tid` by calling `NPL.accept(msg.tid, nid_name)`, so the next time if the receiver got a message from the same sender (i.e. the same TCP connection), the `msg.nid` contains the last assigned name and `msg.tid` field no longer exists. We usually use `NPL.accept` to distinguish between authenticated and unauthenticated senders, and reject unauthenticated messages by calling `NPL.reject(msg.tid)` as early as possible to save CPU cycles. 
+
+See following example: 
+```lua
+local function activate()
+   -- input is passed in a global "msg" variable
+   if(msg.tid) then
+      -- unauthenticated? reject as early as possible or accept it. 
+      if(msg.password=="123") then
+         NPL.accept(msg.tid, msg.username or "default_user");
+      else
+         NPL.reject(msg.tid);
+      end
+   elseif(msg.nid) then
+      -- only respond to authenticated messages. 
+      NPL.activate(format("%s:some_reply_file.lua", msg.nid), {"replied"});
+   end
+end
+NPL.this(activate);
+```
+Please note, `msg.tid or msg.nid` always match to a single low-level TCP connection, hence there names are shared to all neuron files in the process. For example, if you accept in one neuron file, all other neuron files will receive messages in `msg.nid` form. 
+
+Please see 
 ## Neuron File Visibility
 For security reasons, all neuron files can be activated by other files in the same process. This includes scripts in other local threads of the same process. See also [[MultiThreading]].
 
