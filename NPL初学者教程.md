@@ -10,8 +10,8 @@ NPL官方文档：[NPLRuntime](https://github.com/LiXizhi/NPLRuntime/wiki)
 
 # 3.	NPL运行时环境的安装
 ##3.1	下载
-直接使用git下载：git clone https://github.com/LiXizhi/ParaCraftSDK.git
-或从NPL官方地址下载：https://github.com/LiXizhi/ParaCraftSDK
+直接使用git下载：[git clone](https://github.com/LiXizhi/ParaCraftSDK.git)
+或从NPL官方地址下载：[官方下载](https://github.com/LiXizhi/ParaCraftSDK)
  
 
 ##3.2	解压
