@@ -13,6 +13,7 @@ NPL官方文档：[NPLRuntime](https://github.com/LiXizhi/NPLRuntime/wiki)
 直接使用git下载：[git clone](https://github.com/LiXizhi/ParaCraftSDK.git)
 
 或从NPL官方地址下载：[官方下载](https://github.com/LiXizhi/ParaCraftSDK)
+![](https://cloud.githubusercontent.com/assets/22266739/18789075/20d1d1a0-81dc-11e6-99cd-600c9a5c0423.png)
  
 
 ##3.2	解压
