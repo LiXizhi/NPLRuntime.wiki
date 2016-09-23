@@ -3,6 +3,7 @@
 - Serialization: [script/ide/serialization.lua](https://github.com/NPLPackages/main/tree/master/script/ide/serialization.lua)
 - Encoding: [script/ide/Encoding.lua](https://github.com/NPLPackages/main/tree/master/script/ide/Encoding.lua)
 - Logging: [script/ide/log.lua](https://github.com/NPLPackages/main/tree/master/script/ide/log.lua)
+- SHA1: [script/ide/System/Encoding/sha1.lua](https://github.com/NPLPackages/main/tree/master/script/ide/System/Encoding/sha1.lua)
 
 ### NPL/Lua Table Serialization
 see `script/test/TestNPL.lua`
@@ -33,6 +34,91 @@ log(format("succeed: test case %d for %s\r\n", 1, "hello"));
 
 ```lua
 commonlib.echo(NPL.EncodeURLQuery("http://www.paraengine.com", {"name1", "value1", "name2", "中文",}))
+```
+
+### Json Encoding
+- Json Encoding: [script/ide/Json.lua](https://github.com/NPLPackages/main/tree/master/script/ide/Json.lua)
+
+```lua
+NPL.load("(gl)script/ide/Json.lua");
+local t = { 
+["name1"] = "value1",
+["name2"] = {1, false, true, 23.54, "a \021 string"},
+name3 = commonlib.Json.Null() 
+}
+
+local json = commonlib.Json.Encode (t)
+print (json) 
+--> {"name1":"value1","name3":null,"name2":[1,false,true,23.54,"a \u0015 string"]}
+
+local t = commonlib.Json.Decode(json)
+print(t.name2[4])
+--> 23.54
+
+-- also consider the NPL version
+local out={};
+if(NPL.FromJson(json, out)) then
+	commonlib.echo(out)
+end
+```
+
+### XML Encoding
+- XML Encoding: [script/ide/LuaXML.lua](https://github.com/NPLPackages/main/tree/master/script/ide/LuaXML.lua)
+
+```lua
+NPL.load("(gl)script/ide/LuaXML.lua");
+function TestLuaXML:test_LuaXML_CPlusPlus()
+	local input = [[<paragraph justify="centered" >first child<b >bold</b>second child</paragraph>]]
+	local x = ParaXML.LuaXML_ParseString(input);
+	assert(x[1].name == "paragraph");
+end
+
+function TestLuaXML:test_LuaXML_NPL()
+	local input = [[<paragraph justify="centered" >first child<b >bold</b>second child</paragraph>]]
+	local xmlRoot = commonlib.XML2Lua(input)
+	assert(commonlib.Lua2XmlString(xmlRoot) == input);
+	log(commonlib.Lua2XmlString(xmlRoot, true))
+end
+```
+
+### XPath query in XML 
+- XPath: [script/ide/XPath.lua](https://github.com/NPLPackages/main/tree/master/script/ide/XPath.lua)
+
+```lua
+NPL.load("(gl)script/ide/XPath.lua");
+
+local xmlDocIP = ParaXML.LuaXML_ParseFile("script/apps/Poke/IP.xml");
+local xpath = "/mcml:mcml/mcml:packageList/mcml:package/";
+local xpath = "//mcml:IPList/mcml:IP[@text = 'Level2_2']";
+local xpath = "//mcml:IPList/mcml:IP[@version = 5]";
+local xpath = "//mcml:IPList/mcml:IP[@version < 6]"; -- only supported by selectNodes2
+local xpath = "//mcml:IPList/mcml:IP[@version > 4]"; -- only supported by selectNodes2
+local xpath = "//mcml:IPList/mcml:IP[@version >= 5]"; -- only supported by selectNodes2
+local xpath = "//mcml:IPList/mcml:IP[@version <= 5]"; -- only supported by selectNodes2
+
+local xmlDocIP = ParaXML.LuaXML_ParseFile("character/v3/Pet/MGBB/mgbb.xml");
+local xpath = "/mesh/shader/@index";
+local xpath = "/mesh/boundingbox/@minx";
+local xpath = "/mesh/submesh/@filename";
+local xpath = "/mesh/submesh";
+
+--
+-- select nodes to an array table
+--
+local result = commonlib.XPath.selectNodes(xmlDocIP, xpath);
+local result = XPath.selectNodes(xmlDocIP, xpath, nMaxResultCount); -- select at most nMaxResultCount result
+
+--
+-- select a single node or nil
+--
+local node = XPath.selectNode(xmlDocIP, xpath);
+
+--
+-- iterate on all nodes. 
+--
+for node in commonlib.XPath.eachNode(xmlDocIP, xpath) do
+	commonlib.echo(node[1]);
+end
 ```
 
 ### Logging
