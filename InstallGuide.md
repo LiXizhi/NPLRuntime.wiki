@@ -52,8 +52,9 @@ git clone https://github.com/LiXizhi/NPLRuntime.git
        * **REQUIRED:** Install latest DirectX9 SDK in default location [here](https://github.com/LiXizhi/NPLRuntime/blob/master/NPLRuntime/ParaEngineClient/cmake/DirectX.cmake). 
 * If successful, you will have visual studio solution files generated. Open it with visual studio and build.
 * The final executable is in `./ParaWorld/bin/` directory.  
-* **Optional**: you can copy all `*_d.dll` to your application folder (such as `./ParacraftSDK/Redist/` ) and set executable's working directory to it, when debugging from source code. 
-
+* **Optional** Debug from C++ source code: 
+   * Products written in NPL are usually in pure NPL scripts. So you can download and install any NPL powered application (such as [this one](http://www.paracraft.cn), copy all `*_d.dll` to the app's install directory and set your newly-built executable's working directory to it, when debugging from source code. `ParacraftSDK` also contains a good collection of example NPL programs. Please see the video at [[TutorialWebSite]] for install guide.
+ 
 ## Install on Linux
 > Click here to download precompiled [NPL Runtime linux 64bits release](https://github.com/LiXizhi/NPLRuntime/releases).
 
