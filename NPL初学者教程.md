@@ -8,7 +8,6 @@ NPL Runtime Architecture
 
 # 3.	NPL运行时环境的安装
 ##3.1	下载
-###3.1.1
 直接使用git下载：git clone https://github.com/LiXizhi/ParaCraftSDK.git
 或从NPL官方地址下载：https://github.com/LiXizhi/ParaCraftSDK
  
