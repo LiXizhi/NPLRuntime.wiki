@@ -6,8 +6,7 @@ NPL是一种解释性语言，包含了一个运行时环境，提供了完善�
 
 NPL官方文档：[NPLRuntime](https://github.com/LiXizhi/NPLRuntime/wiki)
 
-![NPL Runtime Architecture](https://cloud.githubusercontent.com/assets/22266739/18788825/fbf1e0f6-81da-11e6-9bac-31defc8a3ea8.png)
-                            NPL Runtime Architecture
+![NPL Runtime Architecture](https://cloud.githubusercontent.com/assets/22266739/18788825/fbf1e0f6-81da-11e6-9bac-31defc8a3ea8.png)NPL Runtime Architecture
 
 # 3.	NPL运行时环境的安装
 ##3.1	下载
