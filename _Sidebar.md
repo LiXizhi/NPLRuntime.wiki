@@ -35,6 +35,7 @@
   - [[Database]]
   - [[HTTP]]
   - [[Networking]]
+  - [[FilesAndIO]]
 * [[User Interface|UIOverview]]
   - [[Drawing API|DrawingAPI]]
   - [[System.Window]]
