@@ -65,7 +65,7 @@ local function activate()
 end
 NPL.this(activate);
 ```
-Please note, `msg.tid or msg.nid` always match to a single low-level TCP connection, hence there names are shared to all neuron files in the process. For example, if you accept in one neuron file, all other neuron files will receive messages in `msg.nid` form. 
+Please note, `msg.tid or msg.nid` always match to a single low-level TCP connection, hence their names are shared to all neuron files in the process. For example, if you accept in one neuron file, all other neuron files will receive messages in `msg.nid` form. 
 
 Please see 
 ## Neuron File Visibility
