@@ -41,7 +41,8 @@ npl helloworld.lua
 
 #5.	Lua基本语法
 ##5.1	简介
-NPL的语法基于Lua语言。Lua语言是一种高效的脚本语言。官方网站是：http://www.lua.org/。这里是一个快速的语法介绍，旨在让阅读者能够以最快的速度了解基本语法，更详细的内容请参阅官方推荐的教材：[推荐教材](http://www.lua.org/pil/contents.html)或者此处的中文教材：[中文教材](http://www.runoob.com/lua/lua-tutorial.html)
+NPL的语法基于Lua语言。Lua语言是一种高效的脚本语言。官方网站是：http://www.lua.org/
+这里是一个快速的语法介绍，旨在让阅读者能够以最快的速度了解基本语法，更详细的内容请参阅官方推荐的教材：[推荐教材](http://www.lua.org/pil/contents.html)或者此处的中文教材：[中文教材](http://www.runoob.com/lua/lua-tutorial.html)
 	如果你已经对Lua语法很熟悉可以直接跳到第14章。
 
 ##5.2	语句
