@@ -31,6 +31,7 @@ NPL官方文档：[NPLRuntime](https://github.com/LiXizhi/NPLRuntime/wiki)
 #4.	编写第一个NPL程序
 ##4.1	用文本编辑器新建hello.lua，输入以下内容并保存到NPLRuntime\win\bin路径下：
 print("hello world!")
+
 ParaGlobal.Exit(0)
 
 ##4.2	打开命令行，进入NPLRuntime\win\bin路径，执行
@@ -51,37 +52,47 @@ NPL的语法基于Lua语言。Lua语言是一种高效的脚本语言。官方�
 
 ##5.2	语句
 一行为一个语句：
+
 a=0
+
 print(a)
 
 ##5.3	注释
 两个减号后为单行注释：
+
 --这是一行注释
 
 多行注释用--[[开头，]]结束：
+
 --[[
+
 多行注释
+
 多行注释
+
 多行注释
 ]]
 
 ##5.4	关键字
 以下为Lua保留的关键字，不可用作变量或函数名称：
+
 and、break、do、else、elseif、end、false、for、function、if、in、local、nil、not、or、repeat、return、then、true、until、while
 
 #6.	数据类型与变量
 ##6.1	数据类型
 Lua中有8个基本类型分别为：nil、boolean、number、string、userdata、function、thread和table。
-数据类型	描述
-nil	只有值nil属于该类，表示一个无效值（在条件表达式中相当于false）。
-boolean	包含两个值：false和true。
-number	表示双精度类型的实浮点数
-string	字符串由一对双引号或单引号来表示
-function	由 C 或 Lua 编写的函数
-userdata	表示任意存储在变量中的C数据结构
-thread	表示执行的独立线路，用于执行协同程序
-table	Lua 中的表（table）其实是一个"关联数组"（associative arrays），数组的索引可以是数字或者是字符串。在 Lua 里，table 的创建是通过"构造表达式"来完成，最简单构造表达式是{}，用来创建一个空表。
 
+|数据类型    |描述  
+|---------------|-------
+|nil            |只有值nil属于该类，表示一个无效值（在条件表达式中相当于false）。
+|boolean	|包含两个值：false和true。
+|number	        |表示双精度类型的实浮点数
+|string 	|字符串由一对双引号或单引号来表示
+|function	|由 C 或 Lua 编写的函数
+|userdata       |表示任意存储在变量中的C数据结构
+|thread         |表示执行的独立线路，用于执行协同程序
+|table	        |Lua 中的表（table）其实是一个"关联数组"（associative arrays），数组的索引可以是数字或者是字符串。在 Lua 里，table 的创建是通过"构造表达式"来完成，最简单构造表达式是{}，用来创建一个空表。 	
+	
 ##6.2	变量
 Lua是动态类型语言，变量不要类型定义，只需要为变量赋值。 值可以存储在变量中，作为参数传递或结果返回。
 a=10		--a为number类型
