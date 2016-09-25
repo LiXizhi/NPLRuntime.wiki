@@ -16,10 +16,32 @@ Once started, you can visit the admin site from [[http://localhost:8099]]
 I have implemented it according to the famous `WordPress.org` blog site. The default theme template is based on "sensitive" which is a free theme of wordpress. "sensitive" theme has no dependency on media and can adjust display and layout according to screen width, which is suitable for showing on mobile phone device. 
 
 ## How to use
+### Usage 1: Use by reference (Recommended)
+Basically, if you want to use admin framework without cloning the file, simply add following line to your rule file
+```xml
+    <!--wp framework related js, css, files-->
+    <rule match="^/?wp%-" with="WebServer.filehandler" params='{baseDir = "script/apps/WebServer/admin/"}'></rule>
+```
+In your page `index.page` file, you can include the main file of the wp framework, such as this: 
+```lua
+<?npl
+
+-- we will not load complete framework, but only ajax and helper functions
+WP_USE_MINI_LOADER = true;
+include_once("script/apps/WebServer/admin/wp-main.page");
+
+-- call your router, such as   
+include_once("./myproj/routes.page");
+```
+
+### Usage 2: Use by cloning
    * copy everything in this folder to your own web site root, say /www/MySite/
    * modify wp-content/database/*.xml for site description and menus. 
    * add your own web pages to wp-content/pages/, which are accessed by their filename in the url.
    * If you want more customization to the look, modify the wp-content/themes/sensitive or create your own theme folder. Remember to set your theme in `wp-content/database/table_sitemeta.xml`, which contains all options for the site. 
+
+### Usage 3: Adding new features to it
+   * Simply put your own files in `script/apps/WebServer/admin/` in your dev or working directory, your files will be loaded first before the one in `npl_package/main`. 
 
 ## Architecture
 	The architecture is based on Wordpress.org (4.0.1). Although everything is rewritten in NPL, I have kept all functions, filters, and file names identical to wordpress. 
