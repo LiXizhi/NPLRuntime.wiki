@@ -1,6 +1,7 @@
 # NPL Admin Site Framework
 
-`WebServer/admin` is a open source NPL-based web site framework. It comes with the [`main` package](https://github.com/NPLPackages/main/tree/master/script/apps/WebServer/admin/) and contains all source code of [[NPLCodeWiki]]. It is served as a demo of writing web applications. 
+`WebServer/admin` is a open source NPL-based web site framework. It comes with the [`main` package](https://github.com/NPLPackages/main/tree/master/script/apps/WebServer/admin/) and contains all source code of [[NPLCodeWiki]]. It is served as a demo and debugger for your own web application. It is also by default run side by side on `127.0.0.1:8099/` with your website on `localhost:8099`. See [default.webserver.config.xml](https://github.com/NPLPackages/main/blob/master/script/apps/WebServer/default.webserver.config.xml).
+
 
 ## How to run NPL Admin Site
 ```
