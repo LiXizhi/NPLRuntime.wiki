@@ -569,7 +569,6 @@ local function activate()
 	print("hello world")
 end
 NPL.this(activate)
-```
 
 server.lua
 print("server start")
@@ -590,17 +589,16 @@ end
 ```
 
 测试时打开两个命令行分别执行：
-
+```lua
 npl bootstrapper="server.lua" logfile="server.txt"
-
 npl bootstrapper="client.lua" logfile="client.txt"
-
+```
 
 在server.txt中可以看到输出：
-
+```lua
 server start				--server运行后的输出
-
 hello world				--client连接上之后激活hello.lua的输出
+```
 
 #17.	使用库
 ##17.1	加载库
