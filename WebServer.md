@@ -264,3 +264,9 @@ serving request using npl files to generate dynamic response. This is very usefu
 	<rule match="%.lua$" with="WebServer.npl_script_handler" params='{docroot="script/apps/WebServer/test"}'></rule>
 ```
 The above will map `http://localhost:8080/helloworld.lua` to the script file `script/apps/WebServer/test/helloworld.lua`
+
+## Caching on NPL Web Server
+
+1. We use `File Monitor API` to monitor all file changes in web root directory.
+2. For dynamic page files: recompile dynamic page if changed. All compiled *.page code is always in cache. So multiple requests calling the same page file only compile once. 
+3. For static files: everything is cached in either original or gzip-format ready for direct HTTP response. All static files are served using a separate NPL thread to prevent IO affecting the main thread. 
