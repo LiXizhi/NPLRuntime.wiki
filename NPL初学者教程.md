@@ -178,12 +178,17 @@ print(a,b,c)    --输出为5    10    nil
 #8.	流程控制
 ##8.1	if
 语法：
+
 if (bool表达式) then
+
     bool表达式为true时执行的语句
+
 end
 
 if (bool表达式) then
+
 bool表达式为true时执行的语句
+
 else
     bool表达式为false时执行的语句
 end
