@@ -456,23 +456,22 @@ NPL Runtime调度模型
 ![image](https://cloud.githubusercontent.com/assets/22266739/18822568/e8a4bd56-83e3-11e6-8881-7347ff3e2a70.png)
 
 当我们在本地执行：
-
+```lua
 npl hello.lua
-
+```
 创建了一个主进程，这个进程又创建了一个主线程来执行hello.lua（实际还创建了其它线程用来运行runtime的不同组件），每个线程有一个消息队列，被执行的文件会被加入到消息队列中。
 
 
 Activate（激活）文件
 
-在程序中，用NPL.activate(url, {data})激活一个文件，data是传递的数据：
+在程序中，用`NPL.activate(url, {data})`激活一个文件，data是传递的数据：
 
 hello.lua中执行：
-
+```lua
 NPL.CreateRuntimeState("T1", 0):Start();	--创建名为T1的线程
 
 NPL.activate("(T1)test1.lua", {"hello"})		--在T1线程中激活test.lua
-
-
+```
 test1.lua代码
 ```lua
 local function activate()
@@ -492,34 +491,29 @@ Activate的本质--发送消息
 
 分布式
 
-NPL.activate的第一个参数，即文件的url，可以是本地文件，也可以是一个远程的文件，url参数的格式是：
-
+`NPL.activate`的第一个参数，即文件的url，可以是本地文件，也可以是一个远程的文件，url参数的格式是：
+```lua
 [(sRuntimeStateName|gl)][sNID:]sRelativePath[]
-
+```
 举例：
-
+```lua
 (gl)script/hello.lua
-
 (worker1)script/hello.lua
-
 (world1)server001:script/hello.lua
+```
 
 #15.	多线程
-从NPL运行模型可知，多线程是NPL的基本运行方式，使用多线程只需要用NPL.CreateRuntimeState创建线程，然后用NPL.activate调用相关的文件
+从NPL运行模型可知，多线程是NPL的基本运行方式，使用多线程只需要用`NPL.CreateRuntimeState`创建线程，然后用`NPL.activate`调用相关的文件
 加载到相关线程运行就可以了。
-
+```lua
 NPL.CreateRuntimeState("T1", 0):Start();
-
 NPL.activate("(T1)test1.lua", {"hello1"})
-
 NPL.CreateRuntimeState("T2", 0):Start();
-
 NPL.activate("(T2)test2.lua", {"hello2"})
-
-
+```
 一般情况下消息驱动的模型只需要将要运行的同类文件加载到同一线程就可以了。
 
-Lua本身还支持一种名为coroutine（协同程序）的类似线程的机制，但它实际是用单线程模拟多线程，需要用程序来控制不同coroutine的协同工作，使用比较复杂，也不符合NPL的设计理念，在NPL中不推荐使用。
+Lua本身还支持一种名为`coroutine（协同程序）`的类似线程的机制，但它实际是用单线程模拟多线程，需要用程序来控制不同coroutine的协同工作，使用比较复杂，也不符合NPL的设计理念，在NPL中不推荐使用。
 
 #16.	网络
 从NPL运行模型可知，网络是NPL的内置属性，用NPL.activate可以无需知道网络的细节，直接根据url进行传输，运行时环境会自动建立连接和传输数据。
