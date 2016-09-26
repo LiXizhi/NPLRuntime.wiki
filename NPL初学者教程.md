@@ -105,19 +105,16 @@ b="hello"	--b为string类型
 ##6.3	全局变量与局部变量
 Lua中直接定义的变量全部是全局变量，包括函数中的变量，除非用local显式声明为局部变量。
 
+```lua
 a=5
-
 function test()
-
 b=10
-
 local c=15
-
 end
-
 test()
-
 print(a,b,c)    --输出为5    10    nil
+```
+
 
 #7.	运算符
 ##7.1	算术运算符
