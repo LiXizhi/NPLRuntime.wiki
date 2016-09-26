@@ -286,3 +286,5 @@ assert(obj_cache:get("name", "group1") == nil);
 obj_cache:add("name", "value", "group1")
 assert(obj_cache:get("name", "group1") == "value");
 ```
+#### Caching in different computer
+TODO: `mem_cache` can be configured to read/write data from a remote computer.  
