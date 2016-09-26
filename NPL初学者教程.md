@@ -671,10 +671,10 @@ print(a.balance)			--输出110
 NPL带有一个Web服务器，它类似一个PHP服务器，可以处理用户请求的页面，运行该页面中内嵌的NPL脚本，并产生结果的html页面返回给用户。
 ##18.1	搭建服务器
 1)	从git上下载WebServer组件：
-
+```lua
 git clone https://github.com/NPLPackages/main.git
-
-2)	在main\script\apps\WebServer下执行：
+```
+2)	在```lua main\script\apps\WebServer```下执行：
 
 npl bootstrapper="WebServer.lua" port="80" root="test/" servermode="true"
 
