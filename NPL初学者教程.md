@@ -489,7 +489,7 @@ Actor这个模型由Carl Hewitt在1973年提出，是一个并行计算的数学
 
 NPL Runtime调度模型
  
-![image](https://cloud.githubusercontent.com/assets/22266739/18821181/5dda9400-83d6-11e6-940d-d23f963b1b8b.png)
+![image](https://cloud.githubusercontent.com/assets/22266739/18822568/e8a4bd56-83e3-11e6-8881-7347ff3e2a70.png)
 
 当我们在本地执行：
 
