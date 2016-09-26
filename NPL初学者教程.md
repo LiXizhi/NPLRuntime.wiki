@@ -78,7 +78,7 @@ print(a)
 ##5.4	关键字
 以下为Lua保留的关键字，不可用作变量或函数名称：
 
-and、break、do、else、elseif、end、false、for、function、if、in、local、nil、not、or、repeat、return、then、true、until、while
+`and、break、do、else、elseif、end、false、for、function、if、in、local、nil、not、or、repeat、return、then、true、until、while`
 
 #6.	数据类型与变量
 ##6.1	数据类型
