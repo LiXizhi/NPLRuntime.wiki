@@ -450,23 +450,21 @@ Account.withdraw(a, 10)
 #13.	IO
 ##13.1	简单模式
 简单模式一次处理一个文件，直接使用io操作：
-
+```lua
 file = io.open("test.lua", "r")		--只读打开文件
 
 io.input(file)					--设置io的输入文件
-
 print(io.read())				--读取文件第一行并打印
-
 io.close(file)					--关闭文件
+```
 
 ##13.2	完全模式
 如果同时要处理多个文件就需要使用完全模式，即使用file:function代替io.function：
-
+```lua
 file = io.open("test.lua", "r")		--只读打开文件
-
 print(file:read())				--读取文件第一行并打印
-
 file:close()					--关闭文件
+```
 
 #14.	NPL的运行模型
 从本章开始介绍NPL的特性。NPL作为一个完整的运行时环境有其独特的运行机制，简单的说是一个分布式的运行调度方式，基于Actor模型。理解了运行模型，才能真正理解NPL。
@@ -512,16 +510,12 @@ NPL.activate("(T1)test1.lua", {"hello"})		--在T1线程中激活test.lua
 
 
 test1.lua代码
-
+```lua
 local function activate()
-
    print(msg[1]);		--打印出"hello"
-
 end
-
 NPL.this(activate);		--设置activate的入口为activate()函数
-
-
+```
 	一个文件被激活后，它将会加入到指定线程中运行，接收消息，处理消息和发送消息。
 
 
