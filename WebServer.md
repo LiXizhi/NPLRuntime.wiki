@@ -270,3 +270,19 @@ The above will map `http://localhost:8080/helloworld.lua` to the script file `sc
 1. We use `File Monitor API` to monitor all file changes in web root directory.
 2. For dynamic page files: recompile dynamic page if changed. All compiled *.page code is always in cache. So multiple requests calling the same page file only compile once. 
 3. For static files: everything is cached in either original or gzip-format ready for direct HTTP response. All static files are served using a separate NPL thread to prevent IO affecting the main thread. 
+
+> for more advanced file caching, one may consider using `nginx` as the gateway load balancer. 
+
+### Caching in Application Code
+For caching in local thread, there is a helper class called [mem_cache](https://github.com/LiXizhi/ParaCraftSDK/tree/master/src/script/apps/WebServer/mem_cache.lua). 
+```lua
+NPL.load("(gl)script/apps/WebServer/mem_cache.lua");
+local mem_cache = commonlib.gettable("WebServer.mem_cache");
+local obj_cache = mem_cache:GetInstance();
+obj_cache:add("name", "value")
+obj_cache:replace("name", "value1")
+assert(obj_cache:get("name") == "value1");
+assert(obj_cache:get("name", "group1") == nil);
+obj_cache:add("name", "value", "group1")
+assert(obj_cache:get("name", "group1") == "value");
+```
