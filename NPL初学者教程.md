@@ -604,17 +604,16 @@ hello world				--client连接上之后激活hello.lua的输出
 
 #17.	使用库
 ##17.1	加载库
-使用库首先要用NPL.load加载commonlib.lua和需要的库文件：
-
+使用库首先要用`NPL.load`加载`commonlib.lua`和需要的库文件：
+```lua
 NPL.load("(gl)script/ide/commonlib.lua")
-
 NPL.load("(gl)mylib.lua")
-
+```
 ##17.2	使用库中的类
-要使用库中的类，先使用commonlib.gettable来获取库的类：
-
+要使用库中的类，先使用`commonlib.gettable`来获取库的类：
+```lua
 myclass = commonlib.gettable("myclass");
-
+```
 以下是一个完整的例子：
 ```lua
 Account.lua：
@@ -671,13 +670,12 @@ print(a.balance)			--输出110
 NPL带有一个Web服务器，它类似一个PHP服务器，可以处理用户请求的页面，运行该页面中内嵌的NPL脚本，并产生结果的html页面返回给用户。
 ##18.1	搭建服务器
 1)	从git上下载WebServer组件：
+[git clone](https://github.com/NPLPackages/main.git)
+
+2)	在`main\script\apps\WebServer`下执行：
 ```lua
-git clone https://github.com/NPLPackages/main.git
-```
-2)	在```lua main\script\apps\WebServer```下执行：
-
 npl bootstrapper="WebServer.lua" port="80" root="test/" servermode="true"
-
+```
 	port参数为端口号，root参数为web服务的目录
 
 3)	用浏览器打开http://localhost/index.page，显示测试页面
