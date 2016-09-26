@@ -16,7 +16,7 @@ NPL官方文档：[NPLRuntime](https://github.com/LiXizhi/NPLRuntime/wiki)
 ![](https://cloud.githubusercontent.com/assets/22266739/18789075/20d1d1a0-81dc-11e6-99cd-600c9a5c0423.png)
  
 ##3.2	解压
-将下载得到的ParaCraftSDK-master.zip解压到任意文件夹下。
+将下载得到的`ParaCraftSDK-master.zip`解压到任意文件夹下。
 
 ##3.3	更新二进制文件
 运行`redist\ParaCraft.exe`，点“开始”会自动更新。
@@ -54,28 +54,26 @@ NPL的语法基于Lua语言。Lua语言是一种高效的脚本语言。官方�
 
 ##5.2	语句
 一行为一个语句：
-
+```lua
 a=0
-
 print(a)
+```
 
 ##5.3	注释
 两个减号后为单行注释：
-
+```lua
 --这是一行注释
-
+```
 多行注释用--[[开头，
 
 ]]结束：
-
+```lua
 --[[
-
 多行注释
-
 多行注释
-
 多行注释
 ]]
+```
 
 ##5.4	关键字
 以下为Lua保留的关键字，不可用作变量或函数名称：
