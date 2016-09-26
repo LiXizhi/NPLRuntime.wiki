@@ -637,10 +637,10 @@ print(a.balance)			--输出90
 ```
 
 ##17.3	继承
-如果要从原有的类派生新类，要使用commonlib.inherit：
-
+如果要从原有的类派生新类，要使用`commonlib.inherit`：
+```lua
 newclass = commonlib.inherit(nil, commonlib.gettable("myclass"))
-
+```
 	在新的类中ctor()函数为构造函数。
 
 
