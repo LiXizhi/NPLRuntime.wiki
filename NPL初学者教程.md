@@ -563,45 +563,31 @@ Lua本身还支持一种名为coroutine（协同程序）的类似线程的机�
 下面是一个远程传输的例子：
 
 Server端：
-
+```lua
 hello.lua
-
 local function activate()
-
 	print("hello world")
-
 end
-
 NPL.this(activate)
-
+```
 
 server.lua
-
 print("server start")
-
 NPL.StartNetServer("127.0.0.1", "60001");
-
 NPL.AddPublicFile("hello.lua", 1);
-
+```
 
 Client端：
-
+```lua
 client.lua
-
 print("client start")
-
 NPL.StartNetServer("0", "0")
-
 NPL.AddNPLRuntimeAddress({host="127.0.0.1", port="60001", nid="server1"})
-
 while( NPL.activate("server1:hello.lua", {"remote activate"}) ~=0 ) do
-
     print("failed to send message");
-
     ParaEngine.Sleep(1);
-
 end
-
+```
 
 测试时打开两个命令行分别执行：
 
@@ -630,44 +616,28 @@ NPL.load("(gl)mylib.lua")
 myclass = commonlib.gettable("myclass");
 
 以下是一个完整的例子：
-
+```lua
 Account.lua：
-
 Account = {balance = 0}
-
 function Account:new (o)
-
    o = o or {}
-
    setmetatable(o, self)
-
    self.__index = self
-
    return o
-
 end
-
 function Account:withdraw (v)
-
     self.balance = self.balance - v
-
 end
-
 
 test.lua：
-
 NPL.load("(gl)script/ide/commonlib.lua");
-
 NPL.load("Account.lua");
 
-
 local Account = commonlib.gettable("Account");
-
 a=Account:new({balance=100})
-
 a:withdraw(10)
-
 print(a.balance)			--输出90
+```
 
 ##17.3	继承
 如果要从原有的类派生新类，要使用commonlib.inherit：
@@ -678,33 +648,24 @@ newclass = commonlib.inherit(nil, commonlib.gettable("myclass"))
 
 
 一个例子：
-
+```lua
 NPL.load("(gl)script/ide/commonlib.lua");
-
 NPL.load("Account.lua");
-
 
 local NewAccount= commonlib.inherit(nil, commonlib.gettable("Account"))
 
 function NewAccount:ctor()				--构造函数
-
 	self.balance = 100
-
 end
-
 
 function NewAccount: deposit(v)			--增加的方法
-
 	self.balance = self.balance+v
-
 end
 
-
 a=Account:new()
-
 a:deposit(10)
-
 print(a.balance)			--输出110
+```
 
 #18.	Web开发
 NPL带有一个Web服务器，它类似一个PHP服务器，可以处理用户请求的页面，运行该页面中内嵌的NPL脚本，并产生结果的html页面返回给用户。
