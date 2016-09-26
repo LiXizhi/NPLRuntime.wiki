@@ -531,6 +531,7 @@ npl hello.lua
 
 创建了一个主进程，这个进程又创建了一个主线程来执行hello.lua（实际还创建了其它线程用来运行runtime的不同组件），每个线程有一个消息队列，被执行的文件会被加入到消息队列中。
 
+
 Activate（激活）文件
 
 在程序中，用NPL.activate(url, {data})激活一个文件，data是传递的数据：
@@ -540,6 +541,7 @@ hello.lua中执行：
 NPL.CreateRuntimeState("T1", 0):Start();	--创建名为T1的线程
 
 NPL.activate("(T1)test1.lua", {"hello"})		--在T1线程中激活test.lua
+
 
 test1.lua代码
 
@@ -551,13 +553,16 @@ end
 
 NPL.this(activate);		--设置activate的入口为activate()函数
 
+
 	一个文件被激活后，它将会加入到指定线程中运行，接收消息，处理消息和发送消息。
+
 
 Activate的本质--发送消息
 
 	NPL.activate的本质是向某个文件发送消息，如果这个文件不在指定线程的消息队列中，
 
 则会将它加入到线程中，如果已经在消息队列中，则只是发送消息到消息队列里。
+
 
 分布式
 
@@ -585,6 +590,7 @@ NPL.CreateRuntimeState("T2", 0):Start();
 
 NPL.activate("(T2)test2.lua", {"hello2"})
 
+
 一般情况下消息驱动的模型只需要将要运行的同类文件加载到同一线程就可以了。
 
 Lua本身还支持一种名为coroutine（协同程序）的类似线程的机制，但它实际是用单线程模拟多线程，需要用程序来控制不同coroutine的协同工作，使用比较复杂，也不符合NPL的设计理念，在NPL中不推荐使用。
@@ -606,6 +612,7 @@ end
 
 NPL.this(activate)
 
+
 server.lua
 
 print("server start")
@@ -613,6 +620,7 @@ print("server start")
 NPL.StartNetServer("127.0.0.1", "60001");
 
 NPL.AddPublicFile("hello.lua", 1);
+
 
 Client端：
 
@@ -632,11 +640,13 @@ while( NPL.activate("server1:hello.lua", {"remote activate"}) ~=0 ) do
 
 end
 
+
 测试时打开两个命令行分别执行：
 
 npl bootstrapper="server.lua" logfile="server.txt"
 
 npl bootstrapper="client.lua" logfile="client.txt"
+
 
 在server.txt中可以看到输出：
 
@@ -681,11 +691,13 @@ function Account:withdraw (v)
 
 end
 
+
 test.lua：
 
 NPL.load("(gl)script/ide/commonlib.lua");
 
 NPL.load("Account.lua");
+
 
 local Account = commonlib.gettable("Account");
 
@@ -702,11 +714,13 @@ newclass = commonlib.inherit(nil, commonlib.gettable("myclass"))
 
 	在新的类中ctor()函数为构造函数。
 
+
 一个例子：
 
 NPL.load("(gl)script/ide/commonlib.lua");
 
 NPL.load("Account.lua");
+
 
 local NewAccount= commonlib.inherit(nil, commonlib.gettable("Account"))
 
@@ -716,11 +730,13 @@ function NewAccount:ctor()				--构造函数
 
 end
 
+
 function NewAccount: deposit(v)			--增加的方法
 
 	self.balance = self.balance+v
 
 end
+
 
 a=Account:new()
 
@@ -765,6 +781,7 @@ for i=1,5 do
 </body>
 
 </html>
+
 
 其中<?npl  ?>标记间的代码会被服务器端执行，
 
