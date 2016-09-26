@@ -686,10 +686,18 @@ npl bootstrapper="WebServer.lua" port="80" root="test/" servermode="true"
  
 ##18.2	编写页面程序
 页面程序是在html页面中嵌入NPL脚本，用户请求该页面时，server会执行脚本并将结果返回给用户：
-
-![image](https://cloud.githubusercontent.com/assets/22266739/18821677/ea99897e-83da-11e6-91a5-d268e1f8f1f5.png)
-
-其中<?npl  ?>标记间的代码会被服务器端执行，
+```lua
+<html>
+<body>
+<?npl
+for i=1,5 do
+        echo "<p>hello</p>"
+      end
+?>
+</body>
+</html>
+```
+其中```lua<?npl  ?>```标记间的代码会被服务器端执行，
 
 #19.	数据库编程
 NPL基于Lua语言，因此Lua支持的数据库都可以支持。以下是几种数据库的使用方法：
