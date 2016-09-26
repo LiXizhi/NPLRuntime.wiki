@@ -529,13 +529,11 @@ NPL Runtime调度模型
 
 npl hello.lua
 
-	创建了一个主进程，这个进程又创建了一个主线程来执行hello.lua（实际还创建了其它线程用来运行runtime的不同组件），
-
-每个线程有一个消息队列，被执行的文件会被加入到消息队列中。
+创建了一个主进程，这个进程又创建了一个主线程来执行hello.lua（实际还创建了其它线程用来运行runtime的不同组件），每个线程有一个消息队列，被执行的文件会被加入到消息队列中。
 
 Activate（激活）文件
 
-	在程序中，用NPL.activate(url, {data})激活一个文件，data是传递的数据：
+在程序中，用NPL.activate(url, {data})激活一个文件，data是传递的数据：
 
 hello.lua中执行：
 
