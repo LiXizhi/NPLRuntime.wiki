@@ -410,7 +410,6 @@ setmetatable(t, { __index = mt })
 print(t.foo)
 
 在执行t.foo时，由于t没有foo这个key对应的value，会到metatable中去查找，metatable中有__index这个key对应的值mt，所以最终会到mt中去
-
 查找foo对应的value，最后得到3。必须理解metatable才能理解下一节中面向对象的实现方法。
 
 #12.	面向对象
@@ -502,6 +501,7 @@ file:close()					--关闭文件
 从本章开始介绍NPL的特性。NPL作为一个完整的运行时环境有其独特的运行机制，简单的说是一个分布式的运行调度方式，基于Actor模型。理解了运行模型，才能真正理解NPL。
 
 Actor模型
+
 ![image](https://cloud.githubusercontent.com/assets/22266739/18821111/cbc30d90-83d5-11e6-8172-679f5dc99636.png)
  
 Actor这个模型由Carl Hewitt在1973年提出，是一个并行计算的数学模型。它的理念非常简单：
@@ -511,161 +511,256 @@ Actor这个模型由Carl Hewitt在1973年提出，是一个并行计算的数学
 2)	Actor之间通过发送消息来通信，消息通过一个消息队列来处理
 
 3)	每一个Actor是一个计算实体，映射接收到的消息到以下动作
+
 •发送有限个消息给其它Actor
+
 •创建有限个新的Actor
+
 •为下一个接收的消息指定行为
 
 NPL Runtime调度模型
  
-NPL Runtime调度模型
+![image](https://cloud.githubusercontent.com/assets/22266739/18821181/5dda9400-83d6-11e6-940d-d23f963b1b8b.png
+
 当我们在本地执行：
+
 npl hello.lua
-	创建了一个主进程，这个进程又创建了一个主线程来执行hello.lua（实际还创建了其它线程用来运行runtime的不同组件），每个线程有一个消息队列，被执行的文件会被加入到消息队列中。
+
+	创建了一个主进程，这个进程又创建了一个主线程来执行hello.lua（实际还创建了其它线程用来运行runtime的不同组件），每个线程有一
+个消息队列，被执行的文件会被加入到消息队列中。
 
 Activate（激活）文件
+
 	在程序中，用NPL.activate(url, {data})激活一个文件，data是传递的数据：
+
 hello.lua中执行：
+
 NPL.CreateRuntimeState("T1", 0):Start();	--创建名为T1的线程
+
 NPL.activate("(T1)test1.lua", {"hello"})		--在T1线程中激活test.lua
 
 test1.lua代码
+
 local function activate()
+
    print(msg[1]);		--打印出"hello"
+
 end
+
 NPL.this(activate);		--设置activate的入口为activate()函数
 
 	一个文件被激活后，它将会加入到指定线程中运行，接收消息，处理消息和发送消息。
 
 Activate的本质--发送消息
-	NPL.activate的本质是向某个文件发送消息，如果这个文件不在指定线程的消息队列中，则会将它加入到线程中，如果已经在消息队列中，则只是发送消息到消息队列里。
+
+	NPL.activate的本质是向某个文件发送消息，如果这个文件不在指定线程的消息队列中，则会将它加入到线程中，如果已经在消息队列中，
+则只是发送消息到消息队列里。
 
 分布式
+
 NPL.activate的第一个参数，即文件的url，可以是本地文件，也可以是一个远程的文件，url参数的格式是：
+
 [(sRuntimeStateName|gl)][sNID:]sRelativePath[]
+
 举例：
+
 (gl)script/hello.lua
+
 (worker1)script/hello.lua
+
 (world1)server001:script/hello.lua
 
 #15.	多线程
-从NPL运行模型可知，多线程是NPL的基本运行方式，使用多线程只需要用NPL.CreateRuntimeState创建线程，然后用NPL.activate调用相关的文件加载到相关线程运行就可以了。
+从NPL运行模型可知，多线程是NPL的基本运行方式，使用多线程只需要用NPL.CreateRuntimeState创建线程，然后用NPL.activate调用相关的文件
+加载到相关线程运行就可以了。
+
 NPL.CreateRuntimeState("T1", 0):Start();
+
 NPL.activate("(T1)test1.lua", {"hello1"})
+
 NPL.CreateRuntimeState("T2", 0):Start();
+
 NPL.activate("(T2)test2.lua", {"hello2"})
 
 一般情况下消息驱动的模型只需要将要运行的同类文件加载到同一线程就可以了。
+
 Lua本身还支持一种名为coroutine（协同程序）的类似线程的机制，但它实际是用单线程模拟多线程，需要用程序来控制不同coroutine的协同工作，使用比较复杂，也不符合NPL的设计理念，在NPL中不推荐使用。
 
 #16.	网络
 从NPL运行模型可知，网络是NPL的内置属性，用NPL.activate可以无需知道网络的细节，直接根据url进行传输，运行时环境会自动建立连接和传输数据。
+
 下面是一个远程传输的例子：
+
 Server端：
+
 hello.lua
+
 local function activate()
+
 	print("hello world")
+
 end
+
 NPL.this(activate)
 
 server.lua
+
 print("server start")
+
 NPL.StartNetServer("127.0.0.1", "60001");
+
 NPL.AddPublicFile("hello.lua", 1);
 
 Client端：
+
 client.lua
+
 print("client start")
+
 NPL.StartNetServer("0", "0")
+
 NPL.AddNPLRuntimeAddress({host="127.0.0.1", port="60001", nid="server1"})
+
 while( NPL.activate("server1:hello.lua", {"remote activate"}) ~=0 ) do
+
     print("failed to send message");
+
     ParaEngine.Sleep(1);
+
 end
 
 测试时打开两个命令行分别执行：
+
 npl bootstrapper="server.lua" logfile="server.txt"
+
 npl bootstrapper="client.lua" logfile="client.txt"
 
 在server.txt中可以看到输出：
+
 server start				--server运行后的输出
+
 hello world				--client连接上之后激活hello.lua的输出
 
 #17.	使用库
 ##17.1	加载库
 使用库首先要用NPL.load加载commonlib.lua和需要的库文件：
+
 NPL.load("(gl)script/ide/commonlib.lua")
+
 NPL.load("(gl)mylib.lua")
 
 ##17.2	使用库中的类
 要使用库中的类，先使用commonlib.gettable来获取库的类：
+
 myclass = commonlib.gettable("myclass");
 
 以下是一个完整的例子：
+
 Account.lua：
+
 Account = {balance = 0}
+
 function Account:new (o)
+
    o = o or {}
+
    setmetatable(o, self)
+
    self.__index = self
+
    return o
+
 end
+
 function Account:withdraw (v)
+
     self.balance = self.balance - v
+
 end
 
 test.lua：
+
 NPL.load("(gl)script/ide/commonlib.lua");
+
 NPL.load("Account.lua");
 
 local Account = commonlib.gettable("Account");
+
 a=Account:new({balance=100})
+
 a:withdraw(10)
+
 print(a.balance)			--输出90
 
 ##17.3	继承
 如果要从原有的类派生新类，要使用commonlib.inherit：
+
 newclass = commonlib.inherit(nil, commonlib.gettable("myclass"))
+
 	在新的类中ctor()函数为构造函数。
 
 一个例子：
+
 NPL.load("(gl)script/ide/commonlib.lua");
+
 NPL.load("Account.lua");
 
 local NewAccount= commonlib.inherit(nil, commonlib.gettable("Account"))
 
 function NewAccount:ctor()				--构造函数
+
 	self.balance = 100
+
 end
 
 function NewAccount: deposit(v)			--增加的方法
+
 	self.balance = self.balance+v
+
 end
 
 a=Account:new()
+
 a:deposit(10)
+
 print(a.balance)			--输出110
 
 #18.	Web开发
 NPL带有一个Web服务器，它类似一个PHP服务器，可以处理用户请求的页面，运行该页面中内嵌的NPL脚本，并产生结果的html页面返回给用户。
 ##18.1	搭建服务器
 1)	从git上下载WebServer组件：
-git clone https://github.com/NPLPackages/main.git
-2)	在main\script\apps\WebServer下执行：
-npl bootstrapper="WebServer.lua" port="80" root="test/" servermode="true"
-	port参数为端口号，root参数为web服务的目录
-3)	用浏览器打开http://localhost/index.page，显示测试页面
- 
 
+git clone https://github.com/NPLPackages/main.git
+
+2)	在main\script\apps\WebServer下执行：
+
+npl bootstrapper="WebServer.lua" port="80" root="test/" servermode="true"
+
+	port参数为端口号，root参数为web服务的目录
+
+3)	用浏览器打开http://localhost/index.page，显示测试页面
+
+![image](https://cloud.githubusercontent.com/assets/22266739/18821251/261b10de-83d7-11e6-964a-45bc876be65a.png
+ 
 ##18.2	编写页面程序
 页面程序是在html页面中嵌入NPL脚本，用户请求该页面时，server会执行脚本并将结果返回给用户：
+
 <html>
+
 <body>
+
 <?npl
+
 for i=1,5 do
+
         echo "<p>hello</p>"
+
       end
+
 ?>
+
 </body>
+
 </html>
 
 其中<?npl  ?>标记间的代码会被服务器端执行，
@@ -676,7 +771,7 @@ NPL基于Lua语言，因此Lua支持的数据库都可以支持。以下是几�
 Table Database是NPL内置的数据库，是一个具有大部分标准数据库功能的小型数据库，简单高效，在数据不是特别复杂的情况下非常适用。
 
 ##19.2	MySql
-NPL还内置了MySql驱动，可以直接连接使用MySql数据库，详见https://github.com/LiXizhi/NPLRuntime/wiki/UsingMySql
+NPL还内置了MySql驱动，可以直接连接使用MySql数据库，详见[UsingMySql](https://github.com/LiXizhi/NPLRuntime/wiki/UsingMySql)
 
 ##19.3	ODBC, ADO, Oracle, MySql, SQLite, Firebird and PostgreSQL
-要连接使用其它第三方数据库，需要使用开源的LuaSQL，官方网站是https://github.com/keplerproject/luasql，具体使用方法请参考官方文档。
+要连接使用其它第三方数据库，需要使用开源的LuaSQL，详见[官方网站](https://github.com/keplerproject/luasql)，具体使用方法请参考官方文档。
