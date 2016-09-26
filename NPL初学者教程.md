@@ -369,30 +369,26 @@ mytable = {"Monday", "Tuesday","Wednesday"}
 mytable.hello等价于mytable["hello"]
 
 遍历可使用泛型for：
-
+```lua
 for k,v in pairs(mytable) do		--一般table
-
     print(k,v)
-
 end
+```
 
+```lua
 for i,v in ipairs(mytable) do		--数字下标的table
-
     print(i,v)
-
 end
+```
 
 #11.	metatable（元表）
 metastable可以用来改变table的行为，如__index表示查找元素的行为：
-
+```lua
 mt = { foo = 3 }
-
 t = {}
-
 setmetatable(t, { __index = mt }) 
-
 print(t.foo)
-
+```
 在执行t.foo时，由于t没有foo这个key对应的value，会到metatable中去查找，metatable中有__index这个key对应的值mt，所以最终会到mt中去
 查找foo对应的value，最后得到3。必须理解metatable才能理解下一节中面向对象的实现方法。
 
@@ -400,39 +396,28 @@ print(t.foo)
 ##12.1	对象
 
 Lua也支持面向对象的编程，实际上是利用table来实现的：
-
+```lua
 Account = {balance = 0}
-
 function Account.withdraw (v)
-
     Account.balance = Account.balance - v
-
 end
-
+```
 创建了一个Account对象，它有一个balance的成员和一个withdraw方法。
 
 ##12.2	类
 上面的Account是一个对象，如果想定义一个类，添加方法时需要用“:”创建一个self参数，并且需要一个new方法：
-
+```lua
 Account = {balance = 0}
-
 function Account:new (o)			--等价于function Account.new(self, o)
-
    o = o or {}   					--创建一个新的table
-
    setmetatable(o, self)			--非常重要，请看下面的详细说明
-
    self.__index = self
-
    return o
-
 end
-
 function Account:withdraw (v)		--等价于function Account.withdraw(self, v)
-
     self.balance = self.balance - v
-
 end
+```
 
 --使用Account类
 
@@ -442,23 +427,25 @@ a:withdraw(10)					--调用withdraw方法
 
 在Account:new()中的：
 
+```lua
 setmetatable(o, self) 
 
    self.__index = self
 
-为新对象o设置了一个metatable，改变了__index的行为，对于：
+--为新对象o设置了一个metatable，改变了__index的行为，对于：
 
 a=Account:new()
 
-在执行new函数的时候，o的metatable被设置成了Account，a=o（这时是个空表），那么在：
+--在执行new函数的时候，o的metatable被设置成了Account，a=o（这时是个空表），那么在：
 
 a:withdraw(10)
 
-执行的时候，由于a没有withdraw这个方法，结果通过metatable调用了：
+--执行的时候，由于a没有withdraw这个方法，结果通过metatable调用了：
 
 Account.withdraw(a, 10)
 
-即Account的withdraw方法，参数里的self是a本身
+--即Account的withdraw方法，参数里的self是a本身
+```
 
 #13.	IO
 ##13.1	简单模式
