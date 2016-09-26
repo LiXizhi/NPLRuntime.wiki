@@ -130,7 +130,7 @@ print(a,b,c)    --输出为5    10    nil
 |-              |负号	|-a=-10
 		
 ##7.2	关系运算符
-假设a=10，b=20
+假设`a=10，b=20`
 
 |操作符          |描述     |实例 
 |---------------|-------  |-------
@@ -143,7 +143,7 @@ print(a,b,c)    --输出为5    10    nil
  
 
 ##7.3	逻辑运算符
-假设a=true，b=false
+假设`a=true，b=false`
 
 |操作符          |描述   |实例 
 |---------------|-------|-------
@@ -152,7 +152,7 @@ print(a,b,c)    --输出为5    10    nil
 |not	        |逻辑非	|not a= false
 
 ##7.4	其它运算符
-假设a="Hello"，b="World"
+假设`a="Hello"，b="World"`
 
 |操作符          |描述       |实例 
 |---------------|--------------|-------
@@ -221,17 +221,15 @@ var从exp1变化到exp2，每次变化以exp3为步长，exp3为可选，不指�
 
 实例：
 
+```lua
 for i=1,10 do
-
-print(i)
-
+     print(i)
 end
 
 for i=10,1,-1 do
-
-print(i)
-
+     print(i)
 end
+```
 
 ##8.3	泛型for
 语法：
@@ -245,14 +243,12 @@ end
 打印数字a中的所有值
 
 实例：
-
+```lua
 days = {"Suanday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"}
-
 for i,v in ipairs(days) do
-
-print(v)
-
+     print(v)
 end
+```
 
 ##8.4	while
 语法：
@@ -264,16 +260,14 @@ while(bool表达式) do
 end
 
 实例：
-
+```lua
 i=0
 
 while(i<20) do
-
-print(i)
-
-i = i+1
-
+     print(i)
+     i = i+1
 end
+```
 
 ##8.5	repeat
 语法：
@@ -285,22 +279,19 @@ repeat
 until(bool表达式)
 
 实例：
-
+```lua
 i=0
-
 repeat
-
-print(i)
-
-i=i+1
-
+    print(i)
+    i=i+1
 until(i>20)
+```
 
 ##8.6	break
-跳出循环。
+--跳出循环。
 
 ##8.7	return
-函数返回。
+--函数返回。
 
 #9.	函数
 ##9.1	定义
@@ -316,40 +307,33 @@ end
 
 ##9.2	参数
 多个参数时用逗号隔开，调用时如果传入的参数不足，其余参数为nil
-
+```lua
 function test(a, b, c)
-
-print(a,b,c)
-
+   print(a,b,c)
 end
-
-test(1,2)		--输出为1   2   nil
+test(1,2)      --输出为1   2   nil
+```
 
 Lua支持可变参数，函数的参数放在一个名为arg的表中，#arg表示参数个数
-
+```lua
 function test(...)
-
    local arg={...}
-
    for i,v in ipairs(arg) do
-
       print(v)
-
    end
-
    print(“参数个数=”..#arg)
-
 end
+```
 
 ##9.3	返回值
 Lua支持多返回值，与相应数目的变量直接赋值即可
-
+```lua
 function swap(a,b)
-
    return b,a
-
 end
+```
 
+```lua
 i=1
 
 j=2
@@ -357,6 +341,7 @@ j=2
 i,j=swap(i,j)
 
 print("i="..i,"j="..j)    --输出i=2  j=1
+```
 
 #10.	table
 Lua中的table实际是一个“Key-Value”结构的关联数组，使用前需要先初始化：
