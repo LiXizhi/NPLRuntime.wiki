@@ -97,6 +97,7 @@ Lua中有8个基本类型分别为：nil、boolean、number、string、userdata�
 	
 ##6.2	变量
 Lua是动态类型语言，变量不要类型定义，只需要为变量赋值。 值可以存储在变量中，作为参数传递或结果返回。
+
 a=10		--a为number类型
 
 b="hello"	--b为string类型
