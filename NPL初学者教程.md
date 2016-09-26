@@ -19,25 +19,27 @@ NPL官方文档：[NPLRuntime](https://github.com/LiXizhi/NPLRuntime/wiki)
 将下载得到的ParaCraftSDK-master.zip解压到任意文件夹下。
 
 ##3.3	更新二进制文件
-运行redist\ParaCraft.exe，点“开始”会自动更新。
+运行`redist\ParaCraft.exe`，点“开始”会自动更新。
 ![](https://cloud.githubusercontent.com/assets/22266739/18789225/c97b1640-81dc-11e6-9089-5261fe0fed15.png)
 
 ##3.4	安装
-运行NPLRuntime\install.bat，安装完成。
+运行`NPLRuntime\install.bat`，安装完成。
 
 ##3.5	设置路径的环境变量
-当前版本有个小bug，可能不能成功注册环境变量。此时需要手动将解压路径\NPLRuntime\win\bin加入到环境变量中，这样就可以在任何路径下运行NPL程序了。
+当前版本有个小bug，可能不能成功注册环境变量。此时需要手动将解压路径`\NPLRuntime\win\bin`加入到环境变量中，这样就可以在任何路径下运行NPL程序了。
 
 #4.	编写第一个NPL程序
-##4.1	用文本编辑器新建hello.lua，输入以下内容并保存到NPLRuntime\win\bin路径下：
+##4.1	用文本编辑器新建`hello.lua`，输入以下内容并保存到`NPLRuntime\win\bin`路径下：
+```lua
 print("hello world!")
-
 ParaGlobal.Exit(0)
+```
 
-##4.2	打开命令行，进入NPLRuntime\win\bin路径，执行
-npl helloworld.lua
+##4.2	打开命令行，进入`NPLRuntime\win\bin`路径，执行
 
-##4.3	打开log.txt，可以看到输出了“hello world!”
+`npl helloworld.lua`
+
+##4.3	打开`log.txt`，可以看到输出了`“hello world!”`
 ![](https://cloud.githubusercontent.com/assets/22266739/18789268/f1691d8c-81dc-11e6-8d00-854e94581158.png) 
 
 #5.	Lua基本语法
