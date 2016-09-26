@@ -759,7 +759,7 @@ npl bootstrapper="WebServer.lua" port="80" root="test/" servermode="true"
 
 3)	用浏览器打开http://localhost/index.page，显示测试页面
 
-![image](https://cloud.githubusercontent.com/assets/22266739/18821251/261b10de-83d7-11e6-964a-45bc876be65a.png
+![image](https://cloud.githubusercontent.com/assets/22266739/18821251/261b10de-83d7-11e6-964a-45bc876be65a.png)
  
 ##18.2	编写页面程序
 页面程序是在html页面中嵌入NPL脚本，用户请求该页面时，server会执行脚本并将结果返回给用户：
