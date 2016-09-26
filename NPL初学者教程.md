@@ -634,7 +634,7 @@ npl bootstrapper="WebServer.lua" port="80" root="test/" servermode="true"
 ```
 	port参数为端口号，root参数为web服务的目录
 
-3)	用浏览器打开http://localhost/index.page，显示测试页面
+3)	用浏览器打开(http://localhost/index.page)，显示测试页面
 
 ![image](https://cloud.githubusercontent.com/assets/22266739/18821251/261b10de-83d7-11e6-964a-45bc876be65a.png)
  
