@@ -190,70 +190,111 @@ if (bool表达式) then
 bool表达式为true时执行的语句
 
 else
+
     bool表达式为false时执行的语句
+
 end
 
 if (bool表达式1) then
+
 bool表达式1为true时执行的语句
+
 elseif (bool表达式2) then
+
     bool表达式2为true时执行的语句
+
 else
+
     以上表达式都为false时执行的语句
+
 end
 
 ##8.2	数值for
 语法：
+
 for var=exp1,exp2,exp3 do
+
 语句块
+
 end
+
 var从exp1变化到exp2，每次变化以exp3为步长，exp3为可选，不指定则为1
 
 实例：
+
 for i=1,10 do
+
 print(i)
+
 end
 
 for i=10,1,-1 do
+
 print(i)
+
 end
 
 ##8.3	泛型for
 语法：
+
 for i,v in ipairs(a) do
+
 print(v)
+
 end
+
 打印数字a中的所有值
 
 实例：
+
 days = {"Suanday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"}
+
 for i,v in ipairs(days) do
+
 print(v)
+
 end
 
 ##8.4	while
 语法：
+
 while(bool表达式) do
+
     bool表达式为true时执行的语句
+
 end
 
 实例：
+
 i=0
+
 while(i<20) do
+
 print(i)
+
 i = i+1
+
 end
 
 ##8.5	repeat
 语法：
+
 repeat
+
     语句块
+
 until(bool表达式)
 
 实例：
+
 i=0
+
 repeat
+
 print(i)
+
 i=i+1
+
 until(i>20)
 
 ##8.6	break
@@ -265,133 +306,210 @@ until(i>20)
 #9.	函数
 ##9.1	定义
 (local) function function_name (arg1, arg2, arg3, … argn)
+
 函数体
+
 return 返回值
+
 end
+
 和变量一样，local为作用域，默认为全局函数，加local为局部函数。
 
 ##9.2	参数
 多个参数时用逗号隔开，调用时如果传入的参数不足，其余参数为nil
+
 function test(a, b, c)
+
 print(a,b,c)
+
 end
+
 test(1,2)		--输出为1   2   nil
 
 Lua支持可变参数，函数的参数放在一个名为arg的表中，#arg表示参数个数
+
 function test(...)
+
    local arg={...}
+
    for i,v in ipairs(arg) do
+
       print(v)
+
    end
+
    print(“参数个数=”..#arg)
+
 end
 
 ##9.3	返回值
 Lua支持多返回值，与相应数目的变量直接赋值即可
+
 function swap(a,b)
+
    return b,a
+
 end
 
 i=1
+
 j=2
+
 i,j=swap(i,j)
+
 print("i="..i,"j="..j)    --输出i=2  j=1
 
 #10.	table
 Lua中的table实际是一个“Key-Value”结构的关联数组，使用前需要先初始化：
+
 mytalbe={}		--创建一个空表
 
 创建之后可以直接添加元素：
+
 mytable[1]="Monday"
+
 mytable["hello"]="world"
 
 或在创建时直接添加：
+
 mytable={[1]="Monday", hello="world"}		--与上面的创建方式等价
 
 如果用key全用数字（相当于数组）创建时可以简略写成：
+
 mytable = {"Monday", "Tuesday","Wednesday"}
+
 但此时下标是从1开始的，即mytable[1]="Monday"
 
 如果key为字符串，可以用"."的形式访问：
+
 mytable.hello等价于mytable["hello"]
 
 遍历可使用泛型for：
+
 for k,v in pairs(mytable) do		--一般table
+
     print(k,v)
+
 end
 
 for i,v in ipairs(mytable) do		--数字下标的table
+
     print(i,v)
+
 end
 
 #11.	metatable（元表）
 metastable可以用来改变table的行为，如__index表示查找元素的行为：
+
 mt = { foo = 3 }
+
 t = {}
+
 setmetatable(t, { __index = mt }) 
+
 print(t.foo)
 
-在执行t.foo时，由于t没有foo这个key对应的value，会到metatable中去查找，metatable中有__index这个key对应的值mt，所以最终会到mt中去查找foo对应的value，最后得到3。必须理解metatable才能理解下一节中面向对象的实现方法。
+在执行t.foo时，由于t没有foo这个key对应的value，会到metatable中去查找，metatable中有__index这个key对应的值mt，所以最终会到mt中去
+
+查找foo对应的value，最后得到3。必须理解metatable才能理解下一节中面向对象的实现方法。
 
 #12.	面向对象
 ##12.1	对象
+
 Lua也支持面向对象的编程，实际上是利用table来实现的：
+
 Account = {balance = 0}
+
 function Account.withdraw (v)
+
     Account.balance = Account.balance - v
+
 end
+
 创建了一个Account对象，它有一个balance的成员和一个withdraw方法。
 
 ##12.2	类
 上面的Account是一个对象，如果想定义一个类，添加方法时需要用“:”创建一个self参数，并且需要一个new方法：
+
 Account = {balance = 0}
+
 function Account:new (o)			--等价于function Account.new(self, o)
+
    o = o or {}   					--创建一个新的table
+
    setmetatable(o, self)			--非常重要，请看下面的详细说明
+
    self.__index = self
+
    return o
+
 end
+
 function Account:withdraw (v)		--等价于function Account.withdraw(self, v)
+
     self.balance = self.balance - v
+
 end
 
 --使用Account类
+
 a=Account:new()					--创建一个新的对象a
+
 a:withdraw(10)					--调用withdraw方法
 
 在Account:new()中的：
+
 setmetatable(o, self) 
+
    self.__index = self
+
 为新对象o设置了一个metatable，改变了__index的行为，对于：
+
 a=Account:new()
+
 在执行new函数的时候，o的metatable被设置成了Account，a=o（这时是个空表），那么在：
+
 a:withdraw(10)
+
 执行的时候，由于a没有withdraw这个方法，结果通过metatable调用了：
+
 Account.withdraw(a, 10)
+
 即Account的withdraw方法，参数里的self是a本身
 
 #13.	IO
 ##13.1	简单模式
 简单模式一次处理一个文件，直接使用io操作：
+
 file = io.open("test.lua", "r")		--只读打开文件
+
 io.input(file)					--设置io的输入文件
+
 print(io.read())				--读取文件第一行并打印
+
 io.close(file)					--关闭文件
 
 ##13.2	完全模式
 如果同时要处理多个文件就需要使用完全模式，即使用file:function代替io.function：
+
 file = io.open("test.lua", "r")		--只读打开文件
+
 print(file:read())				--读取文件第一行并打印
+
 file:close()					--关闭文件
 
 #14.	NPL的运行模型
 从本章开始介绍NPL的特性。NPL作为一个完整的运行时环境有其独特的运行机制，简单的说是一个分布式的运行调度方式，基于Actor模型。理解了运行模型，才能真正理解NPL。
 
 Actor模型
+![image](https://cloud.githubusercontent.com/assets/22266739/18821111/cbc30d90-83d5-11e6-8172-679f5dc99636.png)
  
 Actor这个模型由Carl Hewitt在1973年提出，是一个并行计算的数学模型。它的理念非常简单：
+
 1)	万物皆Actor，每个Actor是完全独立的，可以同时执行它们的操作
+
 2)	Actor之间通过发送消息来通信，消息通过一个消息队列来处理
+
 3)	每一个Actor是一个计算实体，映射接收到的消息到以下动作
 •发送有限个消息给其它Actor
 •创建有限个新的Actor
