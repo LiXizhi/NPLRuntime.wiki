@@ -75,6 +75,11 @@ git submodule init && git submodule update
   
 * The final executable is in `./ParaWorld/bin64/` directory. A symbolic link to the executable is created in `/usr/local/bin/npl`, so that you can run NPL script from anywhere.
 
+## Install on MAC OSX
+We use [cmake](https://cmake.org/) to build under MAC OSX, it is very similar to `install on linux`, but you should use 
+```
+./build_mac.sh
+```
 
 ## Editors and Debuggers
 You can use your preferred editors that support lua syntax highlighting. 
