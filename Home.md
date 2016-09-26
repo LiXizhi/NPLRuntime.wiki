@@ -45,4 +45,3 @@ For example:
     npls hello.lua
 ```    
 
-### NPL初学者教程
