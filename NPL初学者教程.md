@@ -1,5 +1,5 @@
 # 1.	NPL语言简介
-NPL（Neural Parallel Language）是神经元并行语言的缩写，是大富网络技术有限公司开发的一种基于Lua语言的编程环境。NPL的设计理念类似人类神经元的结构，将复杂计算分解到节点，简洁高效，特别适合于分布式计算、大型网络应用。
+NPL（Neural Parallel Language）是神经元并行语言的缩写，是大富网络技术有限公司开发的一种新的编程语言，语法上和Lua 100%兼容。NPL的设计理念类似人类神经元的结构，将复杂计算分解到节点，简洁高效，特别适合于分布式计算、大型网络应用，3D图形渲染等。
 
 # 2.	NPL运行时环境
 NPL是一种解释性语言，包含了一个运行时环境，提供了完善的组件和接口，包括基本组件、网络组件和一套完整的3D引擎系统，并且体积只有10MB，在任何一台计算机上都可以快速部署。
@@ -387,7 +387,7 @@ function Account:withdraw (v)		--等价于function Account.withdraw(self, v)
 end
 ```
 
---使用Account类
+使用Account类
 ```lua
 a=Account:new()					--创建一个新的对象a
 a:withdraw(10)					--调用withdraw方法
