@@ -9,7 +9,7 @@ NPL官方文档：[NPLRuntime](https://github.com/LiXizhi/NPLRuntime/wiki)
 ![NPL Runtime Architecture](https://cloud.githubusercontent.com/assets/22266739/18788825/fbf1e0f6-81da-11e6-9bac-31defc8a3ea8.png)NPL Runtime Architecture
 
 # 3.	NPL运行时环境的安装
-##3.1	下载
+## 3.1	下载
 直接使用git下载：[git clone](https://github.com/LiXizhi/ParaCraftSDK.git)
 
 或从NPL官方地址下载：[官方下载](https://github.com/LiXizhi/ParaCraftSDK)
@@ -35,11 +35,11 @@ print("hello world!")
 ParaGlobal.Exit(0)
 ```
 
-##4.2	打开命令行，进入`NPLRuntime\win\bin`路径，执行
+## 4.2	打开命令行，进入`NPLRuntime\win\bin`路径，执行
 
 `npl helloworld.lua`
 
-##4.3	打开`log.txt`，可以看到输出了`“hello world!”`
+## 4.3	打开`log.txt`，可以看到输出了`“hello world!”`
 ![](https://cloud.githubusercontent.com/assets/22266739/18789268/f1691d8c-81dc-11e6-8d00-854e94581158.png) 
 
 # 5. Lua基本语法
@@ -568,7 +568,7 @@ hello world				--client连接上之后激活hello.lua的输出
 NPL.load("(gl)script/ide/commonlib.lua")
 NPL.load("(gl)mylib.lua")
 ```
-##17.2	使用库中的类
+## 17.2	使用库中的类
 要使用库中的类，先使用`commonlib.gettable`来获取库的类：
 ```lua
 myclass = commonlib.gettable("myclass");
@@ -627,7 +627,7 @@ print(a.balance)			--输出110
 
 # 18.	Web开发
 NPL带有一个Web服务器，它类似一个PHP服务器，可以处理用户请求的页面，运行该页面中内嵌的NPL脚本，并产生结果的html页面返回给用户。
-##18.1	搭建服务器
+## 18.1	搭建服务器
 1)	从git上下载WebServer组件：
 [git clone](https://github.com/NPLPackages/main.git)
 
