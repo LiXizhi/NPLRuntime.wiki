@@ -78,11 +78,11 @@ print(a)
 ##5.4	关键字
 以下为Lua保留的关键字，不可用作变量或函数名称：
 
-```and、break、do、else、elseif、end、false、for、function、if、in、local、nil、not、or、repeat、return、then、true、until、while```
+`and、break、do、else、elseif、end、false、for、function、if、in、local、nil、not、or、repeat、return、then、true、until、while`
 
 #6.	数据类型与变量
 ##6.1	数据类型
-Lua中有8个基本类型分别为：nil、boolean、number、string、userdata、function、thread和table。
+Lua中有8个基本类型分别为：`nil、boolean、number、string、userdata、function、thread和table`。
 
 |数据类型    |描述  
 |---------------|-------
@@ -97,10 +97,10 @@ Lua中有8个基本类型分别为：nil、boolean、number、string、userdata�
 	
 ##6.2	变量
 Lua是动态类型语言，变量不要类型定义，只需要为变量赋值。 值可以存储在变量中，作为参数传递或结果返回。
-
+```lua
 a=10		--a为number类型
-
 b="hello"	--b为string类型
+```
 
 ##6.3	全局变量与局部变量
 Lua中直接定义的变量全部是全局变量，包括函数中的变量，除非用local显式声明为局部变量。
@@ -175,52 +175,35 @@ print(a,b,c)    --输出为5    10    nil
 #8.	流程控制
 ##8.1	if
 语法：
-
+```lua
 if (bool表达式) then
-
-    bool表达式为true时执行的语句
-
+    --bool表达式为true时执行的语句
 end
 
-
 if (bool表达式) then
-
-bool表达式为true时执行的语句
-
+    --bool表达式为true时执行的语句
 else
-
-    bool表达式为false时执行的语句
-
+    --bool表达式为false时执行的语句
 end
-
 
 if (bool表达式1) then
-
-bool表达式1为true时执行的语句
-
+    --bool表达式1为true时执行的语句
 elseif (bool表达式2) then
-
-    bool表达式2为true时执行的语句
-
+    --bool表达式2为true时执行的语句
 else
-
-    以上表达式都为false时执行的语句
-
+    --以上表达式都为false时执行的语句
 end
+```
 
 ##8.2	数值for
 语法：
-
+```lua
 for var=exp1,exp2,exp3 do
-
-语句块
-
+     --语句块
 end
-
-var从exp1变化到exp2，每次变化以exp3为步长，exp3为可选，不指定则为1
-
+     --var从exp1变化到exp2，每次变化以exp3为步长，exp3为可选，不指定则为1
+```
 实例：
-
 ```lua
 for i=1,10 do
      print(i)
@@ -233,15 +216,12 @@ end
 
 ##8.3	泛型for
 语法：
-
+```lua
 for i,v in ipairs(a) do
-
-print(v)
-
+      print(v)
 end
-
-打印数字a中的所有值
-
+    --打印数字a中的所有值
+```
 实例：
 ```lua
 days = {"Suanday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"}
@@ -252,17 +232,14 @@ end
 
 ##8.4	while
 语法：
-
+```lua
 while(bool表达式) do
-
-    bool表达式为true时执行的语句
-
+     --bool表达式为true时执行的语句
 end
-
+```
 实例：
 ```lua
 i=0
-
 while(i<20) do
      print(i)
      i = i+1
@@ -271,13 +248,10 @@ end
 
 ##8.5	repeat
 语法：
-
-repeat
-
-    语句块
-
+```lua
+repeat    --语句块
 until(bool表达式)
-
+```
 实例：
 ```lua
 i=0
@@ -295,15 +269,12 @@ until(i>20)
 
 #9.	函数
 ##9.1	定义
+```lua
 (local) function function_name (arg1, arg2, arg3, … argn)
-
-函数体
-
-return 返回值
-
-end
-
-和变量一样，local为作用域，默认为全局函数，加local为局部函数。
+       函数体
+       return 返回值
+end     --和变量一样，local为作用域，默认为全局函数，加local为局部函数。
+```
 
 ##9.2	参数
 多个参数时用逗号隔开，调用时如果传入的参数不足，其余参数为nil
@@ -335,38 +306,34 @@ end
 
 ```lua
 i=1
-
 j=2
-
 i,j=swap(i,j)
-
 print("i="..i,"j="..j)    --输出i=2  j=1
 ```
 
 #10.	table
 Lua中的table实际是一个“Key-Value”结构的关联数组，使用前需要先初始化：
-
+```lua
 mytalbe={}		--创建一个空表
-
+```
 创建之后可以直接添加元素：
-
+```lua
 mytable[1]="Monday"
-
 mytable["hello"]="world"
-
+```
 或在创建时直接添加：
-
+```lua
 mytable={[1]="Monday", hello="world"}		--与上面的创建方式等价
-
+```
 如果用key全用数字（相当于数组）创建时可以简略写成：
-
+```lua
 mytable = {"Monday", "Tuesday","Wednesday"}
-
-但此时下标是从1开始的，即mytable[1]="Monday"
+```
+但此时下标是从1开始的，即`mytable[1]="Monday"`
 
 如果key为字符串，可以用"."的形式访问：
 
-mytable.hello等价于mytable["hello"]
+`mytable.hello`等价于`mytable["hello"]`
 
 遍历可使用泛型for：
 ```lua
@@ -394,7 +361,6 @@ print(t.foo)
 
 #12.	面向对象
 ##12.1	对象
-
 Lua也支持面向对象的编程，实际上是利用table来实现的：
 ```lua
 Account = {balance = 0}
@@ -420,15 +386,13 @@ end
 ```
 
 --使用Account类
-
-a=Account:new()					--创建一个新的对象a
-
-a:withdraw(10)					--调用withdraw方法
-
-在Account:new()中的：
-
 ```lua
-setmetatable(o, self) 
+a=Account:new()					--创建一个新的对象a
+a:withdraw(10)					--调用withdraw方法
+```
+在Account:new()中的：
+```lua
+   setmetatable(o, self) 
 
    self.__index = self
 
