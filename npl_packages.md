@@ -12,6 +12,11 @@ in a number of possible locations (see next section), and then add it to the glo
 By default, when NPL starts, it will always try to load the official 'npl_packages/main/' package. 
 So you do not need to call `NPL.load("npl_packages/main/")` in order to use the rich set of open source NPL libraries.
 
+Another way is to load via command line, such as below. See [[NPLCommandLine]]
+```
+npl loadpackage="npl_packages/paracraft/" dev="/"
+```
+
 ## How NPL Locate Packages
 NPL locates package folder given by its relative path in following order:
 * search in current working directory
