@@ -9,6 +9,7 @@ The following command line is built-in to NPL executable.
 * `servermode="true"`: disable 3D rendering and force running in server mode.
 * `logfile="log2016.5.20.txt"`: change default `log.txt` location
 * `single="true"`: force only one instance of the executable can be running in the OS.
+* `loadpackage="name1,name2,..."`: commar seperated list of packages to load before bootstrapping
 
 ## NPL System Module Params
 The following params are handled by the NPL system module
