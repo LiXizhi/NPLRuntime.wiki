@@ -82,3 +82,5 @@ And then run git clone from there. Like this:
 cd npl_packages
 git clone https://github.com/NPLPackages/main.git
 ```
+
+See also [paracraft package](https://github.com/NPLPackages/paracraft/wiki) for another example.
