@@ -34,6 +34,13 @@ We regularly update `paracraft` (weekly) on windows platform, you can update to 
 - run `redist\paracraft.exe` to update paracraft's NPL runtime in `redist` folder
 - run `NPLRuntime\install.bat` to copy NPL runtime executable from `redist` to `NPLRuntime/win/bin` folder
 
+#### On 64bits version
+To build 64bits version of NPLRuntime, you need to build from source code (see next section), or download prebuild version from [[http://www.paracraft.cn]]. 
+
+Our current build target for public users is still 32bits on windows platform. 
+
+> Please note that all compiled and non-compiled NPL/lua code can be loaded by both 32bits/64bits version of NPL runtime across all supported platforms (windows/linux/mac/android/ios) etc. However, if you use any C++ plugins (such as mysql, mono, etc), they must be built for each platform and CPU architecture. 
+
 ### Install on Windows From Source
 * You need to download and build [boost](http://www.boost.org/) from source code. Version `1.55.0` and `1.60.0` are tested,but the latest version should be fine.
 Suppose you have unzipped the boost to `D:\boost`, you can build with following command.
