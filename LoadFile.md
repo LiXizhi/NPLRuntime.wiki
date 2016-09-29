@@ -1,9 +1,11 @@
 ## NPL Load File
 In NPL code, one may call something like `NPL.load("script/ide/commonlib.lua")` to load a file. 
 All NPL code needs to be compiled in order to run. `NPL.load` does following things automatically for you. 
+- find the correct file either in NPL zip package or according to NPL search path defined in [[npl_packages]] and automatically use precompiled binary version (`*.o`) if available.
 - automatically resolve recursion.(such as File A load File B, while B also load A).
 - compiles the script code if not yet compiled
 - The first time code is compiled, it also execute the code chunk in protected mode with `pcall`. In most cases,  this means injecting new code to the global table, so that one can later use them. 
+- it can also be used to load `C++/Mono C#/NPL packages`
 
 ```cpp
 /**
@@ -87,4 +89,4 @@ Moreover, some application may need to create sandbox environment to isolate cod
 
 Different NPL applications may have their own sandbox environments, which have their own dedicated global tables, for example all `*.page` files use a separate global table per URL request in NPL Web Server App.
 
-Finally, `require` is slow and uses different search paths than NPL; while NPL.load is fast and honors search paths defined in [[npl_packages]], and consistent on all platforms. 
+Finally, `require` is slow and uses different search paths than NPL; while NPL.load is fast and honors precompiled code either in package zip file or in search paths defined in [[npl_packages]], and consistent on all platforms. 
