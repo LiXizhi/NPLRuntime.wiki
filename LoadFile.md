@@ -73,7 +73,7 @@ local MyClass = commonlib.gettable("MyApp.MyClass");
 
 local UserClass = commonlib.inherit(nil, commonlib.gettable("MyApp.UserClass"));
 
-function MyClass:ctor()
+function UserClass:ctor()
    self.map = MyClass:new();  -- use another class
 end
 ```
