@@ -260,6 +260,88 @@ Synchronous call will pause the entire NPL thread, and is `NOT` the recommended 
 Instead, during web development, there is another way to use async API in synchronous way, which is to use coroutine.
 In NPL web server, we provide `resume/yield`. See [[NPLServerPage]]'s mixing sync/async code section. 
 
+### Ranged Query and Pagination
+Paging through your data is one of the most common operations with TableDB. A typical scenario is the need to display your results in chunks in your UI. If you are batch processing your data it is also important to get your paging strategy correct so that your data processing can scale.
+
+Let’s walk through an example to see the different ways of paging through data in TableDB. In this example, we have a database of user data that we need to page through and display 10 users at a time. So in effect, our page size is 10. Let us first create our db with 10000 users of scheme `{_id, name, company, state}`.
+
+```lua
+	NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+	local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+	local db = TableDatabase:new():connect("temp/mydatabase/");	
+
+	-- add some data
+	for i=1, 10000 do
+		db.pagedUsers:insertOne({name="name"..i}, 
+			{name="name"..i, company="company"..i, state="state"..i}, function() end)
+	end
+```
+#### Approach One: Use `limit` and `skip`
+TableDB support `limit` and `offset|skip` key words in query parameter on an indexed field or the internal `_id` field.
+`offset or skip` tells TableDB to skip some items before returning at most `limit` number of items. `gt` means `greater than` to select a given range of data.
+
+```lua
+	-- page 1
+	db.pagedUsers:find({_id = {gt=-1, limit=10, skip=0}}, function(err, users)  echo(users) end);
+	-- page 2
+	db.pagedUsers:find({_id = {gt=-1, limit=10, skip=10}}, function(err, users)  echo(users) end);
+	-- page 3
+	db.pagedUsers:find({_id = {gt=-1, limit=10, skip=20}}, function(err, users)  echo(users) end);
+```
+You get the idea. In general to retrieve page `n` the code looks like this
+
+```lua
+	local pagesize = 10; local n = 10;
+	db.pagedUsers:find({_id = {gt=-1, limit=pagesize, skip=(n-1)*pagesize}}, function(err, users)  echo(users) end);
+```
+However as the `offset` of your data increases this approach has serious performance problems. The reason is that every time the query is executed, the server has to walk from the beginning of the first non-skipped row to the specified offset. As your offset increases this process gets slower and slower.  Also this process does not make efficient use of the indexes.  So typically the `skip` and `limit` approach is useful when you have small `offset`. If you are working with large data sets with very big `offset` values you need to consider other approaches.
+
+#### Approach Two: Using `find` and `limit`
+The reason the previous approach does not scale very well is the `skip` command. So the goal in this section is to implement paging without using the `skip` command. For this we are going to leverage the natural order in the stored data like a time stamp or an id stored in the document. In this example we are going to use the `_id` stored in each document. `_id` is a TableDB auto-increased internal id.
+
+```lua
+	-- page 1
+	db.pagedUsers:find({_id = { gt = -1, limit=10}}, function(err, users)  
+		echo(users)
+		-- Find the id of the last document in this page
+		local last_id = users[#users]._id;
+
+		-- page 2
+		db.pagedUsers:find({_id = { gt = last_id, limit=10}}, function(err, users)  
+		   echo(users)
+		   -- Find the id of the last document in this page
+		   local last_id = users[#users]._id;
+		   -- page 3
+		   -- ...
+		end);
+	end);
+```
+
+Notice how the `gt` keywords to select rows whose values is `greater than` the specified value and sort data in ascending order. One can do this for any indexed field, either it is number or string, see below for ranged query in TableDB:
+
+```lua
+	NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+	local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+
+	-- this will start both db client and db server if not.
+	local db = TableDatabase:new():connect("temp/mydatabase/");	
+
+	-- add some data
+	for i=1, 100 do
+		db.rangedTest:insertOne({i=i}, {i=i, data="data"..i}, function() end)
+	end
+
+	-- return at most 5 records with i > 90, skipping 2. result in ascending order
+	db.rangedTest:find({ i = { gt = 95, limit = 5, offset=2} }, function(err, rows)
+		echo(rows); --> 98,99,100
+	end);
+
+	-- return at most 20 records with _id > 98, result in ascending order
+	db.rangedTest:find({ _id = { gt = 98, limit = 20} }, function(err, rows)
+		echo(rows); --> 99,100
+	end);
+```
+
 ### Always Use Models
 In typical web applications, we use model/view/controller (or MVC) architecture. 
 A model is usually a wrapper of a single schema-less database record in TableDatabase. 
