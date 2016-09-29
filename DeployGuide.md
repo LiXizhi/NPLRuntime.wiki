@@ -1,7 +1,7 @@
 # Deploy Your Application
 You can deploy your application to windows, linux, ios, android, etc. Both 32bits/64bits versions are supported. 
 
-* NPL scripts can be deployed in plain `*.lua` text files or in precompiled `*.o` binary file. 
+* NPL scripts can be deployed in plain `*.lua or *.npl` text files or in precompiled `*.o` binary file. 
 * You can also buddle all or part of your scripts or any other read-only resource files into one or more zipped archive files.
 * You can deploy NPL runtime globally or side-by-side with your application files. 
 
