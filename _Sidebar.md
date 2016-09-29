@@ -15,6 +15,7 @@
 * [[Basic Concepts|BasicConcept]]
   * [[bootstrapper]]
   * [[NPLCommandLine]]
+  * [[NPL Load File|LoadFile]]
   * [[Activation File|ActivationFile]]
   * [[Networking|Networking]]
   * [[MultiThreading]]
