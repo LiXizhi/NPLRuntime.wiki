@@ -72,16 +72,7 @@ git clone https://github.com/LiXizhi/NPLRuntime.git
 git submodule init && git submodule update
 ```
 * Install third-party packages and latest build tools. 
-  * see [.travis.yml](https://github.com/LiXizhi/NPLRuntime/blob/master/.travis.yml) or our [build output](https://travis-ci.org/LiXizhi/NPLRuntime) for reference (on debian/ubuntu). In most cases, the only external dependency is boost, which you can install like below
-```
-wget http://sourceforge.net/projects/boost/files/boost/1.61.0/boost_1_61_0.tar.bz2 --no-check-certificate
-tar --bzip2 -xf boost_1_61_0.tar.bz2
-cd boost_1_61_0
-sudo ./bootstrap.sh --with-libraries="thread,date_time,filesystem,system,chrono,signals,serialization,iostreams,regex"
-sudo ./b2 link=static threading=multi variant=release | head -n 100
-sudo ./b2 install | tail -n 50
-cd ..
-```
+  * see [.travis.yml](https://github.com/LiXizhi/NPLRuntime/blob/master/.travis.yml) or our [build output](https://travis-ci.org/LiXizhi/NPLRuntime) for reference (on debian/ubuntu). In most cases, you need `gcc 4.9 or above, cmake, boost`. Optionally, you can install `mysql, mono, postgresql` if want to build NPL plugins for them. 
 * Run [./build_linux.sh](https://github.com/LiXizhi/NPLRuntime/blob/master/build_linux.sh) from the root directory. Be patient to wait for build to complete. 
 ```
 ./build_linux.sh
