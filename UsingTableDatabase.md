@@ -341,6 +341,11 @@ Notice how the `gt` keywords to select rows whose values is `greater than` the s
 		echo(rows); --> 99,100
 	end);
 ```
+### TODO: Compound Indices
+To efficiently query data with multiple key values, one needs to use compound indices. 
+If you created a compound index say on index1(key1, key2, key3), then only the right most key can contain ranged constraint, all other keys (key1 and key2) must be present (no gaps) and specified in equal constraint. 
+
+To understand compound indices, one needs to understand how index works in standard relational database engine, because a TableDB query can use only one index per time and an index is a B-tree. So compound index can not be used where B-tree is not capable of. Read query planner of sqlite [here](https://www.sqlite.org/optoverview.html) for more details. 
 
 ### Always Use Models
 In typical web applications, we use model/view/controller (or MVC) architecture. 
