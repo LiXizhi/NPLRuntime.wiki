@@ -340,7 +340,19 @@ Notice how the `gt` keywords to select rows whose values is `greater than` the s
 	db.rangedTest:find({ _id = { gt = 98, limit = 20} }, function(err, rows)
 		echo(rows); --> 99,100
 	end);
+
+	-- do a full table scan without using index
+	db.rangedTest:find({ {"i", { gt = 55, limit=2, offset=1} }, {"data", {lt="data60"} }, }, function(err, rows)
+		echo(rows); --> 57,58
+	end);
+
+	db.rangedTest:find({ {"i", { gt = 55} }, {"data", "data60"}, }, function(err, rows)
+		echo(rows); --> 60
+	end);
 ```
+> Please note that array fields in query object will not auto-create or use any index, instead a full table scan is performed which can be slow. Ranged query is also supported in array fields, but it is implemented via full table scan. 
+
+
 ### TODO: Compound Indices
 To efficiently query data with multiple key values, one needs to use compound indices. 
 If you created a compound index say on index1(key1, key2, key3), then only the right most key can contain ranged constraint, all other keys (key1 and key2) must be present (no gaps) and specified in equal constraint. 
