@@ -359,6 +359,39 @@ If you created a compound index say on index1(key1, key2, key3), then only the r
 
 To understand compound indices, one needs to understand how index works in standard relational database engine, because a TableDB query can use only one index per time and an index is a B-tree. So compound index can not be used where B-tree is not capable of. Read query planner of sqlite [here](https://www.sqlite.org/optoverview.html) for more details. 
 
+Examples:
+```lua
+	NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+	local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+	local db = TableDatabase:new():connect("temp/mydatabase/");	
+
+	-- compound keys
+	for i=1, 100 do
+		db.compoundTest:insertOne({name="name"..i}, { 
+			name="name"..i, 
+			company = (i%2 == 0) and "tatfook" or "paraengine", 
+			state = (i%3 == 0) and "china" or "usa"}, function() end)
+	end
+
+	-- let us create a compound key on +company+name (only the right most key can be paged)
+	-- `+` means index should use ascending order, `-` means descending. so "+company-name"
+	db.compoundTest:find({["+company+name"] = {"tatfook", gt="", limit=5, skip=3}}, function(err, users)  
+		echo(users) 
+	end);
+
+	-- a query of exact same left keys after a compound key is created will automatically use 
+	-- the previously created compound key, so "+company",  "+company+name" in following query are the same.
+	db.compoundTest:find({["+company"] = {"tatfook", limit=5, skip=3}}, function(err, users)  
+		echo(users) 
+	end);
+
+	-- the order of key names in compound index is important. for example:
+	-- "+company+state+name" shares the same compound index with "+company" and "+company+state"
+	-- "+state+name+company" shares the same compound index with "+state" and "+state+name"
+	db.compoundTest:find({["+state+name+company"] = {"china", gt="name50", limit=5, skip=3}}, function(err, users)  
+		echo(users) 
+	end);
+```
 ### Always Use Models
 In typical web applications, we use model/view/controller (or MVC) architecture. 
 A model is usually a wrapper of a single schema-less database record in TableDatabase. 
