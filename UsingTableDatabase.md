@@ -366,9 +366,13 @@ Notice how the `gt` keywords to select rows whose values is `greater than` the s
 
 ### Compound Indices
 To efficiently query data with multiple key values, one needs to use compound indices. 
-If you created a compound index say on index1(key1, key2, key3), then only the right most key can contain ranged constraint, all other keys (key1 and key2) must be present (no gaps) and specified in equal constraint. 
+Please note a compound key of (key1, key2, key3) can also be used to query (key1, key2) and (key1), so the order of subkeys are very important. 
 
-To understand compound indices, one needs to understand how index works in standard relational database engine, because a TableDB query can use only one index per time and an index is a B-tree. So compound index can not be used where B-tree is not capable of. Read query planner of sqlite [here](https://www.sqlite.org/optoverview.html) for more details. 
+If you created a compound index say on (key1, key2, key3), then only the right most key in the query can contain ranged constraint, all other keys to its left such as (key1 and key2) must be present (no gaps) and specified in equal constraint. 
+
+To understand compound indices, one needs to understand how index works in standard relational database engine, because a TableDB query usually use only one internal index to do all the complex queries and an index is a B-tree. So compound index can not be used where B-tree is not capable of. Read query planner of sqlite [here](https://www.sqlite.org/optoverview.html) for more details. 
+
+The syntax of using compound key is by prepending "+|-" to one or more field names, such as "+key1+key2+key3", there can be at most 4 sub keys, see below for examples. "+" means ascending order, "-" means descending order. 
 
 Examples:
 ```lua
@@ -411,6 +415,38 @@ Examples:
 		assert(#users == 5)
 	end);
 ```
+
+### Compound key vs Standard key
+
+Compound key is very different from standard key in terms of internal implementations. They can coexist in the same table even for the same key. For example:
+```lua
+-- query with standard key "name"
+db.User:find({name="1",});
+-- query with compound key "+name"
+db.User:find({["+name"]="1",});
+```
+The above code will create two different kinds of internal index tables for the "name" field. 
+
+Compound key index table is more similar to traditional relational database table. For example, if one creates a compound key of "+key1+key2+key3", then an internal index table of `(cid UNIQUE, name1, name2, name3)` is created with composite index of `CREATE INDEX (name1, name2, name3)`. For each row in the collection, there is a matching row in its internal index table. 
+
+However, a standard key in tableDB stores index table differently as `(name UNIQUE, cids)`, where cids is a text array of collection `cid`. There maybe far less rows in the internal index table than the actual collection. 
+
+Both keys have advantages and disadvantages, generally speaking:
+- standard key is faster and good for index intersections. Most suitable for keys with 1-1000 duplications. 
+- compound key is good for sorting and ranged query. Suitable for keys with any duplicated rows.
+
+The biggest factor that you should use a compound key is that your key's values have many duplications. 
+For example, if you want to query with `gender`+`age` with millions of `user` records, compound key is the only way to go. 
+
+For other single key situations, standard key is recommended. For example, with standard keys you can get all `projects` 
+that belongs to a given `userid` very efficiently, given that each user has far less than 1000 projects.  
+
+### Database Viewer Tools
+[[NPLCodeWiki]] contains a `db manager` in its tools menu, which can be used to view and modify data, as well as examine and removing `table indices`. It is very important to examine and remove unnecessary indices due to coding mistakes. 
+
+![image](https://cloud.githubusercontent.com/assets/94537/19043995/0451b770-89c5-11e6-9eed-12ea7faa4302.png)
+
+
 ### Always Use Models
 In typical web applications, we use model/view/controller (or MVC) architecture. 
 A model is usually a wrapper of a single schema-less database record in TableDatabase. 
