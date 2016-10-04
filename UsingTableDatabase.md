@@ -363,6 +363,42 @@ Notice how the `gt` keywords to select rows whose values is `greater than` the s
 ```
 > Please note that array fields in query object will not auto-create or use any index, instead a full table scan is performed which can be slow. Ranged query is also supported in array fields, but it is implemented via full table scan. 
 
+#### Count Record 
+> Rule of thumb: avoid using `count`!
+
+Implementation of full paging usually requires you to get the count of all items in a database. However, it is not trivial to get accurate count. SQL query like `select count(*) as count from Collection` may take seconds or even minutes to return for tables with many rows like 100 millions. This is because almost every SQL engine uses B-tree, but B-tree does not store count. The same story is true for both TableDB, MySQL, etc. 
+
+For a faster count, you can create a counter table and let your application update it according to the inserts and deletes it does. Or you may not allow the user to scroll to the last page, but show more pages progressively. 
+
+If you do not mind the performance or your table size is small, TableDB provides the `count` query
+```lua
+	NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+	local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+	local db = TableDatabase:new():connect("temp/mydatabase/");	
+	
+	db.countTest:removeIndex({}, function(err, bRemoved) end);
+
+	-- compound keys
+	for i=1, 100 do
+		db.countTest:insertOne({name="name"..i}, { 
+			name="name"..i, 
+			company = (i%2 == 0) and "tatfook" or "paraengine", 
+			state = (i%3 == 0) and "china" or "usa"}, function() end)
+	end
+
+	-- count all rows
+	db.countTest:count({}, function(err, count)  
+		echo(count) 
+	end);
+	-- count with compound keys
+	db.countTest:count({["+company"] = {"tatfook"}}, function(err, count)  
+		echo(count) 
+	end);
+	-- count with complex query
+	db.countTest:count({["+state+name+company"] = {"china", gt="name50"}}, function(err, count)  
+		echo(count) 
+	end);
+```
 
 ### Compound Indices
 To efficiently query data with multiple key values, one needs to use compound indices. 
