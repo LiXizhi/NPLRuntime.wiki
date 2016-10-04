@@ -363,6 +363,8 @@ Notice how the `gt` keywords to select rows whose values is `greater than` the s
 ```
 > Please note that array fields in query object will not auto-create or use any index, instead a full table scan is performed which can be slow. Ranged query is also supported in array fields, but it is implemented via full table scan. 
 
+> Compound key is more suitable for ranged query see Compound keys section below for how to use it. 
+
 #### Count Record 
 > Rule of thumb: avoid using `count`!
 
@@ -388,15 +390,15 @@ If you do not mind the performance or your table size is small, TableDB provides
 
 	-- count all rows
 	db.countTest:count({}, function(err, count)  
-		echo(count) 
+		assert(count == 100) 
 	end);
 	-- count with compound keys
 	db.countTest:count({["+company"] = {"tatfook"}}, function(err, count)  
-		echo(count) 
+		assert(count == 50) 
 	end);
 	-- count with complex query
 	db.countTest:count({["+state+name+company"] = {"china", gt="name50"}}, function(err, count)  
-		echo(count) 
+		assert(count == 19) 
 	end);
 ```
 
