@@ -8,6 +8,7 @@
 * [[Getting Started|GettingStarted]]
   * [[Tutorial: HelloWorld|TutorialHelloWorld]]
   * [[Tutorial: WebSite|TutorialWebSite]]
+  * [[Tutorial: ParacraftMod|TutorialParacraftMod]]
   * [[Source Code Overview|SourceCodeOverview]]
   * [[NPL Code Wiki|NPLCodeWiki]]
   * [[Debugging And Logs|DebugAndLog]]
