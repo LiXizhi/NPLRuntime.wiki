@@ -21,15 +21,49 @@ _Fig. Screen shot of Paracraft_
 
 Let us look at some features of Paracraft.
 - Everything is a block or item, a block can contain other items in it. 
-- Every operation is a command and most supports undo/redo.  
+- Every operation is a command and most of them support undo and redo.  
 - There are items like scripts, movie blocks, bones, terrain brush, physics blocks, etc. 
 - Use NPL Code Wiki to view and debug.
 - Network enabled, you can host your own private world and website in your world directory. 
+
+### Creating Paracraft Plugin(Mod)
+If you are not a kid just learning computer science or if you just want to control more of the logic and looks of your 3D world, you need to write NPL code. This is what this tutorial is really about. 
+
+#### Why Using Mod?
+Because paracraft is also released as an [open source NPL package](https://github.com/NPLPackages/paracraft), you can just modify the source code of Paracraft and turn it into anything you like or even write everything from scratch. 
+
+However, this is not the recommended way, because paracraft is maintained by us and regularly updated. If you directly modify paracraft without informing us, it may be very difficult to stay up to date with us. Unless you find a bug or wrote a new feature which we can merge into our main branch, you are recommended to use Paracraft Mod to create plugins to extend paracraft or even applications that looks entirely different from it. 
+
+Paracraft Mod or plugin system exposes extension points to many aspect of the system. One can use it to add new blocks, commands, web page in NPL code wiki, or even replace the entire user interface and IO of paracraft. 
+
+![image](https://cloud.githubusercontent.com/assets/94537/19157826/25c0966e-8c19-11e6-86db-6f6760076f8b.png)
+
+Fig. Above Image is an [online game](http://ps.61.com/) created via Paracraft Mod by our partner. 
+
+You can see how much difference it is from paracraft. 
+
+#### Steps of Creating a Mod
+see [ParaCraftSDK Simple Plugin](https://github.com/LiXizhi/ParaCraftSDK/wiki/TutorialSimplePlugin)
+
+#### Anatomy Of Paracraft Mod
+
+#### Extending Command
+
+#### Extending GUI
+
+#### Extending Item
+
+#### Extending Item
+
+#### Extending NPL Code Wiki
+
+#### More Examples
 
 
 ### Why are you doing this?
 Lots of people and even our partners asked me why are you doing this `NPL/Paracraft/ParaEngine` thing and make all of them open source? To make the long story short, I want to solve two problems:
 - Create a self-learning based educational platform so that everyone can learn computer science as my own childhood does.
+   - We hope in 7 years, this could be the best present that we can give to our children. Right now, I really cannot find any material even close to it on the Internet. 
 - Create a online 3D simulated virtual world in which we can test new artificial intelligence algorithms with lots of humans. Using blocks is obviously the most economical way.
 
 Thanks to our generous investor at `Tatfook`, we are able to sponsor more independent programmers and support more teams and partners using NPL to fulfill the above two goals. Please read [this](https://github.com/LiXizhi/ParaCraft/wiki/NPLUnion) if you are interested in joining us and be sponsored. 
