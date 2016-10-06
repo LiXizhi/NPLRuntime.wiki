@@ -86,3 +86,13 @@ By default, text is output to `log.txt` file in the current working directory.
 alert("hello world")
 ``` 
 The above code will display a message box, if code wiki is launched with Paracraft. 
+
+## The Log Page
+Click `Menu::Tools::Log` to open `Log Window`. 
+Both the console page and the log page can display content in `log.txt`. 
+
+![image](https://cloud.githubusercontent.com/assets/94537/19139724/831513b8-8bb9-11e6-9121-a736b100fcb2.png)
+
+- One can leave this window open even when your application restarts. It will automatically scroll to the newest log for you. 
+- Check `preserve log` to preserve logs between each application restarts.
+- If there are critical errors or warnings, an error sign with a text number will be displayed in red on top of the log window, click it to navigate to the line of interest in the log file. 
