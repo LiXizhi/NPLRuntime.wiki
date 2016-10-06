@@ -38,9 +38,9 @@ Paracraft Mod or plugin system exposes extension points to many aspect of the sy
 
 ![image](https://cloud.githubusercontent.com/assets/94537/19157826/25c0966e-8c19-11e6-86db-6f6760076f8b.png)
 
-Fig. Above Image is an [online game](http://ps.61.com/) created via Paracraft Mod by our partner. 
+_Fig. Above Image is an [online game](http://ps.61.com/) created via Paracraft Mod by our partner. _
 
-You can see how much difference it is from paracraft. 
+You can see how much difference there is from paracraft. 
 
 #### Steps of Creating a Mod
 see [ParaCraftSDK Simple Plugin](https://github.com/LiXizhi/ParaCraftSDK/wiki/TutorialSimplePlugin)
