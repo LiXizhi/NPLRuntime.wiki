@@ -16,7 +16,9 @@ When application starts, one can also change the default log file name, or wheth
 ### Use Logs For Debugging
 The default log level of NPL is `TRACE`, which will write lots of logs to `log.txt`. At development time, it is good practice to keep this file open in a text editor that can automatically refresh when file content is changed. 
 
-When you feel something goes wrong, search for `error` or `runtime error` in `log.txt`. NPL Code Wiki may provide a filter, where you can filter logs via GUI. 
+When you feel something goes wrong, search for `error` or `runtime error` in `log.txt`. NPL Code Wiki provide a log page from `menu:view:log`, where you can filter logs. See below:
+
+![image](https://cloud.githubusercontent.com/assets/94537/19139724/831513b8-8bb9-11e6-9121-a736b100fcb2.png)
 
 Many script programmers prefer to insert `echo({params, ...})` in code to output debug info to `log.txt`, and when code is working, these `echo` lines are commented out. 
 
