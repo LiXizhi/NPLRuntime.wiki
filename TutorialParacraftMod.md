@@ -90,21 +90,135 @@ You may edit `InstallPackages.bat` to install other packages, and run it regular
 > it is NOT advised to modify or add files in the ./npl_packages folder, instead create a similar directory structure in your mod directory if you want to add or modify package source code.  Read [[npl_packages]] for how to contribute.
 
 ##### Setup Project Files
+NPL is a dynamic language, it does not require you to build anything in order to run, so you can create any type of visual studio project you like and begin adding files to it.
 
-#### Anatomy Of Paracraft Mod
+- create an empty visual studio project: such as a C# library and remove all cs files from it.
+- add `npl_packages/main/*.csproj` and `npl_packages/paracraft/*.csproj` to your solutions, so that you have all the source code of NPL core lib and paracraft, where you can easily search for documentation and implementation. 
+- configure the project property to tell visual studio to start NPLRuntime with proper command line parameters when we press Ctrl+F5. The following does exactly the same thing as the `./Run.bat` in mod folder. 
+   - For the external program: we can use `ParaEngineClient.exe`, see below
+   - external program: `D:\lxzsrc\ParaCraftSDKGit\redist\ParaEngineClient.exe`
+   - command line parameters: `mod="HelloWorld" isDevEnv="true"  dev="D:/lxzsrc/ParaCraftSDKGit/redist/_mod/HelloWorld/"`
+   - working directory: `D:/lxzsrc/ParaCraftSDKGit/redist/_mod/HelloWorld/`
+     - Note: the `dev` param and working directory should be the root of your mod project folder. 
+
+Please see my previous [video tutorial for web server](TutorialWebSite) for more details about installing NPL language service for visual studio.
+
+#### Understanding Paracraft Mod
+
+When paracraft starts, it will load the file at `./Mod/_plugin_name_/main.lua` for each enabled plugin. It is the entry point of any plugin, everything else is up to the developer. 
+
+In our example, open the entry file `./_mod/HelloWorld/Mod/HelloWorld/main.lua` (see below). Because development directory is set to `_mod/HelloWorld` by startup command line, the relative path of above file is `./Mod/HelloWorld/main.lua`. This is why Paracraft can find the entry file. 
+
+```
+local HelloWorld = commonlib.inherit(commonlib.gettable("Mod.ModBase"),commonlib.gettable("Mod.HelloWorld"));
+
+function HelloWorld:ctor()
+end
+
+-- virtual function get mod name
+function HelloWorld:GetName()
+	return "HelloWorld"
+end
+
+-- virtual function get mod description 
+function HelloWorld:GetDesc()
+	return "HelloWorld is a plugin in paracraft"
+end
+
+function HelloWorld:init()
+	LOG.std(nil, "info", "HelloWorld", "plugin initialized");
+end
+
+function HelloWorld:OnLogin()
+end
+
+-- called when a new world is loaded. 
+function HelloWorld:OnWorldLoad()
+end
+
+-- called when a world is unloaded. 
+function HelloWorld:OnLeaveWorld()
+end
+
+function HelloWorld:OnDestroy()
+end
+```
+
+Most plugin will register a class in the "Mod" table, like above. The class usually inherits from `Mod.ModBase`. The class will be instantiated when paracraft starts, and its virtual functions are called at appropriate time. 
+
+For example, if your plugin contains custom commands or block items, you can register them in the `init()` method.
+
+### How to write plugin
+There are three recommended ways to extend paracraft
+* create your own command: command is a powerful way to interact with the user. The rule of thumb is that **before you have any GUI dialog, consider writing a command first**. Command is easy to test, integrate, and capable of interacting with other commands. Graphic User Interface(GUI) is good, however, it can only interact with humans in strict ways, commands can interact with both human and other commands or programs. 
+* create custom items: custom items include entities, items, or blocks. This ensures that your code is modular and independent. The best way to add new functions to paracraft is by adding new block or item types. Consider the color block and movie block in paracraft, which contains both GUI and complex logics. 
+* add filters: filters is a useful way to inject your code at predefined integration points in Paracraft. 
+
+The least recommended way to extend paracraft is to clone the source code files of paracraft to development directory and modify them. Because plugin directory is searched before the main paracraft source code pkg file, it is possible to overwrite source code of paracraft in this way, but you are highly decouraged to do so. If you are requesting a feature that can not be added via the recommended ways, please inform the developers of paracraft to add a new filter for you, instead of modifying our source code directly in your plugin. 
 
 #### Extending Command
+see `_mod/Test/Mod/Test/DemoCommand.lua`
 
 #### Extending GUI
+see `_mod/Test/Mod/Test/DemoGUI.lua`
 
 #### Extending Item
-
-#### Extending Item
+TODO: 
 
 #### Extending NPL Code Wiki
+Users of Paracraft knows about `NPL Code Wiki`, if you want to use latest web technology (HTML5/js) to create user interface that can interact with your 3D application, you can extend the NPL code wiki. 
 
-#### More Examples
+Now let us create a new web page and add a menu item in NPL Code wiki
 
+First of all, you need to place your server page file in NPL code wiki's web root directory. So we can create a file at 
+`./_mod/HelloWorld/script/apps/WebServer/admin/wp-content/pages/HelloWorld.page`
+
+its content may be 
+```
+<h1>Hello World from plugin!</h1>
+```
+
+In the `./_mod/HelloWorld/Mod/HelloWorld/main.lua` file's init function, we add a menu filter to attach a menu item.
+```lua
+function HelloWorld:init()
+
+	-- add a menu item to NPL code wiki's `Tools:helloworld`
+	NPL.load("(gl)script/apps/WebServer/WebServer.lua");
+	WebServer:GetFilters():add_filter( 'wp_nav_menu_objects', function(sorted_menu_items)
+		sorted_menu_items[sorted_menu_items:size()+1] = {
+			url="helloworld",
+			menu_item_parent="Tools",
+			title="hello world",
+			id="helloworld",
+		};
+		return sorted_menu_items;
+	end);
+end
+```
+Now restart paracraft, and press F11 to activate the NPL code wiki, you will notice the new menu item in its tools menu. 
+
+### Documentation
+The best documentation is the source code of paracraft which is in the [paracraft package](https://github.com/NPLPackages/paracraft) and several plugin demos in the `./_mod/test` folder. Since code is fully documented, use search by text in source code for documentations, as if you are googling on the web.
+
+### Debugging
+For detailed information, please see [NPL Debugging and Logs](https://github.com/LiXizhi/NPLRuntime/wiki/DebugAndLog)
+
+* Use `./redist/log.txt` to print and check log file.
+* press `F12` to bring up the buildin debugger.
+* use `Ctrl+F3` to use the MCML browser for building GUI pages.
+* use GUI debuggers for NPL in visual studio. 
+
+### Plugin Deployment
+To deploy and test your plugin in production environment, you need to package all the files in your plugin's development directory (i.e. `_mod/HelloWorld/*.*`) into a zip file called `HelloWorld.zip`, and place the zip file to './redist/Mod/HelloWorld.zip'. It is important that the file path in the zip file resembles the relative path to the development directory (i.e. `Mod/HelloWorld/main.lua` in the `HelloWorld.zip`).
+
+Once you have deployed your plugin, you can start paracraft normally, such as running `./redist/Paracraft.exe`, enable your plugin in Paracraft and test it. 
+
+You can redistribute your plugins in any way you like. We highly recommend that you code and release on github and inform us (via email or pull request) if you have just released some cool plugin. We are very likely to fork your code and review it. 
+
+### Further Readings
+* Check out all sample plugins in `./_mod` folder. 
+* Check out all the SDK video tutorials by the author of Paracraft on the website.
+* Read NPL Runtime's [official wiki](https://github.com/LiXizhi/NPLRuntime/wiki)
 
 ### Why are you doing this?
 Lots of people and even our partners asked me why are you doing this `NPL/Paracraft/ParaEngine` thing and make all of them open source? To make the long story short, I want to solve two problems:
