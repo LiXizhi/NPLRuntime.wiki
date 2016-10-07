@@ -20,7 +20,7 @@ _Fig. Screen shot of Paracraft_
 > Note: Yes, the look of it are inspired by a great sandbox game called `minecraft` (I love it very much), but using blocks is just the methodology we adopt for crafting objects almost exclusively. Blocks in paracraft can be resized and turned into animated characters. The block methodology (rather than using triangles) allows everyone (including kids) to create models, animations, and even rigging characters very easily, and it is lots of fun. Remember you can still import polygon models from `MAYA/3dsmax`, etc, if you are that professional. 
 
 Let us look at some features of Paracraft.
-- Everything is a block or item, a block can contain other items in it. 
+- Everything is a block, entity or item, a block or entity can contain other items in it. 
 - Every operation is a command and most of them support undo and redo.  
 - There are items like scripts, movie blocks, bones, terrain brush, physics blocks, etc. 
 - Use NPL Code Wiki to view and debug.
