@@ -78,8 +78,6 @@ Normally, if you want to center a window with given `width` and `height`, one sh
   - `_ml`: x is coordinate from the left. y is coordinate from the top, width is the width and height is the coordinate from the bottom
   - `_mr`: x is coordinate from the right. y is coordinate from the top, width is the width and height is the coordinate from the bottom
 
-```
-
 ### MCML V1 vs V2
 There two implementations of MCML: `v1` and `v2`. The example above is given by v2, which is the preferred implementation. However, v1 is mature and stable implementation, v2 is new and currently does not have as many build-in controls as v1. We are still working on v2 and hope it can be 100% compatible and powerful with v1. To launch the same mcml page with v1, one can use 
 
