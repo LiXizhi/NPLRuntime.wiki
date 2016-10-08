@@ -65,6 +65,8 @@ Notice the alignment parameter specify the relative position to its parent or th
 		*	_lb _mb _rb 
 ```
 
+`left, top, width, height` have different meanings for different alignment type. 
+For example, `alignment="_ctt", left = 0, top = 100, width = 300, height = 400` will display window at center top. 
 
 
 
