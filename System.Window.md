@@ -15,7 +15,7 @@ First you need to create a html file, such as  `source/HelloWorldMCML/mcml_windo
         _guihelper.MessageBox("你输入的是:"..content);
     end
 ]]></script>
-<div style="width:300px;height:300px;color:#33ff33" class="mc_border" align="center" valign="center">
+<div style="color:#33ff33;background-color:#808080">
     <div style="margin:10px;">
         Hello World from HTML page!
     </div>
@@ -34,7 +34,7 @@ To create and show the window using the html file, we simply do following code.
 	local window = Window:new();
 	window:Show({
 		url="source/HelloWorldMCML/mcml_window.html", 
-		alignment="_mt", left = 0, top = 0, width = 200, height = 400,
+		alignment="_lt", left = 300, top = 100, width = 300, height = 400,
 	});
 ```
 
@@ -59,10 +59,10 @@ Notice the alignment parameter specify the relative position to its parent or th
 		*	- "_mb": align to middle bottom
 		*	- "_fi": align to left top and right bottom. This is like fill in the parent window.
 		*
-		*	the layout is given below:\n
-		*	_lt _mt _rt	\n
-		*	_ml _ct _mr \n
-		*	_lb _mb _rb \n
+		*	the layout is given below:
+		*	_lt _mt _rt	
+		*	_ml _ct _mr 
+		*	_lb _mb _rb 
 ```
 
 
