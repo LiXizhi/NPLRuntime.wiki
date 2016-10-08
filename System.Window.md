@@ -65,9 +65,32 @@ Notice the alignment parameter specify the relative position to its parent or th
 		*	_lb _mb _rb 
 ```
 
-`left, top, width, height` have different meanings for different alignment type. 
-For example, `alignment="_ct", left = 0, top = -100, width = 300, height = 400` will display window at center. 
+`left, top, width, height` have different meanings for different alignment type. The most simple one is "_lt" which means left top alignment. 
 
-### Two Implementations
+- center alignment:
+  - `alignment="_ct", left = 0, top = -100, width = 300, height = 400` will display window at center. 
+Normally, if you want to center a window with given `width` and `height`, one should use:
+`left = -width/2, top = -height/2, width, height`.  The left, top means relative to the center of the parent window. "_ctt" means center top. 
+- middle alignment:
+  - "_mt" middle top: it means that the pixels relative to left and right border of the parent window should be `fixed`.In other words, if the parent resizes, the width of the window also resize. 
+  - `_mt`: x is coordinate from the left. y is coordinate from the top, width is the coordinate from the right and height is the height
+  - `_mb`: x is coordinate from the left. y is coordinate from the bottom, width is the coordinate from the right and height is the height
+  - `_ml`: x is coordinate from the left. y is coordinate from the top, width is the width and height is the coordinate from the bottom
+  - `_mr`: x is coordinate from the right. y is coordinate from the top, width is the width and height is the coordinate from the bottom
+
+```
+
+### MCML V1 vs V2
+There two implementations of MCML: `v1` and `v2`. The example above is given by v2, which is the preferred implementation. However, v1 is mature and stable implementation, v2 is new and currently does not have as many build-in controls as v1. We are still working on v2 and hope it can be 100% compatible and powerful with v1. To launch the same mcml page with v1, one can use 
+
+```lua
+	NPL.load("(gl)script/kids/3DMapSystemApp/mcml/PageCtrl.lua");
+	local page = System.mcml.PageCtrl:new({url="source/HelloWorldMCML/mcml_window.html"});
+	page:Create("testpage", nil, "_lt", 0, 0, 300, 400);
+```
+
+**Difference between v1 and v2**
+- v1 uses NPL's build-in GUI objects written in C++, i.e. ParaUIObject like `button, container, editbox`. Their implementation is hidden from NPL scripts and user IO is exposed to NPL script via callback functions. 
+- v2 uses NPL script to draw all the GUI objects using 3d-triangle drawing API and handles user input in NPL script. Therefore the user has complete control over the look of their control in NPL script. One can read the source code of v2 in main package. 
 
 
