@@ -92,3 +92,134 @@ There two implementations of MCML: `v1` and `v2`. The example above is given by 
 - v2 uses NPL script to draw all the GUI objects using 3d-triangle drawing API and handles user input in NPL script. Therefore the user has complete control over the look of their control in NPL script. One can read the source code of v2 in main package. 
 
 
+### UI Elements (Controls)
+In mcml v2 implementation, mcml page are actually translated to UI Elements at runtime. 
+UI Element contains a collection of GUI controls written completely in NPL. They all derive from [UIElement](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/UIElement.lua), which contains virtual functions to paint the control and handle user IO event.
+
+The following are buildin-in UI elements or controls:
+- [Button](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/Controls/Button.lua)
+- [EditBox](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/Controls/EditBox.lua)
+- [Label](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/Controls/Label.lua)
+- [Canvas](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/Controls/Canvas.lua)
+- [Window](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/Window.lua)
+
+### Creating GUI Without MCML
+In most cases, we should use mcml to create GUI, however, there are places when you want to create your custom control or custom mcml tag, you will then need to write your own control.
+
+Following are some examples:
+
+```lua
+function test_Windows:TestCreateWindow()
+	
+	-- create the native window
+	local window = Window:new();
+
+	-- test UI element
+	local elem = UIElement:new():init(window);
+	elem:SetBackgroundColor("#0000ff");
+	elem:setGeometry(10,0,64,32);
+
+	-- test create rectangle
+	local rcRect = Rectangle:new():init(window);
+	rcRect:SetBackgroundColor("#ff0000");
+	rcRect:setGeometry(10,32,64,32);
+
+	-- test Button
+	local btn = Button:new():init(window);
+	btn:SetBackgroundColor("#00ff00");
+	btn:setGeometry(10,64,64,32);
+	btn:Connect("clicked", function (event)
+		_guihelper.MessageBox("you clicked me");
+	end)
+	btn:Connect("released", function(event)
+		_guihelper.MessageBox("mouse up");
+	end)
+	
+	-- show the window natively
+	window:Show("my_window", nil, "_mt", 0,0, 200, 200);
+end
+
+function test_Windows:TestMouseEnterLeaveEvents()
+	-- create the native window
+	local window = Window:new();
+	window.mouseEnterEvent = function(self, event)
+		Application:postEvent(self, System.Core.LogEvent:new({"window enter", event:localPos()}));	
+	end
+	window.mouseLeaveEvent = function(self, event)
+		Application:postEvent(self, System.Core.LogEvent:new({"window leave"}));	
+	end
+
+	-- Parent1
+	local elem = UIElement:new():init(window);
+	elem:SetBackgroundColor("#0000ff");
+	elem:setGeometry(10,0,64,64);
+	elem.mouseEnterEvent = function(self, event)
+		Application:postEvent(self, System.Core.LogEvent:new({"parent1 enter", event:localPos()}));	
+	end
+	elem.mouseLeaveEvent = function(self, event)
+		Application:postEvent(self, System.Core.LogEvent:new({"parent1 leave"}));	
+	end
+
+	-- Parent1:Button1
+	local btn = Button:new():init(elem);
+	btn:SetBackgroundColor("#ff0000");
+	btn:setGeometry(0,0,64,32);
+	btn.mouseEnterEvent = function(self, event)
+		Application:postEvent(self, System.Core.LogEvent:new({"btn1 enter", event:localPos()}));	
+	end
+	btn.mouseLeaveEvent = function(self, event)
+		Application:postEvent(self, System.Core.LogEvent:new({"btn1 leave"}));	
+	end
+
+	-- Button2
+	local btn = Button:new():init(window);
+	btn:SetBackgroundColor("#00ff00");
+	btn:setGeometry(10,64,64,32);
+	btn.mouseEnterEvent = function(self, event)
+		Application:postEvent(self, System.Core.LogEvent:new({"btn2 enter", event:localPos()}));	
+	end
+	btn.mouseLeaveEvent = function(self, event)
+		Application:postEvent(self, System.Core.LogEvent:new({"btn2 leave"}));	
+	end
+	
+	-- show the window natively
+	window:Show("my_window1", nil, "_mt", 0,200, 200, 200);
+end
+
+function test_Windows:TestEditbox()
+	
+	-- create the native window
+	local window = Window:new();
+
+	-- test UI element
+	local elem = EditBox:new():init(window);
+	elem:setGeometry(60,30,64,25);
+	-- elem:setMaxLength(6);
+	-- show the window natively
+	window:Show("my_window", nil, "_lt", 0,0, 200, 200);
+end
+```
+
+### Creating Custom MCML v2 Controls 
+
+This is our custom control `MyApp.Controls.MyCustomControl`, whose implementation is defined in `test_pe_custom.lua`
+```html
+<pe:mcml>
+<script type="text/npl" refresh="false">
+<![CDATA[
+]]>
+</script>
+    <pe:custom src="test_pe_custom.lua" classns="MyApp.Controls.MyCustomControl" style="width:200px;height:200px;">
+    </pe:custom>
+</pe:mcml>
+```
+
+Now in `test_pe_custom.lua`, we create its implementation. 
+```lua
+local MyCustomControl = commonlib.inherit(commonlib.gettable("System.Windows.UIElement"), commonlib.gettable("MyApp.Controls.MyCustomControl"));
+
+function MyCustomControl:paintEvent(painter)
+	painter:SetPen("#ff0000");
+	painter:DrawText(10,10, "MyCustomControl");
+end
+```
