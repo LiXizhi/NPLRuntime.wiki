@@ -225,13 +225,12 @@ end
 ```
 
 ### Preview and Debug Layout
-Sometimes, we want to change the code and preview the result without restarting the whole application.  
-If your windows contains no external logics and uses mcml v1 exclusively, you can preview using MCML browser, simply press `Ctrl+F3`. 
+Sometimes, we want to change the code and preview the result without restarting the whole application. If your windows contains no external logics and uses mcml v1 exclusively, you can preview using MCML browser, simply press `Ctrl+F3`. 
 
 In most cases, you may need to write temporary or persistent test code for your new window class with data connected. 
 This usually involves delete the old window object and create a new one like below.
 ```lua
-        -- remove old window
+	-- remove old window
 	local window = commonlib.gettable("test.window")
 	if(window and window.CloseWindow) then
 		window:CloseWindow(true);
