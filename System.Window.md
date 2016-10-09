@@ -223,3 +223,28 @@ function MyCustomControl:paintEvent(painter)
 	painter:DrawText(10,10, "MyCustomControl");
 end
 ```
+
+### Preview and Debug Layout
+Sometimes, we want to change the code and preview the result without restarting the whole application.  
+If your windows contains no external logics and uses mcml v1 exclusively, you can preview using MCML browser, simply press `Ctrl+F3`. 
+
+In most cases, you may need to write temporary or persistent test code for your new window class with data connected. 
+This usually involves delete the old window object and create a new one like below.
+```lua
+        -- remove old window
+	local window = commonlib.gettable("test.window")
+	if(window and window.CloseWindow) then
+		window:CloseWindow(true);
+	end
+
+	-- create a new window
+	NPL.load("(gl)script/ide/System/Windows/Window.lua");
+	local Window = commonlib.gettable("System.Windows.Window")
+	local window = Window:new();
+	window:Show({
+		url="script/ide/System/test/test_mcml_page.html", 
+		alignment="_lt", left = 0, top = 0, width = 200, height = 400,
+	});
+	-- keep a reference for refresh
+	test.window = window;
+```
