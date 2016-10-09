@@ -64,7 +64,9 @@ Standard html tags are mapped as follows:
 - `input type=button` is mapped to `pe:button`, etc. 
 
 ### Examples
+There are many mcml examples where you browse in the paracraft package. Most of them are written in mcml v1, however the syntax should be the same for mcml v2. Click to [search paracraft package for mcml](https://github.com/NPLPackages/paracraft/search?q=mcml&type=Code&utf8=%E2%9C%93)
 
+Following is just some quick examples:
 ```html
 <pe:mcml>
 <script type="text/npl" refresh="false">
@@ -122,6 +124,66 @@ end
     </pe:repeat>
 </pe:mcml>
 ```
+
+### Debugging MCML Layout
+Please see [[System.Window]] for details.
+
+### MCML vs HTML
+MCML only supports a very limited subset of HTML. The most useful layout method in mcml is `<div>` tag. 
+
+### NPL Code Behind and Embedding
+In MCML page, there are three ways to embed NPL code. 
+- Use `<script src="helloworld.lua">`, this will load the npl file relative to the current page file. 
+- Embed NPL code section inside `<script>` anywhere in the page file
+- Embed code in xml attribute in quotations like this `<%= %>`. Please note it depends on whether the tag implementation support it. Unlike in NPL web server page, all code are evaluated at runtime rather than preprocessed. This very important. 
+
+```html
+<script type="text/npl" src="somefile.lua" refresh="false">
+<![CDATA[
+globalVar = "test global var";
+function OnButtonClick()
+    _guihelper.MessageBox("refresh page now?", function()
+        Page:SetValue("myBtn", "refreshed");
+        Page:Refresh(0);
+    end);
+end
+repeat_data = { {a=1}, {a=2} };
+function GetDS()
+    return repeat_data;
+end
+]]>
+</script>
+```
+
+#### Page Variable Scoping
+Global variables or functions defined in inline script are local to the page and not visible outside the page.
+So consider using a separate code behind file if one wants to expose values to external environment. 
+
+There is a predefined variable called `Page`, which is accessible to the page's sandbox's environment. 
+
+#### Page Refresh
+For dynamic pages, it is very common to change some variable in NPL script and refresh the page to reflect the changes. 
+
+`<script refresh='false'>` means that the code section will not be reevaluated when page is refreshed. 
+Also note that global variables or functions are shared between multiple script sections or multiple page refreshes.
+
+### Page Styling and Themes
+MCML has limited support of inline css in `style` or `class` parameter. Please note that mcml does not allow you to define css class in your page file directly, instead one must define when programmatically in a global place. 
+
+> mcml v2 does not support `class` yet. mcml v1 support it via a global table which one can change programmatically. 
+
+In most cases, we can style the object directly in code using 9 tiled image file.  See below
+
+### 9-Tile Image
+MCML support a feature called image tiling. It can use a specified section of a image and device the subsection into 9 images and automatically stretch the middle images as the target resizes.  
+
+The syntax is like this: 
+`<div style="background:url(someimage_bg_32bits.png#0 0 64 21: 10 10 10 10);" >`
+- `#left top width height` is optional which specify a sub region. if ignored it means the entire image. 
+- `:left top toright tobottom` means distance to left, top, right and bottom of the sub region. 
+- `_32bits.png` means that we should use 32bits color, otherwise we will compress the color to save memory
+- Image size must of order of 2, like 2,4,8,16,64, 128, 256, etc. Because directX/openGL only support order of 2 image. 
+If your image is not order of 2, they will be stretched and become blurred when rendered. 
 
 ### Conclusion
 MCML v2 implementation is not very complete yet.  You are welcome to contribute your own tags or controls to our main package. 
