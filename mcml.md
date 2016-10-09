@@ -36,11 +36,12 @@ To render the page, one can launch it with a window like below. See [[System.Win
 ```
 
 ### MCML V1 vs V2
-There two implementations of MCML: `v1` and `v2`. The example above is given by v2, which is the preferred implementation. However, v1 is mature and stable implementation, v2 is new and currently does not have as many build-in controls as v1. We are still working on v2 and hope it can be 100% compatible and powerful with v1.  This article is only about v2.
+There two implementations of MCML: `v1` and `v2`. The example above is given by v2, which is the preferred implementation. However, v1 is mature and stable implementation, v2 is new and currently does not have as many build-in controls as v1. We are still working on v2 and hope it can be 100% compatible and powerful with v1.  This article is only about v2. See last section for v1.
 
 **Difference between v1 and v2**
 - v1 uses NPL's build-in GUI objects written in C++, i.e. ParaUIObject like `button, container, editbox`. Their implementation is hidden from NPL scripts and user IO is exposed to NPL script via callback functions. 
 - v2 uses NPL script to draw all the GUI objects using 3d-triangle drawing API and handles user input in NPL script. Therefore the user has complete control over the look of their control in NPL script. One can read the source code of v2 in main package. 
+
 
 ### Mcml tags
 There are a number of tags which you can use to create interactive content. Besides, one can also create your own custom tags with UI controls, see [[System.Window]] for details. 
@@ -188,3 +189,9 @@ The syntax is like this:
 
 ### Conclusion
 MCML v2 implementation is not very complete yet.  You are welcome to contribute your own tags or controls to our main package. 
+
+#### References
+##### Documentation For MCML V1
+- [mcml v1 Source Code](https://github.com/NPLPackages/paracraft/tree/master/script/kids/3DMapSystemApp/mcml)
+- [Test cases for mcml v1](https://github.com/NPLPackages/paracraft/tree/master/script/kids/3DMapSystemApp/mcml/test)
+   -  More over, many existing GUI of paracraft are actually created with mcml v1. Search the source code for any HTML pages for examples.
