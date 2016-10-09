@@ -222,7 +222,7 @@ More info, see `script/apps/WebServer/test/webserver.config.xml`
 ```
 
 Each server can have a default host and multiple virtual hosts.  Each host must be associated with a rule_id.
-The rule_id is looked up in the rules node, which contains multiple rules specifying how request url is mapped to their handlers. `npl_code_wiki` is an internal rule_id which is usually used for host `http://127.0.0.1/` for debugging purposes only, see above example code.
+The rule_id is looked up in the rules node, which contains multiple rules specifying how request url is mapped to their handlers. `npl_code_wiki` is an internal rule_id which is usually used for host `http://127.0.0.1:8099/` for debugging purposes only, see above example code. If you changed your port number, you need to update the config file accordingly, otherwise `npl_code_wiki` will not be available. 
 
 Each rule contains three attributes: match, with and params. 
    * "match" is a regular expresion string or a array table of reg strings like shown in above sample code. 
