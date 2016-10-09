@@ -44,7 +44,7 @@ There two implementations of MCML: `v1` and `v2`. The example above is given by 
 
 
 ### Mcml tags
-There are a number of tags which you can use to create interactive content. Besides, one can also create your own custom tags with UI controls, see [[System.Window]] for details. 
+There are a number of tags which you can use to create interactive content. Besides, one can also create your own custom tags with UI controls, see [[System.Window]] for details. All mcml build-in tags are in the `pe:` xml namespace, which stands for ParaEngine or pe.
 
 - [pe:div](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/mcml/Elements/pe_div.lua)
 - [pe:button](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/mcml/Elements/pe_button.lua)
