@@ -135,7 +135,7 @@ MCML only supports a very limited subset of HTML. The most useful layout method 
 In MCML page, there are three ways to embed NPL code. 
 - Use `<script src="helloworld.lua">`, this will load the npl file relative to the current page file. 
 - Embed NPL code section inside `<script>` anywhere in the page file
-- Embed code in xml attribute in quotations like this `<%= %>`. Please note it depends on whether the tag implementation support it. Unlike in NPL web server page, all code are evaluated at runtime rather than preprocessed. This very important. 
+- Embed code in xml attribute in quotations like this `<%= %>`. Please note it depends on whether the tag implementation support it. Unlike in NPL web server page, all code are evaluated at runtime rather than preprocessed. This is very important. 
 
 ```html
 <script type="text/npl" src="somefile.lua" refresh="false">
@@ -157,7 +157,7 @@ end
 
 #### Page Variable Scoping
 Global variables or functions defined in inline script are local to the page and not visible outside the page.
-So consider using a separate code behind file if one wants to expose values to external environment. 
+So consider using a separate code behind file if one wants to expose values to external environment or simply your code is too long. 
 
 There is a predefined variable called `Page`, which is accessible to the page's sandbox's environment. 
 
@@ -167,23 +167,24 @@ For dynamic pages, it is very common to change some variable in NPL script and r
 `<script refresh='false'>` means that the code section will not be reevaluated when page is refreshed. 
 Also note that global variables or functions are shared between multiple script sections or multiple page refreshes.
 
+Please also note that code changes in inline script blocks are usually reparsed when window is rebuild. However, if one use code behind model, npl file is cached and you need to restart your application to take effect. It is good practise to write in inline script first, and when code is stable move them to a code behind page. This will also make your page load faster during frequent page refresh or rebuild. 
+
 ### Page Styling and Themes
 MCML has limited support of inline css in `style` or `class` parameter. Please note that mcml does not allow you to define css class in your page file directly, instead one must define when programmatically in a global place. 
 
 > mcml v2 does not support `class` yet. mcml v1 support it via a global table which one can change programmatically. 
 
-In most cases, we can style the object directly in code using 9 tiled image file.  See below
+In most cases, we can style the object directly in style attributes using 9 tiled image file.  See below.
 
 ### 9-Tile Image
-MCML support a feature called image tiling. It can use a specified section of a image and device the subsection into 9 images and automatically stretch the middle images as the target resizes.  
+MCML supports a feature called image tiling. It can use a specified section of an image and divide the subsection into 9 images and automatically stretch the 5 middle images as the target resizes (4 images at the corner are unstretched).  This is very useful to create good looking buttons with various sizes.
 
 The syntax is like this: 
-`<div style="background:url(someimage_bg_32bits.png#0 0 64 21: 10 10 10 10);" >`
-- `#left top width height` is optional which specify a sub region. if ignored it means the entire image. 
-- `:left top toright tobottom` means distance to left, top, right and bottom of the sub region. 
-- `_32bits.png` means that we should use 32bits color, otherwise we will compress the color to save memory
-- Image size must of order of 2, like 2,4,8,16,64, 128, 256, etc. Because directX/openGL only support order of 2 image. 
-If your image is not order of 2, they will be stretched and become blurred when rendered. 
+`<div style="background:url(someimage_32bits.png#0 0 64 21: 10 10 10 10);" >`
+- `#left top width height` is optional, which specifies a sub region. if ignored it means the entire image. 
+- `:left top to_right to_bottom` means distance to left, top, right and bottom of the above sub region. 
+- `_32bits.png` means that we should use 32bits color, otherwise we will compress the color to save video memory
+- Image size must of order of 2, like 2,4,8,16,64, 128, 256, etc. Because `directX/openGL` only supports order of 2 images. If your image file is not order of 2, they will be stretched and become blurred when rendered. 
 
 ### Conclusion
 MCML v2 implementation is not very complete yet.  You are welcome to contribute your own tags or controls to our main package. 
