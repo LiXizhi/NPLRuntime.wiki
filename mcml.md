@@ -171,6 +171,15 @@ Also note that global variables or functions are shared between multiple script 
 
 Please also note that code changes in inline script blocks are usually reparsed when window is rebuild. However, if one use code behind model, npl file is cached and you need to restart your application to take effect. It is good practise to write in inline script first, and when code is stable move them to a code behind page. This will also make your page load faster during frequent page refresh or rebuild. 
 
+### Writing Dynamic Pages
+MCML has its own way of writing dynamic pages. Generally, MCML v1 uses a single pass to render the entire web page. MCML v2 uses two passes (click [here](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/mcml/PageElement.lua) to see details). 
+
+Unlike HTML/Javascript(especially jquery) where programmers are encouraged to manipulate the document tree directly, in mcml, you are NOT advised to change the DOM with your own code (although we do provide a jquery like interface to its DOM). Instead, we encourage you to data-bind your code and create different code paths using conditional component like `<pe:if>`, when everything is set you do a full page refresh with `Page:refresh()`. This is a little bit like `AngularJS`, but we do it with real-time executed inline code. The difference is that `AngularJS` will compile all tags and convert everything from angular DOM to HTML DOM, but mcml just does one pass rendering of the mcml tags and execute the code as it converts DOM to real NPL controls. 
+
+Another thing is that unlike in AngularJS where data changes are watched and page is automatically refreshed, in mcml, one has to manually refresh the whole page, such as when user pressed a button to change the layout.  So mcml code is much simpler to understand and learn, while angularJS, although powerful, but with too many hidden dark-magic that programmers will never figure out on their own.
+
+Finally, mcml page is NOT preprocessed into a second DOM tree like what NPL web server page or PHP does. Every tag in mcml is a real mcml control or [PageElement](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/mcml/PageElement.lua) and it uses a single pass to render all of them. 
+
 ### Page Styling and Themes
 MCML has limited support of inline css in `style` or `class` parameter. Please note that mcml does not allow you to define css class in your page file directly, instead one must define one programmatically in a global place. 
 
