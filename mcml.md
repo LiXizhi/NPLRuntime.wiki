@@ -136,7 +136,7 @@ MCML only supports a very limited subset of HTML. The most useful layout method 
 In MCML page, there are three ways to embed NPL code. 
 - Use `<script src="helloworld.lua">`, this will load the npl file relative to the current page file. 
 - Embed NPL code section inside `<script>` anywhere in the page file
-- Embed code in xml attribute in quotations like this `<%= %>`. Please note it depends on whether the tag implementation support it. Unlike in NPL web server page, all code are evaluated at runtime rather than preprocessed. This is very important. 
+- Embed code in xml attribute in quotations like this `attrname='<%= %>'`. Please note it depends on whether the tag implementation support it. For each attribute you can not mix code with text. Unlike in NPL web server page, all code in MCML are evaluated at runtime rather than preprocessed. This is very important. 
 
 ```html
 <script type="text/npl" src="somefile.lua" refresh="false">
@@ -154,6 +154,7 @@ function GetDS()
 end
 ]]>
 </script>
+<div style='<%=format("width:%dpx", 100) %>'></div>
 ```
 
 #### Page Variable Scoping
