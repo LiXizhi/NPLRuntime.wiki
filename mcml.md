@@ -171,9 +171,9 @@ Also note that global variables or functions are shared between multiple script 
 Please also note that code changes in inline script blocks are usually reparsed when window is rebuild. However, if one use code behind model, npl file is cached and you need to restart your application to take effect. It is good practise to write in inline script first, and when code is stable move them to a code behind page. This will also make your page load faster during frequent page refresh or rebuild. 
 
 ### Page Styling and Themes
-MCML has limited support of inline css in `style` or `class` parameter. Please note that mcml does not allow you to define css class in your page file directly, instead one must define when programmatically in a global place. 
+MCML has limited support of inline css in `style` or `class` parameter. Please note that mcml does not allow you to define css class in your page file directly, instead one must define one programmatically in a global place. 
 
-> mcml v2 does not support `class` yet. mcml v1 support it via a global table which one can change programmatically. 
+> mcml v2 does not support `class` yet. mcml v1 support it via a global table which one can change programmatically, like [this one](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/DefaultTheme.mc.lua)
 
 In most cases, we can style the object directly in style attributes using 9 tiled image file.  See below.
 
