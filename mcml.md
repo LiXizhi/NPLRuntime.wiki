@@ -182,8 +182,8 @@ Another thing is that unlike in AngularJS where data changes are watched and pag
 
 Finally, mcml page is NOT preprocessed into a second DOM tree before rendering like what NPL web server page or PHP does. Every tag in mcml is a real mcml control or [PageElement](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/mcml/PageElement.lua) and the DOM tree is persistent across page refresh. MCML uses a single pass to render all of them. This also makes full page `Page:refresh()` much faster than other technologies. Please note, mcml v2 has even faster page refresh than mcml v1, this is because in mcml v2, NPL controls are pure script objects, while in v1 they are ParaUIObject in ParaEngine. The former is much faster to create/destroy or even shared during page refresh depending on each PageElement's implementation.
 
-#### MCML controls
-Remember mcml is meant to be replacement for control creation in the whole application, not a real stateless and isolated web page.  They usually have direct interactions with the 3D scene and other UI controls. To get the underlying control, one can use `Page:FindControl(name)`
+#### MCML Controls
+Remember mcml is meant to be replacement for tedious control creation in the whole application, not a stateless and isolated web page.  Each mcml page is an integral part of the application, they run in the same thread and have access to everything in that thread. They usually have direct interactions (or data-binding) with the 3D scene and other UI controls. To get the underlying control, one can use `Page:FindControl(name)`
 
 #### MCML Page:Refresh(DelayTime)
 `Page:Refresh(DelayTime)` refresh the entire page after DelayTime seconds. Please note that during the delay time period, 
