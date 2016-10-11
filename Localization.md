@@ -21,4 +21,4 @@ Follow following steps:
 - Iterate above three steps when you insert new text in your source code. 
 
 ### Localization Database
-To store your language strings, you can use plain table in script or use a third-party tool like Poedit. 
+To store your language strings, you can use plain table in script or use a third-party tool like Poedit. We have created `Poedit` plugin to support NPL code, download the [NPLgettext](https://github.com/LiXizhi/NPLgettext) tool here. 
