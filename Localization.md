@@ -20,5 +20,5 @@ Follow following steps:
 - Inform your translator to translate the `*.po` files into multiple languages and generate `*.mo` files. Or you may just use google translate or other services.
 - Iterate above three steps when you insert new text in your source code. 
 
-### Localization Database
+### Localization GetText Tools
 To store your language strings, you can use plain table in script or use a third-party tool like Poedit. We have created `Poedit` plugin to support NPL code, download the [NPLgettext](https://github.com/LiXizhi/NPLgettext) tool here. 
