@@ -38,6 +38,7 @@
   - [[HTTP Request|HTTP]]
   - [[Networking]]
   - [[FilesAndIO]]
+  - [[Localization]]
 * [[User Interface|UIOverview]]
   - [[Drawing API|DrawingAPI]]
   - [[System.Window]]
