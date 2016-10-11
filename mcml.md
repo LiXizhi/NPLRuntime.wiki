@@ -182,6 +182,18 @@ Another thing is that unlike in AngularJS where data changes are watched and pag
 
 Finally, mcml page is NOT preprocessed into a second DOM tree before rendering like what NPL web server page or PHP does. Every tag in mcml is a real mcml control or [PageElement](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/mcml/PageElement.lua) and the DOM tree is persistent across page refresh. MCML uses a single pass to render all of them. This also makes full page `Page:refresh()` much faster than other technologies. Please note, mcml v2 has even faster page refresh than mcml v1, this is because in mcml v2, NPL controls are pure script objects, while in v1 they are ParaUIObject in ParaEngine. The former is much faster to create/destroy or even shared during page refresh depending on each PageElement's implementation.
 
+#### MCML controls
+Remember mcml is meant to be replacement for control creation in the whole application, not a real stateless and isolated web page.  They usually have direct interactions with the 3D scene and other UI controls. To get the underlying control, one can use `Page:FindControl(name)`
+
+#### MCML Page:Refresh(DelayTime)
+`Page:Refresh(DelayTime)` refresh the entire page after DelayTime seconds. Please note that during the delay time period, 
+if there is another call to this function with a longer delay time, the actual refresh page activation will be further delayed 
+Note: This function is usually used with a design pattern when the MCML page contains asynchronous content such as pe:name, etc. whenever an asynchronous tag is created, it will first check if data for display is available at that moment. if yes, it will just display it as static content; if not, it will retrieve the data with a callback function. In the callback function, it calls this Refresh method of the associated page with a delay time. Hence, when the last delay time is reached, the page is rebuilt and the dynamic content will be accessible by then. 
+
+- @param DelayTime: if nil, it will default to self.DefaultRefreshDelayTime (usually 1.5 second). 
+- tip: If one set this to a negative value, it may causes an immediate page refresh. 
+
+
 ### Page Styling and Themes
 MCML has limited support of inline css in `style` or `class` parameter. Please note that mcml does not allow you to define css class in your page file directly, instead one must define one programmatically in a global place. 
 
