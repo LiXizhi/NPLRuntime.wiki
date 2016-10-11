@@ -8,3 +8,9 @@ There are some helper class for you to implement localization. For best practice
   - [Translation](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/Common/Translation.lua)
   - [TranslationGetText](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/Common/TranslationGetText.lua)
 
+
+### Overview
+UTF8 encoding should be used where ever possible in your source code or mcml files. Everything returned from NPL is also UTF8 encoded, except for native file path. 
+
+### Localization Database
+To store your language strings, you can use plain table in script or use a third-party tool like Poedit. 
