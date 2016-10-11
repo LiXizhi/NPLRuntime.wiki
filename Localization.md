@@ -22,3 +22,7 @@ Follow following steps:
 
 ### Localization GetText Tools
 To store your language strings, you can use plain table in script or use a third-party tool like Poedit. We have created `Poedit` plugin to support NPL code, download the [NPLgettext](https://github.com/LiXizhi/NPLgettext) tool here. 
+
+In paracraft, there is a command called `/poedit` which does the `gettext` job automatically. 
+
+![image](https://cloud.githubusercontent.com/assets/94537/19267027/0b8fed48-8fdf-11e6-8eb2-727e17ecb614.png)
