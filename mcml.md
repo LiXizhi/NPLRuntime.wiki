@@ -214,6 +214,11 @@ The syntax is like this:
 ### Conclusion
 MCML v2 implementation is not very complete yet.  You are welcome to contribute your own tags or controls to our main package. 
 
+### FAQ 
+- Why large font size appears to be blurred in mcml?
+MCML uses 3D API to do all the graphical drawing. For each font size, an image must be loaded into video memory. Thus by default, mcml may scale an existing font to prevent creating unnecessary image. To prevent this behavior, one can use `style="base-font-size:30;font-size:30"` this will always create a base font image for your current font setting. In general, an application should limit the number of font settings used in your graphical application. 
+
+
 #### References
 ##### Documentation For MCML V1
 - [mcml v1 Source Code](https://github.com/NPLPackages/paracraft/tree/master/script/kids/3DMapSystemApp/mcml), such as:
