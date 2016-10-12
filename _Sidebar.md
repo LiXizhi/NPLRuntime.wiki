@@ -60,3 +60,4 @@
   * [ParaEngine Book](http://lixizhi.github.io/downloads/DisGameEngineVol1_review.pdf)
   * [[References]]
   * [[NPL Performance|NPLPerformance]]
+  * [[ParacratSnippets]]
