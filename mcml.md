@@ -195,11 +195,44 @@ Note: This function is usually used with a design pattern when the MCML page con
 
 
 ### Page Styling and Themes
-MCML has limited support of inline css in `style` or `class` parameter. Please note that mcml does not allow you to define css class in your page file directly, instead one must define one programmatically in a global place. 
+MCML has limited support of inline css in `style` or `class` parameter. 
+MCML v1 and v2 support style tag, in which we can define inline or file based css in the form of a standard NPL table.
+Please note, the syntax is not `text/css`, but `text/mcss`. It is simply a table object with key name, value pairs. The key name can be tag class name or class name, compound names with `tag, id, class` filtering is not supported. 
 
-> mcml v2 does not support `class` yet. mcml v1 support it via a global table which one can change programmatically, like [this one](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/DefaultTheme.mc.lua)
+Here is an example of defining styles with different class names, all mcml tags can have zero or more class names.
+```xml
+<pe:mcml>
+<style type="text/mcss" src="script/ide/System/test/test_file_style.mcss">
+{
+    color_red = { color = "#ff0000" },
+    color_blue = { color = "#0000ff", ["margin-left"] = 10 },
+    bold = { ["font-weight"]="bold"    }
+}
+</style>
+<span class="color_blue bold">css class</span>
+</pe:mcml>
+```
 
-In most cases, we can style the object directly in style attributes using 9 tiled image file.  See below.
+External css files are loaded and cached throughout the lifetime of the application process. Its content is also NPL table, such as `script/ide/System/test/test_file_style.mcss`:
+
+```lua
+-- Testing mcml css: script/ide/System/test/test_file_style.mcss
+{
+["default"] = { color="#ffffff" },
+["mobile_button"] = {
+	background = "Texture/Aries/Creator/Mobile/blocks_UI_32bits.png;1 1 34 34:12 12 12 12", 
+},
+color_red = { color = "#ff0000" },
+color_blue = { color = "#0000ff", ["margin-left"] = 10, ["font-size"] = 16 },
+bold = { ["font-weight"] = "bold"    },
+["pe:button"] = {padding = 10, color="#00ff00"},
+}
+```
+In most cases, we can style the object directly in style attributes using 9 tiled image file.  See next section.
+
+> mcml v1 also support themes via a global table which one can change programmatically, like [this one](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/DefaultTheme.mc.lua)
+
+
 
 ### 9-Tile Image
 MCML supports a feature called image tiling. It can use a specified section of an image and divide the subsection into 9 images and automatically stretch the 5 middle images as the target resizes (4 images at the corner are unstretched).  This is very useful to create good looking buttons with various sizes.
@@ -210,6 +243,8 @@ The syntax is like this:
 - `:left top to_right to_bottom` means distance to left, top, right and bottom of the above sub region. 
 - `_32bits.png` means that we should use 32bits color, otherwise we will compress the color to save video memory
 - Image size must of order of 2, like 2,4,8,16,64, 128, 256, etc. Because `directX/openGL` only supports order of 2 images. If your image file is not order of 2, they will be stretched and become blurred when rendered. 
+
+Please note, in css file or `<style>` tag, `#` should be replaced by `;` when specifying a sub region.
 
 ### Conclusion
 MCML v2 implementation is not very complete yet.  You are welcome to contribute your own tags or controls to our main package. 
