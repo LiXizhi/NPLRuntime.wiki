@@ -230,8 +230,9 @@ bold = { ["font-weight"] = "bold"    },
 ```
 In most cases, we can style the object directly in style attributes using 9 tiled image file.  See next section.
 
-> mcml v1 also support themes via a global table which one can change programmatically, like [this one](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/DefaultTheme.mc.lua)
-
+To change the style of unthemed tags or buildin classes, one must progammatically modify the following table:
+- In mcml v1, there is a global table like [this one](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/DefaultTheme.mc.lua)
+- In mcml v2, there is a class called [StyleDefault](https://github.com/NPLPackages/paracraft/tree/master/script/script/ide/System/Windows/mcml/StyleDefault.lua)
 
 
 ### 9-Tile Image
@@ -244,7 +245,7 @@ The syntax is like this:
 - `_32bits.png` means that we should use 32bits color, otherwise we will compress the color to save video memory
 - Image size must of order of 2, like 2,4,8,16,64, 128, 256, etc. Because `directX/openGL` only supports order of 2 images. If your image file is not order of 2, they will be stretched and become blurred when rendered. 
 
-Please note, in css file or `<style>` tag, `#` should be replaced by `;` when specifying a sub region.
+Please note, in css file or `<style>` tag, `#` can also be `;` when specifying a sub region.
 
 ### Conclusion
 MCML v2 implementation is not very complete yet.  You are welcome to contribute your own tags or controls to our main package. 
