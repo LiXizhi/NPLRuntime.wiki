@@ -149,7 +149,7 @@ Because Table database is schema-less.  It requires some caution of the programm
 
 ### Auto Key Index
 By default, when you are inserting records into the database, it will have only one internal unique key called `_id`.
-When you issue `findOne` or `find` or `insertOne` command with query fields, such as `name`. The database will add a new index key called `name`, and rebuild the index table for all existing records. Please note, all indices are NOT-constraint to be unique, it is up to the caller to ensure index usage. Different records with the same key value are all stored in the index table. One can also force not-to-use index when querying by using array items rather than key,value pairs in the query parameter, see below. 
+All subsequent query commands such as `findOne` or `find` or `insertOne`, `deleteOne`, `updateOne` command with query fields, such as `name` will automatically add a new index key with corresponding name such as `name`, and rebuild the index table for all existing records. Please note, all indices are NOT-constraint to be unique, it is up to the caller to ensure index usage. Different records with the same key value are all stored in the index table. One can also force not-to-use index when querying by using array items rather than key,value pairs in the query parameter, see below. 
 
 ```lua
 	NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
@@ -183,8 +183,18 @@ When you issue `findOne` or `find` or `insertOne` command with query fields, suc
 ```
 In case, you make a mistake with index during development, please use `DB manager` in NPL code wiki to remove any index that you accidentally create. or simply call `removeIndex` to remove all or given index keys. 
 
+#### Force Key Uniqueness and `Upsert`
+
+If you want to force uniqueness on a given key, one can specify the unique key in query field when inserting a new record, which turns the `insertOne` command into an `Upsert` command. See below:
+```lua
+-- this is an update or insert command, if the query has result, it will actually update first matching row rather than inserting one. 
+-- this is usually a good way to force uniqueness on key or compound keys 
+-- so the following will update existing record rather than inserting a new one
+db.User:insertOne({name="LXZ"}, {name="LXZ", password="1", email="lixizhi@yeah.net"}, function(err, data)  echo(data) 	end)
+```
+
 Some notes:
-- `find`, `findOne`, `insertOne` will automatically create index for fields in query parameter, unless field is specified in array format. 
+- Query commands such as `find`, `findOne`, `insertOne` will automatically create index for fields in query parameter, unless field is specified in array format. 
 - Query with mixed index and non-index is done by fetching using index first and then filter result with non-indexed fields. If there is no indexed fields, then non-indexed query can be very slow, since it will linearly search on all records, which can be very slow. 
 - Query with multiple fields is supported. It will first fetch ids using each index field, and calculate the shared ids and then fetch these rows in a batch. 
 
