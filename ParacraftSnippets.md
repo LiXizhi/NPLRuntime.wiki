@@ -58,4 +58,4 @@ GameLogic.GetFilters():add_filter("DefaultContext", function(context)
 end);
 ```
 
-> see also: [TestMode](https://github.com/LiXizhi/ParaCraftSDK/blob/master/_mod/Test/Mod/Test/DemoSceneContext.lua) for details
+> see also: [TestMod](https://github.com/LiXizhi/ParaCraftSDK/blob/master/_mod/Test/Mod/Test/DemoSceneContext.lua) for a working sample.
