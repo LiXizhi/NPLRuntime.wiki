@@ -129,11 +129,11 @@ end
 ### MCML Layout
 Please see [[System.Window]] first for basic alignment types. There are over 12 different alignment types, which supports automatic resizing of controls according to parent window size. 
 
-- mcml v1 have a `<pe:container>` control which support all alignment types via `alignment` attribute.
+- mcml v1 have a `<pe:container>` control which supports all alignment types via `alignment` attribute.
 - mcml v1 and v2's `<div>` supports a limited set of alignment type via `align` and `valign` attribute, where you can align object to left or right.  Please note, due to mcml v1's one pass rendering algorithm, `right` alignment only works when parent width is fixed sized. mcml v2 does not have this limitation because it uses two pass algorithm. A workaround for mcml v1 is to use `<pe:container>` instead of `<div>` and use `alignment` for right alignment. 
 
 #### Relative positioning
-Relative position is a way to positioning controls without occupying any space. It can be specified with `style="position:relative;"`. If all controls in a container is relatively positioned, they can all be accurately positioned at desired location relative to their parent. 
+Relative position is a way to position controls without occupying any space. It can be specified with `style="position:relative;"`. If all controls in a container is relatively positioned, they can all be accurately positioned at desired location relative to their parent. 
 
 However, relative position is NOT recommended, because a single change in child control size may result in changing all other child controls' position values and if parent control's size changes, the entire UI may be wrong. The recommended way of position is "float:left" or line based position. `<div>` defaults to line based position, in which it will automatically add `line break` at end. Specify "float:left" to make it float. Many other controls default to "float:left", such as `<input>`, `<span>`. Some UI designer in special product may still prefer relative position despite of this.
 
