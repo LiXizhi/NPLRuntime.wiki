@@ -10,11 +10,11 @@ Please note, there is a another `AutoCameraController` which is enabled by defau
 
 It is NOT recommended to use low level NPL api directly, see next section.
 
-## NPL libraries to handle event
+## Use NPL libraries to handle event
 
 ### 2D events
 For 2D GUI events, one can handle via window controls or MCML page.
-Here is also a mcml tag called `<pe:hotkey>` for handling simple key event when window is visible. 
+There is also a mcml v1 tag called `<pe:hotkey>` for handling simple key event when window is visible. 
 
 ### 3D Scene Context
 For 3D or global mouse/key, one should use [SceneContext](https://github.com/NPLPackages/main/blob/master/script/ide/System/Core/SceneContext.lua).
@@ -68,14 +68,14 @@ MySceneContext:CreateGetInstance("MyDefaultSceneContext"):activate();
 #### Scene Context Switch
 Context is usually associated with a tool item, such as when user click to use the tool, its context is activated and once user deselect it, the context is switched back to a default one. 
 
-Context allows one to write modular code for each tool items with complex mouse/key input. It is common for an application to derive all of its context from a base context to support shared global key events, etc. 
+Scene context allows one to write modular code for each tool items with complex mouse/key input without affecting each other. It is common for an application to derive all of its context from a base context to support shared global key events, etc. 
 
 For an example of using context, please see Paracraft's [context](https://github.com/NPLPackages/paracraft/blob/master/script/apps/Aries/Creator/Game/SceneContext) folder. 
 
-> See also [here](ParacraftSnippets) for how to replace the default context in paracraft with filters
+> See also [here](ParacraftSnippets) for how to replace the default context in paracraft's mod interface with filters.
 
 ### Manipulators
-[Manipulator](https://github.com/NPLPackages/main/blob/master/script/ide/System/Scene/Manipulators/Manipulator.lua) is a module to manipulate complex scene objects, like the one below.
+Scene context can contain manipulators. [Manipulator](https://github.com/NPLPackages/main/blob/master/script/ide/System/Scene/Manipulators/Manipulator.lua) is a module to manipulate complex scene objects, like the one below.
 
 ![image](https://cloud.githubusercontent.com/assets/94537/19374481/74358f6c-91fe-11e6-9141-b1abde786d28.png)
 
@@ -84,4 +84,4 @@ A manipulator can be connected to a depend node instead of updating a node attri
 call AddValue() in constructor if one wants to define a custom manipulator property(plug) 
 that can be easily binded with dependent node's plug. 
 
-Manipulator can also draw complex 3D overlay objects with 3d picking support. 
+Manipulator can also draw complex 3D overlay objects with 3d picking support. In above picture, the three curves are drawn by the [Rotate manipulator](https://github.com/NPLPackages/main/blob/master/script/ide/System/Scene/Manipulators/RotateManip.lua).
