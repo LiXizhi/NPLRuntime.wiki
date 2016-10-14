@@ -65,6 +65,14 @@ sContext:activate();
 -- method 2:
 MySceneContext:CreateGetInstance("MyDefaultSceneContext"):activate();
 ```
+#### Scene Context Switch
+Context is usually associated with a tool item, such as when user click to use the tool, its context is activated and once user deselect it, the context is switched back to a default one. 
+
+Context allows one to write modular code for each tool items with complex mouse/key input. It is common for an application to derive all of its context from a base context to support shared global key events, etc. 
+
+For an example of using context, please see Paracraft's [context](https://github.com/NPLPackages/paracraft/blob/master/script/apps/Aries/Creator/Game/SceneContext) folder. 
+
+> See also [here](ParacraftSnippets) for how to replace the default context in paracraft with filters
 
 ### Manipulators
 [Manipulator](https://github.com/NPLPackages/main/blob/master/script/ide/System/Scene/Manipulators/Manipulator.lua) is a module to manipulate complex scene objects, like the one below.
@@ -75,3 +83,5 @@ Manipulator is the base class used for creating user-defined manipulators.
 A manipulator can be connected to a depend node instead of updating a node attribute directly
 call AddValue() in constructor if one wants to define a custom manipulator property(plug) 
 that can be easily binded with dependent node's plug. 
+
+Manipulator can also draw complex 3D overlay objects with 3d picking support. 
