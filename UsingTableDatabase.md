@@ -589,3 +589,18 @@ function site:ctor()
 	self:addfield("owner", "string", false, 30);
 end
 ```
+
+### Data Replication
+TableDB is a fully ACID and fast database (it uses Sqlite as its internal storage engine). We are going to support tableDB very actively as an integral part of NPL. 
+NPL language itself is designed for parallelism, the current version of tableDB is still a local SQL engine. 
+It is hence not hard to use NPL to leverage TableDB to a fully distributed and fault-tolerant database system. 
+
+### TODO: RAFT implementation coming in 2017
+[[https://raft.github.io/]] is a concensus algorithm that we are going to implement using NPL and TableDB itself to leverage TableDB to support `master/slave` data replication for high-availability database systems. 
+
+There are many existing distributed SQL server that are built over similar architecture and use Sqlite as the storage engine, like these
+- [[http://www.actordb.com/]] 
+- [[http://www.cortex-ag.com/]]
+- [[https://github.com/rqlite/rqlite]]
+
+
