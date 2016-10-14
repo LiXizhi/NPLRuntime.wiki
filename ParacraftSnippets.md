@@ -57,3 +57,5 @@ GameLogic.GetFilters():add_filter("DefaultContext", function(context)
    return MySceneContext:CreateGetInstance("MyDefaultSceneContext");
 end);
 ```
+
+> see also: [TestMode](https://github.com/LiXizhi/ParaCraftSDK/blob/master/_mod/Test/Mod/Test/DemoSceneContext.lua) for details
