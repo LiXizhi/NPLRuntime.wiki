@@ -36,3 +36,24 @@ end
 %>
 </pe:mcml>
 ``` 
+
+### "DefaultContext" filter
+Can be used to replace the default scene context in paracraft via paracraft mod interface. 
+
+```lua
+NPL.load("(gl)script/ide/System/Core/SceneContext.lua");
+local MySceneContext = commonlib.inherit(commonlib.gettable("System.Core.SceneContext"), commonlib.gettable("System.Core.MySceneContext"));
+function MySceneContext:ctor()
+	self:EnableAutoCamera(true);
+end
+
+function MySceneContext:mouseReleaseEvent(event)
+	_guihelper.MessageBox("clicked")
+end
+
+-- when mod is loaded, register the filter
+GameLogic.GetFilters():remove_all_filters("DefaultContext")
+GameLogic.GetFilters():add_filter("DefaultContext", function(context)
+   return MySceneContext:CreateGetInstance("MyDefaultSceneContext");
+end);
+```
