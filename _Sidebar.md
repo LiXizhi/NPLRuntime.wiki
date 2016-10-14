@@ -38,6 +38,7 @@
   - [[HTTP Request|HTTP]]
   - [[Networking]]
   - [[FilesAndIO]]
+  - [[MouseAndKeyInput]]
   - [[Localization]]
 * [[User Interface|UIOverview]]
   - [[Drawing API|DrawingAPI]]
