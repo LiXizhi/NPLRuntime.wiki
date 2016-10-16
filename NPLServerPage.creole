@@ -131,3 +131,57 @@ assert(obj_cache:get("name", "group1") == "value");
 
 Alternatively, one can also create global objects that is shared by all requests in the NPL thread, by using `commonlib.gettable()` method. Table objects created with `commonlib.gettable()` is different from `gettable()` in page file. The latter will create table on the local page scope which lasts only during the lifetime of a given http request.
 
+## File Uploader
+NPL web server supports `multipart/form-data` by which one can upload binary file to the server. It is recommended to use a separate server for file upload, because it is IO bound and consumes bandwidth when file is very large. 
+
+Click [here](https://github.com/NPLPackages/main/blob/master/script/apps/WebServer/admin/wp-content/pages/fileuploader.page) for a complete example of file uploader. 
+
+Here is the client side code to upload file as `enctype="multipart/form-data"`
+```html
+<form name="uploader" enctype="multipart/form-data" class="form-horizontal" method="post" action="/ajax/fileuploader?action=upload">
+  <input name="fileToUpload" id="fileToUpload" type="file" class="form-control"/>
+  <input name="submit" type="submit" class="btn btn-primary" value="Upload"/>
+</form>
+```
+
+Here is an example NPL server page code, the binary contents of the file is in `request:getparams()["fileToUpload"].contents`. The maximum file upload size allowed can be configured by NPL runtime attribute. 
+The default value is 100MB. 
+
+```lua
+local fileToUpload = request:getparams()["fileToUpload"]
+if(fileToUpload and request:getparams()["submit"] and fileToUpload.name and fileToUpload.contents) then
+	local target_dir = "temp/uploads/" .. ParaGlobal.GetDateFormat("yyyyMMdd") .. "/";
+	local target_file = target_dir .. fileToUpload.name;
+	local fileType = fileToUpload.name:match("%.(%w+)$"); -- file extension
+	
+	-- check if file already exists
+	if(file_exists(target_file)) then
+		response:send({err = "Sorry, file already exists."});
+		return
+	end
+	-- check file size
+	if (fileToUpload.size and fileToUpload.size> 5000000) then
+		response:send({err = "Sorry, your file is too large."});
+		return
+	end
+
+	-- Allow certain file formats
+	if(false and fileType ~= "jpg" and fileType ~= "png" and fileType~="txt" ) then
+		response:send({err = "Sorry, only JPG, PNG & TXT files are allowed."});
+		return
+	end
+
+	-- if everything is ok, try to save file to target directory
+	ParaIO.CreateDirectory(target_dir);
+	local file = ParaIO.open(commonlib.Encoding.Utf8ToDefault(target_file), "w");
+	if(file:IsValid()) then
+		file:write(fileToUpload.contents, #fileToUpload.contents);
+		file:close();
+		response:send({contents = target_file, name = fileToUpload.name, size = fileToUpload.size, ["content-type"] = fileToUpload["content-type"], });
+		return;
+	else
+		response:send({err = "can not create file on disk. file name invalid or disk is full."});
+	end
+end
+response:send({err = "unknown err"});
+```
