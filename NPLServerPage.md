@@ -112,3 +112,22 @@ following are exposed via meta class:
 ```
 
 see [script/apps/WebServer/npl_page_env.lua](https://github.com/NPLPackages/main/tree/master/script/apps/WebServer/npl_page_env.lua) for detailed documentation.
+
+## Memory Cache and Global Objects
+NPL web server has a built-in simple local memory cache utility. One can use it to store objects that is shared by all requests on the main thread. In future it may be configured to run on a separate server like `memcached`.
+
+See below:
+```lua
+NPL.load("(gl)script/apps/WebServer/mem_cache.lua");
+local mem_cache = commonlib.gettable("WebServer.mem_cache");
+local obj_cache = mem_cache:GetInstance();
+obj_cache:add("name", "value")
+obj_cache:replace("name", "value1")
+assert(obj_cache:get("name") == "value1");
+assert(obj_cache:get("name", "group1") == nil);
+obj_cache:add("name", "value", "group1")
+assert(obj_cache:get("name", "group1") == "value");
+```
+
+Alternatively, one can also create global objects that is shared by all requests in the NPL thread, by using `commonlib.gettable()` method. Table objects created with `commonlib.gettable()` is different from `gettable()` in page file. The latter will create table on the local page scope which lasts only during the lifetime of a given http request.
+
