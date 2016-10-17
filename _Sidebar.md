@@ -45,7 +45,7 @@
   - [[System.Window]]
   - [[NPL/MCML|mcml]]
 * [[3D Programming|3DOverview]]
-  * [[ParaX File Format|ParaXFormat]]
+  * [[3D File Format|FileFormat]]
   * [[3D Scene|SceneManager]]
   * [[Mini Scenegraph|MiniScenegraph]]
   * [[Terrain Engine|TerrainEngine]]
