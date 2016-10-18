@@ -19,11 +19,11 @@ System.os.GetUrl({url = "http://localhost:8099/ajax/console?action=getparams", f
 ```
 - send multi-part binary forms with http post
 ```lua
-System.os.GetUrl({url = "http://localhost:8099/ajax/console?action=getparams", form = {name = {file="dummy.html",	data="<html><bold>bold</bold></html>", type="text/html"}, } }, function(err, msg, data)		echo(data)	end);
+System.os.GetUrl({url = "http://localhost:8099/ajax/console?action=printrequest", form = {name = {file="dummy.html",	data="<html><bold>bold</bold></html>", type="text/html"}, } }, function(err, msg, data)		echo(data)	end);
 ```
 - To send any binary data, one can use 
 ```lua
-System.os.GetUrl({url = "http://localhost:8099/ajax/console?action=getparams", headers={["content-type"]="application/json"}, postfields='{"key":"value"}' }, function(err, msg, data)		echo(data)	end);
+System.os.GetUrl({url = "http://localhost:8099/ajax/console?action=printrequest", headers={["content-type"]="application/json"}, postfields='{"key":"value"}' }, function(err, msg, data)		echo(data)	end);
 ```
 - To simplify json encoding, we can send form as json string using following shortcut
 ```lua
@@ -31,6 +31,14 @@ System.os.GetUrl({url = "http://localhost:8099/ajax/console?action=getparams", j
 ```
 
 On the server side, suppose it is NPL web server, one can get the request body using `request:GetBody()` or `request:getparams()`. The former will only include request body, while the latter contains url parameters as well.
+
+### Debugging HTTP request
+
+In NPL Code Wiki's console window, one can test raw http request by sending a request to `/ajax/console?action=printrequest`, and then check log console for raw request content.
+
+```lua
+System.os.GetUrl({url = "http://localhost:8099/ajax/console?action=printrequest", echo);
+```
 
 
 ## Local Server
