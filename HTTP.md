@@ -1,6 +1,6 @@
 ## HTTP request
 
-- http url request: [script/ide/System/os/GetUrl.lua](https://github.com/NPLPackages/main/tree/master/script/ide/System/os/GetUrl.lua)
+http url request: [script/ide/System/os/GetUrl.lua](https://github.com/NPLPackages/main/tree/master/script/ide/System/os/GetUrl.lua)
 
 ```lua
 NPL.load("(gl)script/ide/System/os/GetUrl.lua");
