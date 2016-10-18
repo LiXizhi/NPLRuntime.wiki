@@ -2,14 +2,36 @@
 
 - http url request: [script/ide/System/os/GetUrl.lua](https://github.com/NPLPackages/main/tree/master/script/ide/System/os/GetUrl.lua)
 
-
 ```lua
 NPL.load("(gl)script/ide/System/os/GetUrl.lua");
--- get headers only with "-I" option. 
-System.os.GetUrl("https://github.com/LiXizhi/HourOfCode/archive/master.zip", function(err, msg, data)  echo(msg) end, "-I");
-System.os.GetUrl("https://github.com/LiXizhi/HourOfCode/archive/master.zip", echo);
-System.os.GetUrl({url = string, json = true, form = {key=value, } }, function(err, msg, data)		echo(data)	end);
 ```
+- down file or making standard request
+```lua
+System.os.GetUrl("https://github.com/LiXizhi/HourOfCode/archive/master.zip", echo);`
+```
+- get headers only with "-I" option. 
+```
+luaSystem.os.GetUrl("https://github.com/LiXizhi/HourOfCode/archive/master.zip", function(err, msg, data)  echo(msg) end, "-I");
+```
+- send form KV pairs with http post
+```lua
+System.os.GetUrl({url = "http://localhost:8099/ajax/console?action=getparams", form = {key="value",} }, function(err, msg, data)		echo(data)	end);
+```
+- send multi-part binary forms with http post
+```lua
+System.os.GetUrl({url = "http://localhost:8099/ajax/console?action=getparams", form = {name = {file="dummy.html",	data="<html><bold>bold</bold></html>", type="text/html"}, } }, function(err, msg, data)		echo(data)	end);
+```
+- To send any binary data, one can use 
+```lua
+System.os.GetUrl({url = "http://localhost:8099/ajax/console?action=getparams", headers={["content-type"]="application/json"}, postfields='{"key":"value"}' }, function(err, msg, data)		echo(data)	end);
+```
+- To simplify json encoding, we can send form as json string using following shortcut
+```lua
+System.os.GetUrl({url = "http://localhost:8099/ajax/console?action=getparams", json = true, form = {key="value", key2 ={subtable="subvalue"} } }, function(err, msg, data)		echo(data)  end);
+```
+
+On the server side, suppose it is NPL web server, one can get the request body using `request:GetBody()` or `request:getparams()`. The former will only include request body, while the latter contains url parameters as well.
+
 
 ## Local Server
 Local server offers a way for you to download files or making url requests with a cache policy. Local database system is used to backup all url requests. The cached files may be in the database or in native file system. 
