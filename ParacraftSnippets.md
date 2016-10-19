@@ -5,6 +5,26 @@ Filters is the recommended way for plugin/app developers to change paracraft.
 
 > [Click here to see all Paracraft Filters](https://github.com/NPLPackages/paracraft/blob/master/script/apps/Aries/Creator/Game/ParacraftFilters.md)
 
+### Register a New Block
+Please see [Test Sample](https://github.com/LiXizhi/ParaCraftSDK/blob/master/_mod/Test/Mod/Test/DemoItem.lua) in ParacraftSDK's `_mod` folder.
+
+```lua
+-- register a new block item, id < 512 is internal blocks, which is not recommended to modify. 
+GameLogic.GetFilters():add_filter("block_types", function(xmlRoot) 
+	local blocks = commonlib.XPath.selectNode(xmlRoot, "/blocks/");
+	if(blocks) then
+		blocks[#blocks+1] = {name="block", attr={
+			id = 512, threeSideTex = "true",
+			text = "Demo Item", name = "DemoItem",
+			texture="Texture/blocks/bookshelf_three.png",
+			obstruction="true", solid="true", cubeMode="true",
+		}}
+		LOG.std(nil, "info", "DemoItem", "a new block is registered");
+	end
+	return xmlRoot;
+end)
+```
+
 ### Run Command
 
 ```lua
