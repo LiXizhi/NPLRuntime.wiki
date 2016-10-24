@@ -108,7 +108,7 @@ The process of CS GUI request is like below:
  
 Put `/runat @p /tip hi, username` inside a command block on server side. It will display a simple tip GUI whenever a client user clicks the button. 
 
-Alternatively, one can also put `/runat @p /open test.html` inside a command block on server side. It will display any mcml GUI page on the client computer who triggers the button. `/open test.html` can open mcml GUI page relative to world or root directory.
+Alternatively, one can also put `/runat @p /open test.html` inside a command block on server side. It will display any mcml GUI page on the client computer who triggers the button. `/open test.html` can [open mcml GUI page](https://github.com/LiXizhi/ParaCraft/wiki/cmd_open) relative to world or root directory. 
 
 > Example 2: Custom C/S GUI
 
