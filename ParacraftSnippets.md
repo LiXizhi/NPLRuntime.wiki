@@ -97,8 +97,31 @@ The process of CS GUI request is like below:
 - The client renders the GUI page to collect information from the user and send result back to server possibly via `/runat @admin` or other commands or messages.
 - The server updated its database, such as changing blocks, modifying NPC positions, and updating data properties, etc. which will automatically be synchronized with other connected clients.
 
-> Example 1: Simple CS GUI
+> Tips: 
+
+  - To send a message from client to server: `/runat @admin /any_command_here`
+  - To send a message from server to client: `/runat @p /any_command_here`
+
+> Example 1: Simple C/S GUI
 
 ![image](https://cloud.githubusercontent.com/assets/94537/19636519/5d44e022-99fc-11e6-8ca1-442e6e6983ce.png)
  
 Put `/runat @p /tip hi, username` inside a command block on server side. It will display a simple tip GUI whenever a client user clicks the button. 
+
+> Example 2: Custom C/S GUI
+
+Custom GUI code must be pre-installed on both client and server, such as via a paracraft mod interface. 
+The following code must be run on both client and server. 
+```lua
+-- register a new block item, id < 512 is internal blocks, which is not recommended to modify. 
+GameLogic.GetFilters():add_filter("show", function(name, bIsShow) 
+	if(name=="MyApp.TestCSGUI") then
+               _guihelper.MessageBox("hello from custom gui", function()
+                       GameLogic.RunCommand("/runat @admin /tip client pressed Yes");
+               end)
+	end
+end)
+```
+Then put `/runat @p /show MyApp.TestCSGUI` inside a command block on server side as in previous example. It will display a message box GUI whenever a client user clicks the button, and if the user pressed OK, it will send a message back to the server. 
+
+> Note: For security reasons, only the admin user can edit command blocks, some simple blocks like Sign and image block can be edited by both client and admin user. Changes to blocks are automatically applied to all connected client. 
