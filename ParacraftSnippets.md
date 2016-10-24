@@ -84,3 +84,18 @@ end);
 ```
 
 > see also: [TestMod](https://github.com/LiXizhi/ParaCraftSDK/blob/master/_mod/Test/Mod/Test/DemoSceneContext.lua) for a working sample.
+
+
+### Client/Server GUI
+
+In many occasions, one needs to click a button in client side world to display some GUI and send result to server. But it is not trivial to implement. 
+The logic is very similar to traditional web browser. But one can think of paracraft as a `3D web browser and server`. The server side database includes all blocks, NPCs, timelines, etc, which are shared (automatically synchronized) by all clients. However, each connected client has its own unique 2d/3d view into the server side database. For example, the changing of player positions automatically generate requests to fetch shared data from the server, so it is with GUI pages.  
+
+The process of CS GUI request is like below:
+- A client make a request to the server, such as clicking a button in 3d world, which will cause server side script to execute.
+- The server side script may send back the proper GUI page content or url to display such as via `/runat @p` command to just the requested client.
+- The client renders the GUI page to collection information from the user and send result back to server possibly via `/runat @admin` or other commands or messages.
+- The server updated its database, such as changing blocks, modifying NPC positions, and updating data properties, etc. which will automatically be synchronized with other connected clients.
+
+
+
