@@ -97,5 +97,8 @@ The process of CS GUI request is like below:
 - The client renders the GUI page to collect information from the user and send result back to server possibly via `/runat @admin` or other commands or messages.
 - The server updated its database, such as changing blocks, modifying NPC positions, and updating data properties, etc. which will automatically be synchronized with other connected clients.
 
+> Example 1: Simple CS GUI
 
-
+![image](https://cloud.githubusercontent.com/assets/94537/19636519/5d44e022-99fc-11e6-8ca1-442e6e6983ce.png)
+ 
+Put `/runat @p /tip hi, username` inside a command block on server side. It will display a simple tip GUI whenever a client user clicks the button. 
