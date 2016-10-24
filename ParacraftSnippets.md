@@ -113,7 +113,7 @@ Put `/runat @p /tip hi, username` inside a command block on server side. It will
 Custom GUI code must be pre-installed on both client and server, such as via a paracraft mod interface. 
 The following code must be run on both client and server. 
 ```lua
--- register a new block item, id < 512 is internal blocks, which is not recommended to modify. 
+-- register a new show GUI command 
 GameLogic.GetFilters():add_filter("show", function(name, bIsShow) 
 	if(name=="MyApp.TestCSGUI") then
                _guihelper.MessageBox("hello from custom gui", function()
