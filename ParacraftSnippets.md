@@ -94,7 +94,7 @@ The logic is very similar to traditional web browser. But one can think of parac
 The process of CS GUI request is like below:
 - A client make a request to the server, such as clicking a button in 3d world, which will cause server side script to execute.
 - The server side script may send back the proper GUI page content or url to display such as via `/runat @p` command to just the requested client.
-- The client renders the GUI page to collection information from the user and send result back to server possibly via `/runat @admin` or other commands or messages.
+- The client renders the GUI page to collect information from the user and send result back to server possibly via `/runat @admin` or other commands or messages.
 - The server updated its database, such as changing blocks, modifying NPC positions, and updating data properties, etc. which will automatically be synchronized with other connected clients.
 
 
