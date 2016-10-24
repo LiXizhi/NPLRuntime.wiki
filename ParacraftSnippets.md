@@ -89,7 +89,7 @@ end);
 ### Client/Server GUI
 
 In many occasions, one needs to click a button in client side world to display some GUI and send result to server. But it is not trivial to implement. 
-The logic is very similar to traditional web browser. But one can think of paracraft as a `3D web browser and server`. The server side database includes all blocks, NPCs, timelines, etc, which are shared (automatically synchronized) by all clients. However, each connected client has its own unique 2d/3d view into the server side database. For example, the changing of player positions automatically generate requests to fetch shared data from the server, so it is with GUI pages.  
+The logic is very similar to traditional web browser. But one can think of paracraft as a `3D web browser and server`. The server side database includes all blocks, NPCs, timelines, etc, which are shared (automatically synchronized) by all clients. However, each connected client has its own unique 2d/3d view into the server side database. For example, the changing of player positions automatically generate requests to fetch shared data from the server, so it is with GUI pages, except that the process is not automatic.  
 
 The process of CS GUI request is like below:
 - A client make a request to the server, such as clicking a button in 3d world, which will cause server side script to execute.
