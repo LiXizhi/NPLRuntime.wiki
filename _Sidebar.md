@@ -39,6 +39,7 @@
   - [[Networking]]
   - [[FilesAndIO]]
   - [[MouseAndKeyInput]]
+  - [[FiltersAndEvents]]
   - [[Localization]]
 * [[User Interface|UIOverview]]
   - [[Drawing API|DrawingAPI]]
