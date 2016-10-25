@@ -7,6 +7,8 @@ Filters is the recommended way for plugin/app developers to extend or modify par
 
 Mod interface also use filters to implement all plugin interface, therefore [Mod Manager](https://github.com/NPLPackages/paracraft/blob/master/script/apps/Aries/Creator/Game/Mod/ModManager.lua) is an example of how to add filters to various integration points in paracraft. To extend paracraft, one can either use filters or overwrite virtual functions on mod interface. It is therefore possible for an application to add high priority filters to disable/modify data after all mod interface filters. 
 
+> It is good practice to install filters only once at the very beginning. A good place to install filters is before `Game.Start` is called or in the `mod:init` function. One can also dynamically add/remove filters at runtime, just be sure to add your filters before they are applied. 
+
 ### Register a New Block
 Please see [Test Sample](https://github.com/LiXizhi/ParaCraftSDK/blob/master/_mod/Test/Mod/Test/DemoItem.lua) in ParacraftSDK's `_mod` folder.
 
