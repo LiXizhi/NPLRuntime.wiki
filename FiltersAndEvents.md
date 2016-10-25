@@ -15,11 +15,11 @@ For example, one can turn `data = data;` into an equivalent filter, like below
 ```lua
 data = GameLogic.GetFilters():apply_filters("my_data", data, some_parameters);
 ```
-The above code does nothing until some other modules `add_filters` to "my_data". 
+The above code does nothing until some other modules `add_filters` to `"my_data"`. 
 
 Each filter function takes the output of the previous filter function as its first parameter, all other input parameters are shared by all filter functions, like below
 ```
-F1(input, params, ...)-->F2(F1_output, params, ...)-->F3(F2_output, params, ...)-->F3_output
+F1(input, ...)-->F2(F1_output, ...)-->F3(F2_output, ...)-->F3_output
 ```
 
 Filters is the recommended way for plugin/app developers to extend or modify paracraft. 
