@@ -9,6 +9,14 @@ Mod interface also use filters to implement all plugin interface, therefore [Mod
 
 > It is good practice to install filters only once at the very beginning. A good place to install filters is before `Game.Start` is called or in the `mod:init` function. One can also dynamically add/remove filters at runtime, just be sure to add your filters before they are applied. 
 
+### What Is the Filter To Use For World Login
+It is not trivial to define a filter (event) when a world is fully loaded, because everything is asynchronously loaded.
+The following filters are applied at various stage of world loading:
+- "ActivateDesktop", bIgnoreDefaultDesktop, mode: called when desktop mode is changed. This is the place to initialize your custom GUI. 
+- "handleLogin", packet_login: whenever client received confirmed login packet from server. (only called in remote world) 
+- **"PlayerHasLoginPosition", nil, x,y,z**: called whenever the player is at its spawn position in both local or remote world.
+This filter is most close to when a world is fully loaded. 
+
 ### Register a New Block
 Please see [Test Sample](https://github.com/LiXizhi/ParaCraftSDK/blob/master/_mod/Test/Mod/Test/DemoItem.lua) in ParacraftSDK's `_mod` folder.
 
