@@ -14,8 +14,9 @@ It is not trivial to define a filter (event) when a world is fully loaded, becau
 The following filters are applied at various stage of world loading:
 - "ActivateDesktop", bIgnoreDefaultDesktop, mode: called when desktop mode is changed. This is the place to initialize your custom GUI. 
 - "handleLogin", packet_login: whenever client received confirmed login packet from server. (only called in remote world) 
-- **"PlayerHasLoginPosition", nil, x,y,z**: called whenever the player is at its spawn position in both local or remote world.
-This filter is most close to when a world is fully loaded. 
+- **"PlayerHasLoginPosition", nil, x,y,z**: called whenever the player is at its spawn position in both local or remote world.This filter is most close to when a world is fully loaded. 
+
+> One may start a one-time timer in any of these events to check if the world is fully loaded. If so stop the timer, and do whatever you want. 
 
 ### Register a New Block
 Please see [Test Sample](https://github.com/LiXizhi/ParaCraftSDK/blob/master/_mod/Test/Mod/Test/DemoItem.lua) in ParacraftSDK's `_mod` folder.
