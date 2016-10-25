@@ -1,7 +1,7 @@
 ## Useful Code Snippets in Paracraft
 
 ### Paracraft Filters
-Filters is the recommended way for plugin/app developers to extend or modify paracraft. 
+[Filters](FiltersAndEvents) is the recommended way for plugin/app developers to extend or modify paracraft. 
 
 > [Click here to see all Paracraft Filters](https://github.com/NPLPackages/paracraft/blob/master/script/apps/Aries/Creator/Game/ParacraftFilters.md)
 
