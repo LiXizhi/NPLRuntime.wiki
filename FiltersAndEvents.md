@@ -13,9 +13,9 @@ You can simply apply a named filters at any point of execution in your code to a
 
 For example, one can turn `data = data;` into an equivalent filter, like below
 ```lua
-data = GameLogic.GetFilters():apply_filters("my_data_filter", data, some_parameters);
+data = GameLogic.GetFilters():apply_filters("my_data", data, some_parameters);
 ```
-The above code does nothing until some other modules `add_filters` to "my_data_filter". 
+The above code does nothing until some other modules `add_filters` to "my_data". 
 
 Each filter function takes the output of the previous filter function as its first parameter, all other input parameters are shared by all filter functions, like below
 ```
