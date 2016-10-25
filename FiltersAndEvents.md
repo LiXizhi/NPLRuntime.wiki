@@ -1,6 +1,6 @@
 # Overview
 To write modular code, a system may exposes its interface in the form of virtual functions, events or filters.
-- `virtual functions`: allows the derived class to hook the input and output of a single function in the base class. 
+- `virtual functions`: allows a derived class to hook the input and output of a single function in the base class. 
 - `events`: allows feed input to external functions when certain things happened. Events only hooks the input without providing an output.
 - `filters`: allows external functions to form input-output chains to modify data at any point of execution. 
 
