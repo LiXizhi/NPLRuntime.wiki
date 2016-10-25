@@ -19,7 +19,7 @@ The above code does nothing until some other modules `add_filters` to "my_data".
 
 Each filter function takes the output of the previous filter function as its first parameter, all other input parameters are shared by all filter functions, like below
 ```
-F1(input, params, ...)-->F2(output1, params, ...)-->F3(output2, params, ...)-->output3
+F1(input, params, ...)-->F2(F1_output, params, ...)-->F3(F2_output, params, ...)-->F3_output
 ```
 
 Filters is the recommended way for plugin/app developers to extend or modify paracraft. 
