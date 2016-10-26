@@ -133,3 +133,23 @@ This means that when a commit returns, you are not guaranteed that the commit ha
 right away, that commit may (or may not) be lost. However, we still support the other (ACI) requirements. 
 This means that the database will not get corrupted. If the power goes out immediately after a commit, the transaction 
 will be like it was rolled back: the database will still be in a consistent state. 
+
+
+## Send Email Via SMTP 
+It is not trivial to make a SMTP email server. However, it is fairly easy to send an email via an existing email server. 
+One can do it manually via [`System.os.GetUrl`](https://github.com/NPLPackages/main/tree/master/script/ide/System/os/GetUrl.lua) with proper options, or we write the following handy function for you.
+```lua
+System.os.SendEmail({
+	url="smtp://smtp.exmail.qq.com", 
+	username="lixizhi@paraengine.com", password="XXXXX", 
+	-- ca_info = "/path/to/certificate.pem",
+	from="lixizhi@paraengine.com", to="lixizhi@yeah.net", cc="xizhi.li@gmail.com", 
+	subject = "title here",
+	body = "any body context here. can be very long",
+}, function(err, msg) echo(msg) end);
+```
+Here is what I receive in my mail box:
+
+![image](https://cloud.githubusercontent.com/assets/94537/19721841/9ee8ab84-9ba6-11e6-8b5e-a31533c6168c.png)
+
+
