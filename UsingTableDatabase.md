@@ -66,6 +66,8 @@ Code Examples:
 	db.User:updateOne({name="LXZ2",}, {name="LXZ2", password="2", email="lixizhi@yeah.net"}, function(err, data)  assert(data.password=="2") end)
 	-- remove and update fields
 	db.User:updateOne({name="LXZ2",}, {_unset = {"password"}, updated="with unset"}, function(err, data)  assert(data.password==nil and data.updated=="with unset") end)
+	-- replace the entire document
+	db.User:replaceOne({name="LXZ2",}, {name="LXZ2", email="lixizhi@yeah.net"}, function(err, data)  assert(data.updated==nil) end)
 	-- force flush to disk, otherwise the db IO thread will do this at fixed interval
     db.User:flush({}, function(err, bFlushed) assert(bFlushed==true) end);
 	-- select one, this will automatically create `name` index
@@ -517,7 +519,7 @@ that belongs to a given `userid` very efficiently, given that each user has far 
 ![image](https://cloud.githubusercontent.com/assets/94537/19043995/0451b770-89c5-11e6-9eed-12ea7faa4302.png)
 
 ### Remove Table Fields
-To remove table fields, use `_unset` query parameter like below.
+To remove table fields, use `updateOne` with `_unset` query parameter like below.
 ```lua
     -- remove "password" field from the given row
     db.User:updateOne({name="LXZ2",}, {_unset = {"password"}, updated="with unset"}, 
@@ -526,6 +528,11 @@ To remove table fields, use `_unset` query parameter like below.
     end)
 ```
 
+Another way is the use `replaceOne` to replace the entire document. 
+```lua
+-- replace the entire document
+db.User:replaceOne({name="LXZ2",}, {name="LXZ2", email="lixizhi@yeah.net"}, function(err, data)  assert(data.updated==nil) end)
+```
 ### Always Use Models
 In typical web applications, we use model/view/controller (or MVC) architecture. 
 A model is usually a wrapper of a single schema-less database record in TableDatabase. 
