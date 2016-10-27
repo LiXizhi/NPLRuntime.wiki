@@ -516,6 +516,15 @@ that belongs to a given `userid` very efficiently, given that each user has far 
 
 ![image](https://cloud.githubusercontent.com/assets/94537/19043995/0451b770-89c5-11e6-9eed-12ea7faa4302.png)
 
+### Remove Table Fields
+To remove table fields, use `_unset` query parameter like below.
+```lua
+    -- remove "password" field from the given row
+    db.User:updateOne({name="LXZ2",}, {_unset = {"password"}, updated="with unset"}, 
+       function(err, data)        
+          assert(data.password==nil and data.updated=="with unset") 
+    end)
+```
 
 ### Always Use Models
 In typical web applications, we use model/view/controller (or MVC) architecture. 
