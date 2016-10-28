@@ -1,9 +1,9 @@
 # 3D Scene 
-There are a number of 3D object which one can create via scripting API, such as mesh, physics mesh, sky box, camera, biped character, light, particles, containers, overlays, height map terrain, blocks, animations, shaders, 3D assets, etc.
+There are a number of 3D objects which one can create via scripting API, such as mesh, physics mesh, sky box, camera, biped character, light, particles, containers, overlays, height map terrain, blocks, animations, shaders, 3D assets, etc.
 
 
 ## Triangle Limitations
-One can set the max number of total triangles of animated characters in the 3d scene per frame, like below
+One can set the maximum number of total triangles of animated characters in the 3d scene per frame, like below
 ```lua
 ParaScene.GetAttributeObject():SetField("MaxCharTriangles", 150000);
 ```
