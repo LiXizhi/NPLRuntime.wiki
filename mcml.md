@@ -271,7 +271,7 @@ MCML uses 3D API to do all the graphical drawing. For each font size, an image m
    - [pe_html](https://github.com/NPLPackages/paracraft/blob/master/script/kids/3DMapSystemApp/mcml/pe_html.lua)
    - [pe_editor](https://github.com/NPLPackages/paracraft/blob/master/script/kids/3DMapSystemApp/mcml/pe_editor.lua)
    - [pe_html_input](https://github.com/NPLPackages/paracraft/blob/master/script/kids/3DMapSystemApp/mcml/pe_html_input.lua)
-   - [pe_gridview](https://github.com/NPLPackages/paracraft/blob/master/script/kids/3DMapSystemApp/mcml/pe_gridview.lua)
+   - [pe_gridview](https://github.com/NPLPackages/paracraft/blob/master/script/kids/3DMapSystemApp/mcml/pe_gridview.lua): [more examples](pe_gridview_doc)
    - [pe_treeview](https://github.com/NPLPackages/paracraft/blob/master/script/kids/3DMapSystemApp/mcml/pe_treeview.lua)
    - [pe_design](https://github.com/NPLPackages/paracraft/blob/master/script/kids/3DMapSystemApp/mcml/pe_design.lua)
    - [pe_component](https://github.com/NPLPackages/paracraft/blob/master/script/kids/3DMapSystemApp/mcml/pe_component.lua)
