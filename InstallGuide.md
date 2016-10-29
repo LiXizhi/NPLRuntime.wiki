@@ -85,8 +85,9 @@ git submodule init && git submodule update
 ## Install on MAC OSX
 We use [cmake](https://cmake.org/) to build under MAC OSX, it is very similar to `install on linux`, but you should use 
 ```
-./build_mac.sh
+./build_mac_server.sh
 ```
+Currently, only server version is working on mac, client version is still under development.
 
 ## Editors and Debuggers
 You can use your preferred editors that support lua syntax highlighting. 
