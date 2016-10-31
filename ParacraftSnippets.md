@@ -140,3 +140,47 @@ end)
 Then put `/runat @p /show MyApp.TestCSGUI` inside a command block on server side as in previous example. It will display a message box GUI whenever a client user clicks the button, and if the user pressed OK, it will send a message back to the server. 
 
 > Note: For security reasons, only the admin user can edit command blocks, some simple blocks like Sign and image block can be edited by both client and admin user. Changes to blocks are automatically applied to all connected client. 
+
+## Chunk Generators
+
+There can be many custom chunk providers deriving from [this base class](https://github.com/NPLPackages/paracraft/blob/master/script/apps/Aries/Creator/Game/World/ChunkGenerator.lua). 
+
+```
+Virtual functions:
+	Init(world, seed)
+	GenerateChunkImp(chunk, x, z, external)
+	PostGenerateChunkImp(chunk, x, z)
+	OnExit()
+
+	IsSupportAsyncMode
+	GetClassAddress
+	GenerateChunkAsyncImp
+```
+
+#### Synchronous generator
+By default generator runs in the main thread, so that your generator can safely use all API. 
+Simply derive from `ChunkGenerator` and overwrite `GenerateChunkImp`, and register the provider by name. 
+
+> see [`FlatChunkGenerator.lua`](https://github.com/NPLPackages/paracraft/blob/master/script/apps/Aries/Creator/Game/World/generators/FlatChunkGenerator.lua) for example. 
+
+#### Asynchronous generator
+Some generators may take a long time to compute and generate large number of blocks. 
+It becomes impossible to run it in the main thread without dropping render frame rates. 
+In such occasions, one needs to use asynchronous generator, which runs in one or more worker threads. 
+Actually, you can turn your synchronous generator into asynchronous ones by simply 
+overwriting `IsSupportAsyncMode` and `GetClassAddress` method. 
+
+If `IsSupportAsyncMode` returns true, the chunk provider will send each chunk request 
+to one of the worker threads for processing (see `SetWorkerThreadCount` function). 
+The worker thread picks up the request and recreate the chunk provider instance 
+based on `GetClassAddress` in that thread and pass a fake in-memory `Chunk` object (see also Chunk.lua)
+to its `GenerateChunkImp` function. Finally it sends back the data in `Chunk` object in compressed
+binary format to the main thread, which will apply the chunk data to the real `ChunkCpp` object (see also ChunkCpp.lua) in the main thread. 
+BTW, applying all chunk data to chunk column in one API may be one-hundred times faster than setting individual blocks in the chunk. 
+
+However, there is limitations of asynchronous generator. The `GenerateChunkImp` should only 
+set or get chunk data based on the requested chunk only. It can not query or set entities or advanced information 
+that is only available in the main thread. However, one can overwrite `PostGenerateChunkImp` to generate 
+some add-on blocks/entities in the main thread, because `PostGenerateChunkImp` is always called for both async and sync mode in the main thread.
+
+> See `NatureV1ChunkGenerator` generator for example. 
