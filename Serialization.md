@@ -81,6 +81,33 @@ function TestLuaXML:test_LuaXML_NPL()
 end
 ```
 
+### Binary Data 
+To read or write binary data to or from string, we can use the file API with a special filename called `<memory>`, see below. 
+- To read binary string, simply call `WritingString` to write input string to a memory buffer file and then `seek(0)` and read data out in any way you like.
+- To write binary string, simply call `WritingString`, `WriteBytes` or `WritingInt`, once finished, call `GetText(0, -1)` to get the final output binary string. 
+
+```lua
+function test_MemoryFile()
+	-- "<memory>" is a special name for memory file, both read/write is possible. 
+	local file = ParaIO.open("<memory>", "w");
+	if(file:IsValid()) then	
+		file:WriteString("hello ");
+		local nPos = file:GetFileSize();
+		file:WriteString("world");
+		file:WriteInt(1234);
+		file:seek(nPos);
+		file:WriteString("World");
+		file:SetFilePointer(0, 2); -- 2 is relative to end of file
+		file:WriteInt(0);
+		file:WriteString("End");
+		file:WriteBytes(3, {100, 0, 22});
+		-- read entire binary text data back to npl string
+		echo(#(file:GetText(0, -1)));
+		file:close();
+	end
+end
+```
+
 ### XPath query in XML 
 - XPath: [script/ide/XPath.lua](https://github.com/NPLPackages/main/tree/master/script/ide/XPath.lua)
 
