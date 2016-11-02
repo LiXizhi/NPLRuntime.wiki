@@ -184,3 +184,10 @@ that is only available in the main thread. However, one can overwrite `PostGener
 some add-on blocks/entities in the main thread, because `PostGenerateChunkImp` is always called for both async and sync mode in the main thread.
 
 > See `NatureV1ChunkGenerator` generator for example. 
+
+### Programmatically Create Blocks
+Remember everything in paracraft originates from an `item`. 
+So strictly speaking, one needs to call `item:TryCreate` to create an item in Paracraft. 
+
+However, for very simple block based items, we offer other easier ways like command [`/setblock`](https://github.com/LiXizhi/ParaCraft/wiki/cmd_setblock) or `BlockEngine:SetBlock(x,y,z,block_id, block_data, flag, entity_data)`. 
+
