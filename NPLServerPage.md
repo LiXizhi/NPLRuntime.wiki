@@ -185,3 +185,11 @@ if(fileToUpload and request:getparams()["submit"] and fileToUpload.name and file
 end
 response:send({err = "unknown err"});
 ```
+
+### Server Side Redirection
+See also [RFC standard](https://en.wikipedia.org/wiki/Server-side_redirect)
+```
+<?npl
+response:set_header("Location", "http://www.paracraft.cn/")
+response:status(301):send_headers();
+```
