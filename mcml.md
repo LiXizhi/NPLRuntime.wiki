@@ -172,6 +172,15 @@ So consider using a separate code behind file if one wants to expose values to e
 
 There is a predefined variable called `Page`, which is accessible to the page's sandbox's environment. 
 
+#### Two-Way Databinding
+Many HTML developers have a `jquery` mindset, where they like to manipulate the DOM(Document Object Model or XML node) directly, which is **NOT** supported in mcml. Instead, one should have a `databinding mindset` like in `angularjs`. In MCML v1, `DOM != Controls`. DOM is only a static template for creating controls in a page. Controls can never modify static template unless you write explicit code, which is really rare (I never do it). 
+
+Most mcml tags only support one-way data binding from static DOM template to controls only at the time when controls are created (i.e. Page Refresh, see below). To read value back from controls, one must either listen to `onchange` event of individual control or manually call `Page:GetValue(name)` for a collection of controls in a callback function, such as when user pressed `OK` button. 
+
+Two-way data-binding is useful but hard to implement in any system. Some HTML framework like `angularjs` does it by using a timer to periodically check watched data model and hook into every control's `onchange` event. One can simulate it manually in mcml. In mcml v2, DOM is almost equal to controls, hence it is relatively easy to implement two-way data binding in v2 than in v1. 
+
+> Automatic two-way data-binding is not natively supported in both v1 and v2. But we are planning to support it in the near future. 
+
 #### Page Refresh
 For dynamic pages, it is very common to change some variable in NPL script and refresh the page to reflect the changes. 
 
