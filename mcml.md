@@ -181,10 +181,11 @@ Two-way data-binding is useful but hard to implement in any system. Some HTML fr
 
 > Automatic two-way data-binding is not natively supported in both v1 and v2. But we are planning to support it in the near future. The following example shows how to do manual two-way binding in mcml.
 
-```html
+```lua
 <pe:mcml>
+<p>Two-way databinding Example in mcml:</p>
 <script type="text/npl" refresh="false"><![CDATA[
--- data is generated according to this data source object, ds is global in page scope so that it is shared between page refresh
+-- nodes are generated according to this data source object, ds is global in page scope so that it is shared between page refresh
 ds = {
     block1 = nil,
     block2 = nil,
@@ -225,28 +226,28 @@ end
 
 -- apply data source to dom
 function ApplyData()
-    Page("#block1").ClearAllChildren();
-    Page("#block2").ClearAllChildren();
+    Page("#block1"):ClearAllChildren();
+    Page("#block2"):ClearAllChildren();
 
     if(ds.block1) then
         local parentNode = Page("#block1");
         for i, data in pairs(ds.block1) do
-            local node = System.mcml.new(nil, {name="span", attr={style="margin:5px"}, data.key });
-            parentNode.AddChild(node);
-            local node = System.mcml.new(nil, {name="input", attr={type="checkbox", name=data.key, checked = data.value and "true"} });
-            parentNode.AddChild(node);
+            local node = Page("<span />", {attr={style="margin:5px"}, data.key });
+            parentNode:AddChild(node);
+            local node = Page("<input />", {attr={type="checkbox", name=data.key, checked = data.value and "true"} });
+            parentNode:AddChild(node);
         end
-        local node = System.mcml.new(nil, {name="input", attr={type="button", value="FillBlock2", onclick = "asyncFillBlock2"} });
-        parentNode.AddChild(node);
+        local node = Page("<input />", {attr={type="button", value="FillBlock2", onclick = "asyncFillBlock2"} });
+        parentNode:AddChild(node);
     end
 
     if(ds.block2) then
         local parentNode = Page("#block2");
         for i, data in pairs(ds.block2) do
-            local node = System.mcml.new(nil, {name="span", attr={style="margin:5px"}, data.key });
-            parentNode.AddChild(node);
-            local node = System.mcml.new(nil, {name="input", attr={type="text", EmptyText="enter text", name=data.key, value=data.value, style="width:80px;"} });
-            parentNode.AddChild(node);
+            local node = Page("<span />", {attr={style="margin:5px"}, data.key });
+            parentNode:AddChild(node);
+            local node = Page("<input />",  {attr={type="text", EmptyText="enter text", name=data.key, value=data.value, style="width:80px;"} });
+            parentNode:AddChild(node);
         end
     end
 
@@ -262,7 +263,7 @@ function PullData()
     end
     if(ds.block2) then
         for i, data in pairs(ds.block2) do
-            data.value = Page("#"..data.key).GetUIValue(); -- just another way of Page:GetValue()
+            data.value = Page("#"..data.key):value(); -- just another way of Page:GetValue()
         end
     end
 end
@@ -275,7 +276,6 @@ function OnClickSubmit()
 end
 ]]></script>
 <div>
-    Two-way databinding Example in mcml:<br />
     <input type="button" value="FillBlock1" onclick="asyncFillBlock1()"/><br />
     block1: <div name="block1"></div>
     block2: <div name="block2"></div>
@@ -286,7 +286,7 @@ end
 
 In above example, When user clicks `FillBlock1` button, some random data is filled in `ds.block1`, each data is displayed as checkbox, and the user can check any number of them and click the `FillBlock2` button. This time we will fill `ds.block2` with same number of checked items in `ds.block1`, and each item is displayed as a text input box. When user clicks `Submit` button, the current `ds` is displayed in a message box with user filled data. 
 
-We call `ApplyData` whenever `ds` is modified externally, and we call `PullData` in the first line of each callback function so that our `ds` data is always up to date with mcml controls. The above example is called manual two-way binding because we have to call `ApplyData` and `PullData` manually. One can also use a timer and hook to every onchange event of controls to automatically invoke `ApplyData` and `PullData`, so that we do not have to write them everywhere in our callback functions. 
+We call `ApplyData` to rebuild all related DOM whenever `ds` is modified externally, and we call `PullData` in the first line of each callback function so that our `ds` data is always up to date with mcml controls. The above example is called manual two-way binding because we have to call `ApplyData` and `PullData` manually. One can also use a timer and hook to every onchange event of controls to automatically invoke `ApplyData` and `PullData`, so that we do not have to write them everywhere in our callback functions. 
 
 #### Page Refresh
 For dynamic pages, it is very common to change some variable in NPL script and refresh the page to reflect the changes. 
