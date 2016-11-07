@@ -288,6 +288,8 @@ In above example, When user clicks `FillBlock1` button, some random data is fill
 
 We call `ApplyData` to rebuild all related DOM whenever `ds` is modified externally, and we call `PullData` in the first line of each callback function so that our `ds` data is always up to date with mcml controls. The above example is called manual two-way binding because we have to call `ApplyData` and `PullData` manually. One can also use a timer and hook to every onchange event of controls to automatically invoke `ApplyData` and `PullData`, so that we do not have to write them everywhere in our callback functions. 
 
+> There is an old two-way data binding code called [BindingContext](https://github.com/NPLPackages/main/blob/master/script/ide/DataBinding.lua), which is only used in `<form>` tag in mcml, it may cause some strange behaviors when you are manipulating DOM. 
+
 #### Page Refresh
 For dynamic pages, it is very common to change some variable in NPL script and refresh the page to reflect the changes. 
 
