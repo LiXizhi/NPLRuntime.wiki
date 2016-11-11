@@ -20,10 +20,20 @@ Creating a button with a texture background and text. The root element is a cont
 Please place a png texture `Texture/alphadot.png` at the working directory. 
 
 ```lua
-local _this = ParaUI.CreateUIObject("button", "MyBtn", "_lt", 10, 10, 64, 22);
-_this.text= "text"
-_this.background = "Texture/alphadot.png";
-_this:AttachToRoot();
+NPL.load("(gl)script/ide/System/System.lua");
+
+local clickCount = 1;
+local function CreateUI()
+   local _this = ParaUI.CreateUIObject("button", "MyBtn", "_lt", 10, 10, 64, 22);
+   _this.text= "text";
+   _this.background = "Texture/alphadot.png";
+   _this:SetScript("onclick", function(obj) 
+      obj.text = "clicked "..clickCount;
+      clickCount = clickCount + 1;
+   end)
+   _this:AttachToRoot();
+end
+CreateUI();
 ```
 
 ## container
