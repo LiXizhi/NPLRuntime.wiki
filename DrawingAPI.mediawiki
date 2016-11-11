@@ -3,15 +3,46 @@ There are two low-level ways to draw 2d graphical objects.
 - One is via creating ParaUIObject controls (like buttons, containers, editbox). These controls are managed in C++ and created in NPL scripts. 
 - The other is creating owner draw ParaUIObject, and do all the drawings with Painting API in NPL scripts, such as draw rect, lines, text, etc. 
 
-Moreover, there a number of high-level graphical libraries written in NPL which allows you to create 2D user interface more easily. 
+Moreover, there is a number of high-level graphical libraries written in NPL which allows you to create 2D user interface more easily. 
 - IDE controls is NPL wrapper of the low-level C++ API. It provides more versatile controls than the raw ParaUIObjects.
    - One old implementation is based on ParaUIObject controls.
    - One new implementation is based on Painting API,  in `System.Window.UIElement` namespace. 
-- MCML/NPL is a HTML/JS like mark up language to create user interface. 
+- [MCML/NPL](mcml) is a HTML/JS like mark up language to create user interface. 
    - One old implementation is based on ParaUIObject controls.
    - One new implementation is based on Painting API,  in `System.Window.mcml` namespace. 
 
-This article is only about low-level drawing API in C++ side, which are exposed to NPL. 
+> This article is only about low-level drawing API in C++ side, which are exposed to NPL. However, one should always use [MCML](mcml) or [Windows.UIElement](System.Window) instead of following raw API. 
+
+## button
+Creating a button with a texture background and text. The root element is a container see next section.
+
+```lua
+local _this = ParaUI.CreateUIObject("button", "MyBtn", "_lt", 10, 10, 64, 22);
+_this.text= "text"
+_this.background = "Texture/alphadot.png";
+_this:AttachToRoot();
+```
+
+## container
+Create a container and a child button inside it. 
+
+```lua
+	local _parent, _this;
+	_this = ParaUI.CreateUIObject("container", "MyContainer", "_lt", 10, 110, 200, 64);
+	_this:AttachToRoot();
+	_this.background = "Texture/alphadot.png";
+	_parent = _this;
+
+	-- create a child
+	_this = ParaUI.CreateUIObject("button", "b", "_rt", -10-32, 10, 32, 22);
+	_this.text= "X"
+	_this.background = "";
+	_parent:AddChild(_this);
+```
+
+## text and editbox
+```lua
+```
 
 ## System Fonts
 In ParaEngine/NPL, we support loading fonts from `*.ttf` files.
@@ -26,3 +57,4 @@ It is a pair of function calls, the first is name, the second is value.
 We recommend doing it in `script/config.lua`, it is loaded before any UI control is created. Please see that file for details.
 
 Please note, for each font with different size, weight, and name, we will create a different internal temporary image file for rendering. So it is recommended to use just a few fonts in your application. 
+
