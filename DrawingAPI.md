@@ -1,9 +1,11 @@
-# Drawing With 2D API
+## Drawing With 2D API
 There are two low-level ways to draw 2d graphical objects. 
+
 - One is via creating ParaUIObject controls (like buttons, containers, editbox). These controls are managed in C++ and created in NPL scripts. 
 - The other is creating owner draw ParaUIObject, and do all the drawings with Painting API in NPL scripts, such as draw rect, lines, text, etc. 
 
 Moreover, there is a number of high-level graphical libraries written in NPL which allows you to create 2D user interface more easily. 
+
 - IDE controls is NPL wrapper of the low-level C++ API. It provides more versatile controls than the raw ParaUIObjects.
    - One old implementation is based on ParaUIObject controls.
    - One new implementation is based on Painting API,  in `System.Window.UIElement` namespace. 
@@ -15,6 +17,7 @@ Moreover, there is a number of high-level graphical libraries written in NPL whi
 
 ## button
 Creating a button with a texture background and text. The root element is a container see next section.
+Please place a png texture `Texture/alphadot.png` at the working directory. 
 
 ```lua
 local _this = ParaUI.CreateUIObject("button", "MyBtn", "_lt", 10, 10, 64, 22);
@@ -53,6 +56,7 @@ Suppose you have a font file at `fonts/ParaEngineThaiFont.ttf`, you can map defa
 Config.AppendTextValue("GUI_font_mapping","System");	
 Config.AppendTextValue("GUI_font_mapping","ParaEngineThaiFont");
 ```
+
 It is a pair of function calls, the first is name, the second is value. 
 We recommend doing it in `script/config.lua`, it is loaded before any UI control is created. Please see that file for details.
 
