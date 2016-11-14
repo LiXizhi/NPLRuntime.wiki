@@ -191,3 +191,14 @@ So strictly speaking, one needs to call `item:TryCreate` to create an item in Pa
 
 However, for very simple block based items, we offer other easier ways like command [`/setblock`](https://github.com/LiXizhi/ParaCraft/wiki/cmd_setblock) or `BlockEngine:SetBlock(x,y,z,block_id, block_data, flag, entity_data)`. 
 
+### Change Default Player Appearance
+One can change the main player appearance after world is loaded using the `Entity:SetMainAssetPath` function or `/avatar` command. 
+
+Another way is to change the `block_types.xml` of the corresponding item's model configuration, like below. 
+```xml
+<block id="30002" name="player" text="主角" searchkey="" tooltip="" item_class="ItemNPC" icon="Texture/blocks/items/skull_steve.png" hp="100" respawn_time="300000">
+    <model assetfile="character/CC/01char/char_male.x" skin="Texture/blocks/human/boy_blue_shirt01.png" ></model>
+  </block>
+```
+One can do this via `filters` when your application starts.
+
