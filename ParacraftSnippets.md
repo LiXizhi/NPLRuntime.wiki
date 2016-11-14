@@ -200,5 +200,5 @@ Another way is to change the `block_types.xml` of the corresponding item's model
     <model assetfile="character/CC/01char/char_male.x" skin="Texture/blocks/human/boy_blue_shirt01.png" ></model>
   </block>
 ```
-One can do this via `filters` when your application starts.
+One can do this via `filters` when your application starts. Both `x` and `fbx` files are supported for assetfile.
 
