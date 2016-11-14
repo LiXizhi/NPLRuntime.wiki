@@ -151,7 +151,9 @@ Because Table database is schema-less.  It requires some caution of the programm
 
 ### Auto Key Index
 By default, when you are inserting records into the database, it will have only one internal unique key called `_id`.
-All subsequent query commands such as `findOne` or `find` or `insertOne`, `deleteOne`, `updateOne` command with query fields, such as `name` will automatically add a new index key with corresponding name such as `name`, and rebuild the index table for all existing records. Please note, all indices are NOT-constraint to be unique, it is up to the caller to ensure index usage. Different records with the same key value are all stored in the index table. One can also force not-to-use index when querying by using array items rather than key,value pairs in the query parameter, see below. 
+All subsequent query commands such as `findOne` or `find` or `insertOne`, `deleteOne`, `updateOne` command with query fields, such as `name` will automatically add a new index key with corresponding name such as `name`, and rebuild the index table for all existing records. Please note, all indices are NOT-constraint to be unique, it is up to the caller to ensure index usage. Different records with the same key value are all stored in the index table. 
+
+> One can also force not-to-use index when querying by using array items rather than key,value pairs in the query parameter, see below. 
 
 ```lua
 	NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
@@ -180,6 +182,11 @@ All subsequent query commands such as `findOne` or `find` or `insertOne`, `delet
 	-- this is usually a good way to force uniqueness on key or compound keys 
 	-- so the following will update existing record rather than inserting a new one
 	db.User:insertOne({name="LXZ"}, {name="LXZ", password="1", email="lixizhi@yeah.net"}, function(err, data)  echo(data) 	end)
+```
+
+All query fields in `findOne`, `updateOne`, etc can contain array items, which performs additional filter checks without automatically create index, like below. `name` is an indexed key, where as `password` and `email` are not, so they need be specified as array items in the query parameter. 
+
+```lua
 	-- array fields such as {"password", "1"} are additional checks, but does not use index. 
 	db.User:findOne({name="LXZ", {"password", "1"}, {"email", "lixizhi@yeah.net"}}, function(err, user) echo(user);	end)
 ```
