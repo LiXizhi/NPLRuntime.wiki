@@ -382,6 +382,12 @@ if(ctl) then
    ctl:SetFocus();
 end
 ```
+For input buttons, one can also use. 
+```
+<input type="button" autofocus="true"  ... />
+```
+
+But there can only be one such control in a window. If there are multiple ones, the last one get focus. 
 
 ### Conclusion
 MCML v2 implementation is not very complete yet.  You are welcome to contribute your own tags or controls to our main package. 
