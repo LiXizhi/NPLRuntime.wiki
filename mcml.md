@@ -396,7 +396,9 @@ But there can only be one such control in a window. If there are multiple ones, 
     ... many other div here...
     <!-- This should be the last in the page -->
     <script type="text/npl" refresh="true">
-        Page("#myAutoFocusEditBox"):GetControl():Focus();
+        local ctl = Page("#myAutoFocusEditBox"):GetControl()
+        ctl:Focus();
+        ctl:SetCaretPosition(-1);
     </script>
 </pe:mcml>
 ```
