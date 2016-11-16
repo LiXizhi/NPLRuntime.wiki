@@ -374,6 +374,15 @@ The syntax is like this:
 
 Please note, in css file or `<style>` tag, `#` can also be `;` when specifying a sub region.
 
+### Setting Key Focus
+For mcml v1, one can set key focus by 
+```lua
+local ctl = Page:FindControl(name);
+if(ctl) then
+   ctl:SetFocus();
+end
+```
+
 ### Conclusion
 MCML v2 implementation is not very complete yet.  You are welcome to contribute your own tags or controls to our main package. 
 
