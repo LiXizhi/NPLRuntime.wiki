@@ -379,7 +379,7 @@ For mcml v1, one can set key focus by following code. It only works for text box
 ```lua
 local ctl = Page:FindControl(name);
 if(ctl) then
-   ctl:SetFocus();
+   ctl:Focus();
 end
 ```
 For input text box, one can also use. 
@@ -387,7 +387,19 @@ For input text box, one can also use.
 <input type="text" autofocus="true"  ... />
 ```
 
-But there can only be one such control in a window. If there are multiple ones, the last one get focus. 
+But there can only be one such control in a window. If there are multiple ones, the last one get focus. For example
+```xml
+<pe:mcml>
+    <div>
+        Text: <input type="text" name="myAutoFocusEditBox" />
+    </div>
+    ... many other div here...
+    <!-- This should be the last in the page -->
+    <script type="text/npl" refresh="true">
+        Page("#myAutoFocusEditBox"):GetControl():Focus();
+    </script>
+</pe:mcml>
+```
 
 ### Conclusion
 MCML v2 implementation is not very complete yet.  You are welcome to contribute your own tags or controls to our main package. 
