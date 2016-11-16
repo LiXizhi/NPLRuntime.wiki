@@ -375,16 +375,16 @@ The syntax is like this:
 Please note, in css file or `<style>` tag, `#` can also be `;` when specifying a sub region.
 
 ### Setting Key Focus
-For mcml v1, one can set key focus by 
+For mcml v1, one can set key focus by following code. It only works for text box.  
 ```lua
 local ctl = Page:FindControl(name);
 if(ctl) then
    ctl:SetFocus();
 end
 ```
-For input buttons, one can also use. 
+For input text box, one can also use. 
 ```
-<input type="button" autofocus="true"  ... />
+<input type="text" autofocus="true"  ... />
 ```
 
 But there can only be one such control in a window. If there are multiple ones, the last one get focus. 
