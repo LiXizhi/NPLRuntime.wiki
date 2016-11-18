@@ -5,7 +5,7 @@ NPL Web Server
 ## Why Write Web Servers in NPL?
 NPL Runtime provides a build-in framework for writing web server applications in a way similar to [PHP](http://php.net/). 
 
-NPL Web Server is fast and very easy to deploy on all platforms (not external dependencies even for databases). You may have a very sophisticated 3d client application, which may also be servers and/or web servers, such as [Paracraft](http://www.paracraft.cn). 
+NPL Web Server is fast and very easy to deploy on all platforms (no external dependencies even for databases). You may have a very sophisticated 3d client application, which may also be servers and/or web servers, such as [Paracraft](http://www.paracraft.cn). 
 
 We believe, every software either running on central server farm or endpoints like home or mobile devices should be able to provide services via TCP connection and/or HTTP (web server). In many of our applications, a single software acts both as client and server. None of the existing programming language provides an easy way or architecture for sharing client and server side code or variables in a lock-free fashion due to multi-threaded (multi-process) nature of those web frameworks. Moreover, a server application is usually hard to deploy and config, making it difficult to install on home computers or mobile devices. 
 
