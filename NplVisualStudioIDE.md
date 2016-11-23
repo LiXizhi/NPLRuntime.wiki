@@ -57,7 +57,7 @@ NPL is a weakly-typed dynamic language, it is hard to have intellisense, such as
 
 Most NPL packages contains a visual studio project file and a `./Documentation` folder. You can add the NPL package's project file to your own solution in order to get intellisense features for all important functions in that NPL package. 
 
-For example, add `.\npl_packages\main\NPLPackageMain.vcxproj` to your `MyApp.sln`. You will notice there is a `.\npl_packages\main\Documentation` folder, which contains several XML files. 
+For example, add `.\npl_packages\main\NPLPackageMain.csproj` to your `MyApp.sln`. You will notice there is a `.\npl_packages\main\Documentation` folder, which contains several XML files. 
 
 
 ### Code Snippet
@@ -67,7 +67,7 @@ Code Snippet is another language neutral feature provided by visual studio. Righ
 
 ### Goto File
 You can add all scripts to solution file, and use `Ctrl + ,` to open a given file. 
-One can also click `goto definition ...'  on NPL files that contains `NPL.load(...)` to open a file even if the file is not in your solution. 
+One can also click `goto definition ...`  on NPL files that contains `NPL.load(...)` to open a file even if the file is not in your solution. 
 
 In the top toolbar of `solution explorer` of visual studio, one can click `Show All Files` icon to reveal all files relative to your project's directory, even these files are not added to your solution. This is kind of useful when browsing source code in third-party NPL packages that your project depends on. 
 
