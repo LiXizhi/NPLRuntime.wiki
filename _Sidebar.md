@@ -13,6 +13,7 @@
   * [[NPL Code Wiki|NPLCodeWiki]]
   * [[Debugging And Logs|DebugAndLog]]
   * [[Visual Studio IDE|NplVisualStudioIDE]]
+  * [[Embedding NPLRuntime|EmbeddingNPLRuntime]]
 * [[Basic Concepts|BasicConcept]]
   * [[bootstrapper]]
   * [[NPLCommandLine]]
