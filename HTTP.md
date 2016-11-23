@@ -5,13 +5,15 @@ http url request: [script/ide/System/os/GetUrl.lua](https://github.com/NPLPackag
 ```lua
 NPL.load("(gl)script/ide/System/os/GetUrl.lua");
 ```
-- down file or making standard request
+- download file or making standard request
+
 ```lua
 System.os.GetUrl("https://github.com/LiXizhi/HourOfCode/archive/master.zip", echo);`
 ```
 - get headers only with "-I" option. 
-```
-luaSystem.os.GetUrl("https://github.com/LiXizhi/HourOfCode/archive/master.zip", function(err, msg, data)  echo(msg) end, "-I");
+
+```lua
+System.os.GetUrl("https://github.com/LiXizhi/HourOfCode/archive/master.zip", function(err, msg, data)  echo(msg) end, "-I");
 ```
 - send form KV pairs with http post
 ```lua
