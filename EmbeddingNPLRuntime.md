@@ -20,5 +20,5 @@ INT WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR lpCmdLine, INT)
 }
 ```
 
-To build the application, you must download NPLRuntime source code (for header files) and set CMAKE directory properly. 
+To build the application, you must download NPLRuntime source code (for header files) and set CMAKE include directory properly. 
 - Download the sample at [[https://github.com/LiXizhi/ParaCraftSDK/blob/master/samples/MyAppExe]]
