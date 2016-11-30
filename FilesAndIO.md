@@ -347,3 +347,31 @@ function TestNPL.Compress()
 	end
 end
 ```
+
+### Running Shell Commands
+- source: [script/ide/System/os/run.lua](https://github.com/NPLPackages/main/tree/master/script/ide/System/os/run.lua)
+
+To run external command lines via windows batch or linux bash shell in either `synchronous` or `asynchronous` mode. 
+
+```lua
+NPL.load("(gl)script/ide/System/os/run.lua");
+if(System.os.GetPlatform()=="win32") then
+	-- any lines of windows batch commands
+	echo(System.os("dir *.exe \n svn info"));
+	-- this will popup confirmation window, so there is no way to get its result. 
+	System.os.runAsAdmin('reg add "HKCR\\paracraft" /ve /d "URL:paracraft" /f');
+else
+	-- any lines of linux bash shell commands
+	echo(System.os.run("ls -al | grep total\ngit | grep commit"));
+end
+-- async run command in worker thread
+for i=1, 10 do
+	System.os.runAsync("echo hello", function(err, result)   echo(result)  end);
+end
+echo("waiting run async reply ...")
+```
+> please note:
+- windows and linux have different default shell program. One may need to use `System.os.GetPlatform()=="win32"` to target code to a given platform.
+- We can write very long multi-line commands. Internally a temporary shell script file is created and executed with IO redirection. 
+- Sometimes, we may prefer async API to prevent stalling the calling thread, such as NPL web server invoking some backend programs for image processing. The async API pushes a message to a processor queue and returns immediately, one can use one or more NPL threads to process any number of queued shell commands. For more details, please see doc in `System.os.runAsync` source file.
+- You need to have permissions to run these scripts. Under window 10 or above, we provide `System.os.runAdmin` to automatically popup confirmation dialog to run as administrator. Under linux, there is nothing we can do, you must give execute permission to `./temp` folder. This is the case for `selinux` core. 
