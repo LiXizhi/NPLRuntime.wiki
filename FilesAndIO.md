@@ -310,3 +310,40 @@ function test_MemoryFile()
 end
 
 ```
+
+### Compress and Decompress with Zlib and Gzip 
+
+- Files: [script/test/TestNPL.lua](https://github.com/NPLPackages/main/tree/master/script/test/TestNPL.lua)
+
+```lua
+-- compress/decompress test
+function TestNPL.Compress()
+	-- using gzip
+	local content = "abc";
+	local dataIO = {content=content, method="gzip"};
+	if(NPL.Compress(dataIO)) then
+		echo(dataIO);
+		if(dataIO.result) then
+			dataIO.content = dataIO.result; dataIO.result = nil;
+			if(NPL.Decompress(dataIO)) then
+				echo(dataIO);
+				assert(dataIO.result == content);
+			end
+		end
+	end
+
+	-- using zlib and deflate
+	local content = "abc";
+	local dataIO = {content=content, method="zlib", windowBits=-15, level=3};
+	if(NPL.Compress(dataIO)) then
+		echo(dataIO);
+		if(dataIO.result) then
+			dataIO.content = dataIO.result; dataIO.result = nil;
+			if(NPL.Decompress(dataIO)) then
+				echo(dataIO);
+				assert(dataIO.result == content);
+			end
+		end
+	end
+end
+```
