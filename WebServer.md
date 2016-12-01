@@ -9,7 +9,7 @@ NPL Runtime provides a build-in self-contained framework for writing web server 
 ### Turning Async Code Into Synchronous Ones
 Many tasks on the server side has asynchronous API like database operations, remote procedure call, background tasks, timers, etc. Asynchronous API frees the processing thread from io-bound or long running task. Using asynchronous API (like those in `NodeJs`) makes web server fast, but difficult to write, as there are too many function callbacks that breaks the otherwise sequential and flat programming code. 
 
-In NPL page file, any asynchronous API can be used as synchronous ones via `resume/yield`, so that constructing a web page is like writing a document sequentially like in `PHP`. Under the hood, it is still asynchronous API and the same worker thread can process thousands of requests per second even some of them takes a long time to finish. Please see [[NPLServerPage]] for details. Following is a quick example show the idea.
+In NPL page file, any asynchronous API can be used as synchronous ones via `resume/yield`, so that constructing a web page is like writing a document sequentially like in `PHP`. Under the hood, it is still asynchronous API and the same worker thread can process thousands of requests per second even some of them takes a long time to finish. Following is a quick example show the idea.
 
 ```lua
 <?
@@ -26,6 +26,8 @@ mytimer:Change(1000, nil)
 yield();
 assert(value == "Set");
 ```
+
+Please note, `resume/yield` is NOT the ones as in multithreaded programming where locks and signals are involved. It is a special `coroutine` internally; the code is completely lock-free and the thread is `NOT` waiting but processing other URL requests. Please see [[NPLServerPage]] for details. 
 
 ### Self-Contained Client/Server Solution
 
