@@ -2,8 +2,32 @@ NPL Web Server
 --------------------
 > Click [here](TutorialWebSite) for step-by-step tutorial to build a NPL web site.
 
+NPL Runtime provides a build-in self-contained framework for writing web server applications in a way similar to [PHP](http://php.net/), yet with asynchronous API like [NodeJs](https://nodejs.org/). 
+
 ## Why Write Web Servers in NPL?
-NPL Runtime provides a build-in framework for writing web server applications in a way similar to [PHP](http://php.net/). 
+
+### Turning Async Code Into Synchronous Ones
+Many tasks on the server side has asynchronous API like database operations, remote procedure call, background tasks, timers, etc. Asynchronous API frees the processing thread from io-bound or long running task. Using asynchronous API (like those in `NodeJs`) makes web server fast, but difficult to write, as there are too many function callbacks that breaks the otherwise sequential and flat programming code. 
+
+In NPL page file, any asynchronous API can be used as synchronous ones via `resume/yield`, so that constructing a web page is like writing a document sequentially like in `PHP`. Under the hood, it is still asynchronous API and the same worker thread can process thousands of requests per second even some of them takes a long time to finish. Please see [[NPLServerPage]] for details. Following is a quick example show the idea.
+
+```lua
+<?
+local value = "Not Set"
+-- any async function with callback
+local mytimer = commonlib.Timer:new({callbackFunc = function(timer)
+   value = "Set";
+   resume();
+end})
+-- start the timer after 1000 milliseconds
+mytimer:Change(1000, nil)
+
+-- async wait when job is done
+yield();
+assert(value == "Set");
+```
+
+### Self-Contained Client/Server Solution
 
 NPL Web Server is fast and very easy to deploy on all platforms (no external dependencies even for databases). You may have a very sophisticated 3d client application, which may also be servers and/or web servers, such as [Paracraft](http://www.paracraft.cn). 
 
