@@ -284,6 +284,13 @@ function test_excel_doc_reader()
 end
 ```
 
+### Delete Files
+
+See [ParaIO Reference](https://codedocs.xyz/LiXizhi/NPLRuntime/classParaScripting_1_1ParaIO.html) for more functions
+
+```lua
+ParaIO.DeleteFile("temp/*.*");
+```
 
 ### In-Memory File And Binary Buffer
 To write binary data to string, we can use the file API with a special filename called `<memory>`, see below
