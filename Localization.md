@@ -8,8 +8,6 @@ There are some helper class for you to implement localization. For best practice
   - [Translation](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/Common/Translation.lua)
   - [TranslationGetText](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/Common/TranslationGetText.lua)
 
-> Always use `format(L"Some text %d times", times)` instead of `L"Some text "..times..L" times"`, for better translation because different language have different syntax. 
-
 ### Overview
 UTF8 encoding should be used where ever possible in your source code or mcml files. Everything returned from NPL is also UTF8 encoded, except for native file path. 
 
@@ -20,6 +18,17 @@ Follow following steps:
 - Re-Run `Poedit` to scan for all source files and update the localization database file.
 - Inform your translator to translate the `*.po` files into multiple languages and generate `*.mo` files. Or you may just use google translate or other services.
 - Iterate above three steps when you insert new text in your source code. 
+
+> Always use 
+```
+local text = format(L"Some text %d times", times)
+``` 
+instead of 
+```
+local text = L"Some text "..times..L" times"
+```
+for better translation because different language have different syntax. 
+
 
 ### Localization GetText Tools
 To store your language strings, you can use plain table in script or use a third-party tool like Poedit. We have created `Poedit` plugin to support NPL code, download the [NPLgettext](https://github.com/LiXizhi/NPLgettext) tool here. 
