@@ -3,6 +3,24 @@
 http url request: [script/ide/System/os/GetUrl.lua](https://github.com/NPLPackages/main/tree/master/script/ide/System/os/GetUrl.lua)
 
 ```lua
+-- return the content of a given url. 
+-- e.g.  echo(NPL.GetURL("www.paraengine.com"))
+-- @param url: url string or a options table of {url=string, postfields=string, form={key=value}, headers={key=value, "line strings"}, json=bool, qs={}}
+-- if .json is true, code will be decoded as json.
+-- if .qs is query string table
+-- if .postfields is a binary string to be passed in the request body. If this is present, form parameter will be ignored. 
+-- @param callbackFunc: a function(rcode, msg, data) end, if nil, the function will not return until result is returned(sync call).
+--  `rcode` is http return code, such as 200 for success, which is same as `msg.rcode`
+--  `msg` is the raw HTTP message {header, code=0, rcode=200, data}
+--  `data` contains the translated response data if data format is a known format like json
+--    or it contains the binary response body from server, which is same as `msg.data`
+-- @param option: mostly nil. "-I" for headers only
+-- @return: return nil if callbackFunc is a function. or the string content in sync call. 
+function System.os.GetUrl(url, callbackFunc, option)
+end
+```
+
+```lua
 NPL.load("(gl)script/ide/System/os/GetUrl.lua");
 ```
 - download file or making standard request
