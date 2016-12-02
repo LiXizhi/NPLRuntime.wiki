@@ -26,7 +26,7 @@ local text = format(L"Some text %d times", times)
 ``` 
 instead of 
 ```lua
--- BAG & Wrong Way!!!
+-- BAD & Wrong Way!!!
 local text = L"Some text "..times..L" times"
 ```
 for better translation because different language have different syntax. 
