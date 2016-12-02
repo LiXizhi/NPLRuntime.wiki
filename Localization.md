@@ -20,11 +20,13 @@ Follow following steps:
 - Iterate above three steps when you insert new text in your source code. 
 
 > Always use 
-```
+```lua
+-- Right way
 local text = format(L"Some text %d times", times)
 ``` 
 instead of 
-```
+```lua
+-- BAG & Wrong Way!!!
 local text = L"Some text "..times..L" times"
 ```
 for better translation because different language have different syntax. 
