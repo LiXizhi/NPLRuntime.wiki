@@ -50,6 +50,23 @@ System.os.GetUrl({url = "http://localhost:8099/ajax/console?action=printrequest"
 System.os.GetUrl({url = "http://localhost:8099/ajax/console?action=getparams", json = true, form = {key="value", key2 ={subtable="subvalue"} } }, function(err, msg, data)		echo(data)  end);
 ```
 
+HTTP PUT request:
+```lua
+System.os.GetUrl({
+	method = "PUT",
+	url = "http://localhost:8099/ajax/log?action=log", 
+	form = {filecontent = "binary string here", }
+}, function(err, msg, data)		echo(data)  end);
+```
+
+HTTP DELETE request:
+```lua
+System.os.GetUrl({
+	method = "DELETE",
+	url = "http://localhost:8099/ajax/log?action=log", 
+	form = {filecontent = "binary string here", }
+}, function(err, msg, data)		echo(data)  end);
+```
 On the server side, suppose it is NPL web server, one can get the request body using `request:GetBody()` or `request:getparams()`. The former will only include request body, while the latter contains url parameters as well.
 
 ### Debugging HTTP request
