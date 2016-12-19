@@ -46,7 +46,7 @@ For user manual of using movie blocks, please see the courses in
 ## ParaX File format
 ParaX is binary file format used exclusively in NPL Runtime for animated 3D character asset.  
 ParaX is like a concise version of FBX file (FBX is like BMAX file used by autodesk 3dsmax/maya, ...)
-NPL Runtime also support reading BFX file and load as ParaXModel object in C++, for user guide see [FBX](https://github.com/LiXizhi/ParaCraftSDK/wiki/FBXModel)
+NPL Runtime also support reading FBX file and load as ParaXModel object in C++, for user guide see [FBX](https://github.com/LiXizhi/ParaCraftSDK/wiki/FBXModel)
 
 - BMAX to ParaX converter in C++ (Lacking support for animation data in movie block)： https://github.com/LiXizhi/NPLRuntime/tree/master/Client/trunk/ParaEngineClient/BMaxModel
 - ParaX models: 
