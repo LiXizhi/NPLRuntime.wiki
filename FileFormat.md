@@ -103,9 +103,14 @@ DetailTextureMatrixSize = 64
 NumOfDetailTextures = 0
 ```
 
+## Global Terrain Format
+Global Terrain Format is a LOD triangle tile based terrain engine. The logical tile size is defined by 3d world configuration file, such as 533.333, however, its real dimension is always 512*512 and saved as a `*.raw` file. 
+
 ## Block World File Format
 ParaEngine has a build-in block engine for rendering 3D blocky world. 
-Block world is also tiled. The logical tile size is defined by 3d world configuration file, such as 533.333, however, its real dimension is always 512*512. 
+Block world is also tiled. The logical tile size is defined by 3d world configuration file, such as 533.333, however, its real dimension is always 512*512 and saved as a `*.raw` file. Please note that world region `*.raw` is different from global terrain's `raw` file.
+
+Currently, each block may contain `x,y,z, block_id, block_data[, custom_data]`, currently `custom_data` is not supported in block region `*.raw` file.
 
 See [BlockRegion.cpp](https://github.com/LiXizhi/NPLRuntime/blob/master/Client/trunk/ParaEngineClient/BlockEngine/BlockRegion.h) for details
 
