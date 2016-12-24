@@ -36,7 +36,7 @@ log(format("succeed: test case %d for %s\r\n", 1, "hello"));
 commonlib.echo(NPL.EncodeURLQuery("http://www.paraengine.com", {"name1", "value1", "name2", "中文",}))
 ```
 
-#### UTF8 vs Default Text Encoding
+### UTF8 vs Default Text Encoding
 Encoding is a complex topic. The rule of thumb in NPL is to use utf8 encoding wherever possible, such as in source code, XML/html/page files, UI text, network messages, etc. However, system file path must be encoded in the operating system's default encoding, which may be different from utf8, so we need to use following methods to convert between the default and utf8 encoding for a given text to be used as system file path, such as `ParaIO.open(filename)` requires `filename` to be in default encoding. 
 
 ```lua
