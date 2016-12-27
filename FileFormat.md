@@ -108,9 +108,9 @@ Global Terrain Format is a LOD triangle tile based terrain engine. The logical t
 
 ## Block World File Format
 ParaEngine has a build-in block engine for rendering 3D blocky world. 
-Block world is also tiled. The logical tile size is defined by 3d world configuration file, such as 533.333, however, its real dimension is always 512*512 and saved as a `*.raw` file. Please note that world region `*.raw` is different from global terrain's `raw` file.
+Block world is also tiled. The logical tile size is defined by 3d world configuration file, such as 533.333, however, its real dimension is always `512x512` and saved as a binary block region file in `*.raw` extension. Please note that block world region file `*.raw` is different from global terrain's `*.raw` file. The latter is just height maps. 
 
-Currently, each block may contain `x,y,z, block_id, block_data[, custom_data]`, currently `custom_data` is not supported in block region `*.raw` file.
+Currently, each block may contain `x,y,z, block_id, block_data[, custom_data]`, currently `custom_data` is not supported in block region `*.raw` file. Block region file is encoded (compressed) using `increase-by-integer` algorithm, which will save lots of disk space if blocks are of the same type in the tiled region. 
 
 See [BlockRegion.cpp](https://github.com/LiXizhi/NPLRuntime/blob/master/Client/trunk/ParaEngineClient/BlockEngine/BlockRegion.h) for details
 
