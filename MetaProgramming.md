@@ -1,5 +1,5 @@
 # Meta Programming in NPL
-Meta programming allows you to extend NPL syntax using the NPL language itself. For example, following code are valid in NPL. Here loop, async and circle are extended NPL syntax defined elsewhere.
+Meta programming allows you to extend NPL syntax using the NPL language itself. For example, following code are valid in NPL. 
 ```
 local a=1;
 loop(){  please execute the code 10 times with i
@@ -9,6 +9,7 @@ loop(){  please execute the code 10 times with i
     }
 }
 ```
+Here loop, async are extended NPL syntax defined elsewhere.
 
 The concept is first developed by [LISP programming language](http://lisp-lang.org/) in 1960s. However, despite the power of LISP, its syntax is hard to read for most programmers nowadays. NPL introduces a similar concept called `Function-Expression`, which can be mixed very well with the original NPL syntax.
 
