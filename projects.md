@@ -47,6 +47,22 @@ Kids Movie Creator is a very old shareware released in 2006, allowing kids to cr
 
 This is a sandbox game developed by [taomee.com](www.taomee.com) using NPL and [ParacraftSDK](https://github.com/LiXizhi/ParaCraftSDK/wiki).
 
+## Projects Sponsored
+Our investor will sponsor NPL related projects. If you have an idea, [click here](https://github.com/LiXizhi/ParaCraft/wiki/NPLUnion) to get sponsored. The following is a list of projects being sponsored or open for recruitment. 
+
+- Hot! [Paracraft EarthGIS第一期](https://mart.coding.net/project/5022)
+- [Paracraft BMAX动态模型导出插件](https://mart.coding.net/project/5008)
+- [NPL语言Meta编译器](https://mart.coding.net/project/4684)
+- [NPL CAD图形类库函数完善](https://mart.coding.net/project/4602)
+- Hot! [基于编程的CAD设计1期](https://mart.coding.net/project/4481)
+- [Paracraft 世界上传插件](https://mart.coding.net/project/4480)
+- [NPL 数据库 Replication模块](https://mart.coding.net/project/4276)
+- [云端代码编辑器](https://mart.coding.net/project/3876)
+- [3D模型下载站](https://mart.coding.net/project/3742)
+- [Npl Voxelizer](https://mart.coding.net/project/3741)
+- [NPL 插件管理网站](https://mart.coding.net/project/3586)
+- [ParaEngine/NPL 3D引擎MAC版移植](https://mart.coding.net/project/3389)
+
 Other projects
 ---------------------------
 
