@@ -52,7 +52,8 @@ Our investor will sponsor NPL related projects. If you have an idea, [click here
 
 - :heart: [基于编程的CAD设计1期](https://mart.coding.net/project/4481)
 - [NPL集群管理](https://mart.coding.net/project/5469)
-- :heart: [Paracraft EarthGIS第一期](https://mart.coding.net/project/5022)
+- [Paracraft EarthGIS第一期](https://mart.coding.net/project/5022)
+- :heart: [基于GIT的NPL云存储服务1期 ](https://mart.coding.net/project/5471)
 - [Paracraft BMAX动态模型导出插件](https://mart.coding.net/project/5008)
 - [NPL语言Meta编译器](https://mart.coding.net/project/4684)
 - [NPL CAD图形类库函数完善](https://mart.coding.net/project/4602)
