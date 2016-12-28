@@ -42,6 +42,7 @@
   - [[MouseAndKeyInput]]
   - [[FiltersAndEvents]]
   - [[Localization]]
+  - [[MetaProgramming]]
 * [[User Interface|UIOverview]]
   - [[Drawing API|DrawingAPI]]
   - [[System.Window]]
