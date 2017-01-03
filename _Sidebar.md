@@ -65,3 +65,4 @@
   * [[References]]
   * [[NPL Performance|NPLPerformance]]
   * [[ParacraftSnippets]]
+* [Join Us](https://github.com/LiXizhi/ParaCraft/wiki/JoinUs)
