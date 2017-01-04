@@ -113,6 +113,10 @@ following are exposed via meta class:
 
 see [script/apps/WebServer/npl_page_env.lua](https://github.com/NPLPackages/main/tree/master/script/apps/WebServer/npl_page_env.lua) for detailed documentation.
 
+## Request/Response Object
+- [request object](https://github.com/NPLPackages/main/tree/master/script/apps/WebServer/npl_request.lua): current request object: headers and cookies 
+- [response object](https://github.com/NPLPackages/main/tree/master/script/apps/WebServer/npl_response.lua): current response object: send headers or set cookies, etc.
+
 ## Memory Cache and Global Objects
 NPL web server has a built-in simple local memory cache utility. One can use it to store objects that is shared by all requests on the main thread. In future it may be configured to run on a separate server like `memcached`.
 
