@@ -24,7 +24,7 @@ end
 ```
 
 By the time, you call the function on the imported table, you need to `NPL.load` its implementation before hand. As you see, most common class is already buddled in common include files, such as `NPL.load("(gl)script/ide/commonlib.lua");`, this include the implementation of `commonlib.gettable` as well. If you are interested, you can read its source code. 
-So if yo have loaded that file before, such as in your `bootstrapper` file, you do not have to load it in every other files. But you need to call `commonlib.gettable` on the beginning of every file using the given library, for better performance.
+So if you have loaded that file before, such as in your `bootstrapper` file, you do not need to load it in every other files. But you need to call `commonlib.gettable` on the beginning of every file using the given library, for better performance.
 
 > It is good practice to only `NPL.load` non-frequently used files shortly before they are used. So that, your application can boot up faster, and use less memory. 
 
@@ -36,11 +36,11 @@ For singleton class, which contains only static functions. It is sufficient to u
 local MyClass = commonlib.gettable("MyApp.MyClass");
 
 function MyClass.Method1()
-   local list = LinkedList:new();
+
 end
 
 function MyClass.Method2()
-   local list = LinkedList:new();
+
 end
 ```
 
@@ -91,7 +91,7 @@ function MyClassDerived:ctor()
 end
 
 function MyClassDerived:init(param1)
-   MyClassDerived._super(self, param1);
+   MyClassDerived._super.init(self, param1);
    return self; 
 end
 ```
