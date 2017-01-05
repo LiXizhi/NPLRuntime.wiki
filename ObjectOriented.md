@@ -44,9 +44,11 @@ function MyClass.Method2()
 end
 ```
 
-## Defining a real class
+## Defining an ordinary class
 For class, which you want to create instances from, you need to use the `commonlib.inherit` function. 
+For implementation of `commonlib.inherit`, please see [script/ide/oo.lua](https://github.com/NPLPackages/main/blob/master/script/ide/oo.lua).
 
+The following will define a `MyClass` class with `new` method. 
 ```lua
 local MyClass = commonlib.inherit(nil, commonlib.gettable("MyApp.MyClass"));
 
@@ -70,7 +72,29 @@ function MyClass:GetParam()
    return self.map.param1;
 end
 ```
-For implementation of `commonlib.inherit`, please see `script/ide/oo.lua`.
+
+To create a new instance of it
+```lua
+local MyClass = commonlib.gettable("MyApp.MyClass");
+
+local c1 = MyClass:new():init("param1");
+local c2 = MyClass:new():init("param1");
+```
+
+You can define a derived class like below
+```lua
+local MyClassDerived = commonlib.inherit(commonlib.gettable("MyApp.MyClass"), commonlib.gettable("MyApp.MyClassDerived"));
+
+-- this is the constructor function.
+function MyClassDerived:ctor()
+   -- parent class's ctor() have been automatically called
+end
+
+function MyClassDerived:init(param1)
+   MyClassDerived._super(self, param1);
+   return self; 
+end
+```
 
 ## Advanced `ToolBase` class
 If you want a powerful class with `event/signal/auto property`, and `dynamic reflections`, you can derive your class from `ToolBase` class.
