@@ -22,13 +22,47 @@ NPL.loadstring("-- source code here", "filename_here")
 ```
 
 ## Function-Expression User Guide
-TODO for popeye:
 
 ### `def` expression
 
+    def(<name>, <params>){
+        --mode:<mode>
+        statements
+    }
+
++ \<name\>:name of new structure to be defined, name could not be null
++ \<params\>:parameters to be passed to defined structure
+          multiple parameters should be seperated by comma
+          unknown number parameters, using ...
++ \<mode\>:mode is set at the first line of comment inside block. Mode    
+           could be strict, line and token. When different mode is set,    
+           different parsing strategy is used in defined function expression.   
+           If nothing specified, strict mode is used.
++ \<statements\>: statements here are template code, which would be applied    
+                  to final code without any change. However, one exception is
+                  +{} structure. Code inside +{} would be executed during compiling.    
+                  And some default functions are provided to give users more control.    
 
 
 ## Examples
-TODO for popeye:
+
+    def("loop"){
+	  --mode:line
+	  +{local line = ast:getLines(1,1)
+	    local times, i = line:match("execute the code (%w+) times with (%l)")
+	    if not times then times="1" end
+	    if not i then i="i" end
+           }
+     for +{emit(i)}=1, +{emit(times)} do
+     +{emitline(2)}
+     end
+     }
+
+     loop(){execute the code 10 times with j
+        print(2+j)
+        print(3)
+        print(4)
+     }
+
 
 For more examples, please see our test [here](https://github.com/NPLPackages/main/tree/master/script/ide/System/Compiler/tests)
