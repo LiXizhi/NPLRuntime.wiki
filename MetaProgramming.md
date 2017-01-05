@@ -34,15 +34,27 @@ NPL.loadstring("-- source code here", "filename_here")
 + \<params\>:parameters to be passed to defined structure
           multiple parameters should be seperated by comma
           unknown number parameters, using ...
-+ \<mode\>:mode is set at the first line of comment inside block. Mode    
-           could be strict, line and token. When different mode is set,    
-           different parsing strategy is used in defined function expression.   
++ \<mode\>:mode is set at the first line of comment inside block. Mode
+           could be strict, line and token. When different mode is set,
+           different parsing strategy is used in defined function expression.
            If nothing specified, strict mode is used.
-+ \<statements\>: statements here are template code, which would be applied    
++ \<statements\>: statements here are template code, which would be applied
                   to final code without any change. However, one exception is
-                  +{} structure. Code inside +{} would be executed during compiling.    
-                  And some default functions are provided to give users more control.    
+                  +{} structure. Code inside +{} would be executed during compiling.
+                  And some default functions are provided to give users more control.
 
+**Usage**   
+After defining a function expression, it could be used like this:   
+
+    <name>(<params>){
+         statements in specified mode
+    }
+
+**Mode**
+* strict: statements in strict mode are followed the rules of original npl/lua grammar    
+* line: statements in line mode are treated as lines, no grammar and syntax rules   
+* token: statements in token mode are treated as token lists, original symbols and keywords 
+are kept, but no grammar and syntax rules    
 
 ## Examples
 
@@ -64,5 +76,11 @@ NPL.loadstring("-- source code here", "filename_here")
         print(4)
      }
 
+The above chunk will compiled into
+
+    do for j=1, 10 do
+    print(2+j)
+    print(3)
+    print(4) end end
 
 For more examples, please see our test [here](https://github.com/NPLPackages/main/tree/master/script/ide/System/Compiler/tests)
