@@ -43,6 +43,14 @@ NPL.loadstring("-- source code here", "filename_here")
                   +{} structure. Code inside +{} would be executed during compiling.
                   And some default functions are provided to give users more control.
 
+**Default functions in +{}**
+_emit(str, l)_: emit str at the line l. when no str is specified, it emit whole code chunk
+inside function expression block. when no l is specifiec, it emit at first line    
+_emitline(fl, ll)_: used only in line mode. emit code chunk from line fl to ll. If no ll specified
+it emit from fl to end of code chunk    
+_params(p)_: emit parameter p    
+
+
 **Usage**   
 After defining a function expression, it could be used like this:   
 
