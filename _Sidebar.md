@@ -50,6 +50,7 @@
 * [[3D Programming|3DOverview]]
   * [[3D File Format|FileFormat]]
   * [[3D Scene|SceneManager]]
+  * [[Camera]]
   * [[Mini Scenegraph|MiniScenegraph]]
   * [[Terrain Engine|TerrainEngine]]
   * [[Block Engine|BlockEngine]]
