@@ -14,6 +14,7 @@
   * [[Debugging And Logs|DebugAndLog]]
   * [[Visual Studio IDE|NplVisualStudioIDE]]
   * [[Embedding NPLRuntime|EmbeddingNPLRuntime]]
+  * [[Extending & Plugins|Plugins]]
 * [[Basic Concepts|BasicConcept]]
   * [[bootstrapper]]
   * [[NPLCommandLine]]
