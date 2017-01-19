@@ -66,6 +66,25 @@ are kept, but no grammar and syntax rules
 
 ## Examples
 
+    def("translate", x, y, z){
+        push()
+        translate(+{emit(x)}, +{emit(y)}, +{emit(z)})
+        +{emit()}
+        pop()
+    }
+    
+    translate(1,2,3){
+        rotate(45)
+    }
+
+The above chunk will compiled into
+
+    push()
+    translate(1,2,3)
+    rotate(45)
+    pop()
+
+
     def("loop"){
 	  --mode:line
 	  +{local line = ast:getLines(1,1)
