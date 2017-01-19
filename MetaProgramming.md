@@ -69,7 +69,7 @@ are kept, but no grammar and syntax rules
 
     def("translate", x, y, z){
         push()
-        translate(+{emit(x)}, +{emit(y)}, +{emit(z)})
+        translate(+{params(x)}, +{params(y)}, +{params(z)})
         +{emit()}
         pop()
     }
