@@ -84,7 +84,6 @@ The above chunk will compiled into
     rotate(45)
     pop()
 
-
     def("loop"){
 	  --mode:line
 	  +{local line = ast:getLines(1,1)
