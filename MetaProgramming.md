@@ -64,7 +64,8 @@ After defining a function expression, it could be used like this:
 * token: statements in token mode are treated as token lists, original symbols and keywords 
 are kept, but no grammar and syntax rules    
 
-## Examples
+## Examples 
+### Example 1
 
     def("translate", x, y, z){
         push()
@@ -83,6 +84,8 @@ The above chunk will compiled into
     translate(1,2,3)
     rotate(45)
     pop()
+
+### Example 2
 
     def("loop"){
 	  --mode:line
