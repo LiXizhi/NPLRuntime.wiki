@@ -175,5 +175,5 @@ NPL.activate("this_file.dll", {cmd="hello"})
 One can also place dll or so file under sub directories of the working directory, such as `NPL.activate("mod/this_file.dll", {cmd="hello"})`
 
 ### Note to Linux Developers
-Under linux, the generated plugin file name is usually "libXXX.so", please copy this file to working directory and load using `NPL.activate("XXX.dll", {cmd="hello"})` instead of the actual filename. NPLRuntime will automatically replace `XXX.dll` with `libXXX.so` when searching for the dll file. This may, your script code does not need to change when deploying to linux and windows platform.
+Under linux, the generated plugin file name is usually "libXXX.so", please copy this file to working directory and load using `NPL.activate("XXX.dll", {cmd="hello"})` instead of the actual filename. NPLRuntime will automatically replace `XXX.dll` with `libXXX.so` when searching for the dll file. This way, your script code does not need to change when deploying to linux and windows platform.
 
