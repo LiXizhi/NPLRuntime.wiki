@@ -113,3 +113,4 @@ The above chunk will compiled into
     print(4) end end
 
 For more examples, please see our test [here](https://github.com/NPLPackages/main/tree/master/script/ide/System/Compiler/tests)
+or [dsl definition file here](https://github.com/NPLPackages/main/tree/master/script/ide/System/Compiler/dsl)
