@@ -50,6 +50,7 @@ This is a sandbox game developed by [taomee.com](www.taomee.com) using NPL and [
 ## Projects Sponsored
 Our investor will sponsor NPL related projects. If you have an idea, [click here](https://github.com/LiXizhi/ParaCraft/wiki/NPLUnion) to get sponsored. The following is a list of projects being sponsored or open for recruitment. 
 
+- :heart: [NPL中文编程语言1期](https://mart.coding.net/project/6063)
 - :heart: [基于编程的CAD设计1期](https://mart.coding.net/project/4481)
 - [NPL集群管理](https://mart.coding.net/project/5469)
 - [Paracraft EarthGIS第一期](https://mart.coding.net/project/5022)
