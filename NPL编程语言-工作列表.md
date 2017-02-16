@@ -14,6 +14,9 @@ NPL语言的运行时环境现在还是跟ParaCraft整合在一起。我们正�
 - NPL运行时安装包windows(32/64bits), NPL官网增加下载页面: 自动加入Path Env中
 
 ## 4. VS(Visual Studio)编辑器与跨平台编辑器相关，模版插件
+- NPL ide command line: 所有的UI命令应该都对应NPL命令 
+- NPL for visual studio: 增加对基本框架和APP的模版，让初级程序员可以从UI创建初始程序。
+- NPL for vs code
 
 ## 5. 包管理命令与VS(Visual Studio)插件    
 NPL语言作为一门动态的编程语言，当编写前端或后端代码时，往往会依赖一些包或库。
