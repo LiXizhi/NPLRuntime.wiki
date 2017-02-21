@@ -60,8 +60,13 @@ git clone https://github.com/LiXizhi/NPLRuntime.git
        * There is also a cmake option called `ParaEngineClient_DLL` which will build NPLRuntime as shared library, instead of executable. 
 * If successful, you will have visual studio solution files generated. Open it with visual studio and build.
 * The final executable is in `./ParaWorld/bin/` directory.  
-* **Optional** Debug from C++ source code: 
-   * Products written in NPL are usually in pure NPL scripts. So you can download and install any NPL powered application (such as [this one](http://www.paracraft.cn), copy all `*_d.dll` to the app's install directory and set your newly-built executable's working directory to it, when debugging from source code. `ParacraftSDK` also contains a good collection of example NPL programs. Please see the video at [[TutorialWebSite]] for install guide.
+
+#### How to Debug NPLRuntime C++ source code 
+When you build NPLRuntime from source code, all binary file(dlls) are automatically copied to `./ParaWorld/bin/` directory. All debug version files have `_d` appended to the end of the dll or exe files, such as `sqlite_d.dll`, etc. 
+
+To debug your application, you need to start your application using the executable in `./ParaWorld/bin/`, such as `paraengineclient_d.exe`. You also need to specify a working directory where your application resides, such as `./redist` folder in `ParacraftSDK`. Alternatively, one can also copy all dependent `*_d.dll` files from `./ParaWorld/bin/` to your application's working directory.
+
+Applications written in NPL are usually in pure NPL scripts. So you can download and install any NPL powered application (such as [this one](http://www.paracraft.cn), and set your executable's working directory to it before debugging from source code. `ParacraftSDK` also contains a good collection of example NPL programs. Please see the video at [[TutorialWebSite]] for install guide.
  
 ## Install on Linux
 > Click here to download precompiled [NPL Runtime linux 64bits release](https://github.com/LiXizhi/NPLRuntime/releases).
