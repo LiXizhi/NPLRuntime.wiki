@@ -359,7 +359,7 @@ In most cases, we can style the object directly in style attributes using 9 tile
 
 To change the style of unthemed tags or buildin classes, one must progammatically modify the following table:
 - In mcml v1, there is a global table like [this one](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/DefaultTheme.mc.lua)
-- In mcml v2, there is a class called [StyleDefault](https://github.com/NPLPackages/paracraft/tree/master/script/script/ide/System/Windows/mcml/StyleDefault.lua)
+- In mcml v2, there is a class called [StyleDefault](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/mcml/StyleDefault.lua)
 
 
 ### 9-Tile Image
