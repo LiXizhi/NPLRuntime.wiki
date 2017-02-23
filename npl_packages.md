@@ -1,6 +1,9 @@
 # NPL Packages
+
 NPL Packages are equivalent to search paths, which I will explain later. 
 It provides a way to release your software module to be used by someone else at development time.
+
+## Modules in NPL package
 
 ## How To Load a Package
 Any developer who wants to use other people's modules need to call something like:
@@ -91,5 +94,5 @@ It is NOT advised to modify or add files in the ./npl_packages folder, instead c
 For example, if you want to modify or add a file like `./npl_packages/main/.../ABC.lua`
 Instead of modify it in the npl package folder, you simply create a file at the root development folder with the same directory structure like this `./.../ABC.lua`. At runtime, your version of file will be loaded instead of the one in npl package folder. 
 
-When your code is mature, you may consider fork the given npl_package in another place, and merge your changed files and send the author a pull request. If the author responds fast, he or she may accept your changes and you can later get rid of your changed files in your orignal project. 
+When your code is mature, you may consider fork the given npl_package in another place, and merge your changed files and send the author a pull request. If the author responds fast, he or she may accept your changes and you can later get rid of your changed files in your original project. 
 
