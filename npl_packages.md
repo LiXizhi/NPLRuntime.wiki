@@ -3,7 +3,36 @@
 NPL Packages are equivalent to search paths, which I will explain later. 
 It provides a way to release your software module to be used by someone else at development time.
 
-## Modules in NPL package
+## File-based Modules in NPL package
+
+There are multiple ways to define a file-based module. 
+- One is to call NPL.export when file is loaded. This is the recommended way.
+```lua
+-- this is A.npl file
+local A = {};
+NPL.export(A);
+
+function A.print(s)
+  echo(s);
+end
+```
+
+- Another way is simply return the object to be associated with the current file at the last line of code.
+```lua
+-- this is A.npl file
+local A = {};
+return A;
+```
+
+- finally, there is an advanced manual way to simply add to the `_file_mod_` table.
+```lua
+-- this is A.npl file
+local A = {};
+_file_mod_[parent_mod_abs_filepath.."A.npl"] = A;
+```
+
+ 
+
 
 ## How To Load a Package
 Any developer who wants to use other people's modules need to call something like:
