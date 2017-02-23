@@ -87,13 +87,12 @@ git clone https://github.com/NPLPackages/main.git
 See also [paracraft package](https://github.com/NPLPackages/paracraft/wiki) for another example.
 
 ## File-based Modules in NPL package
-File-based module use the containing source code filename to store exported object. So programmers do not need to explicitly specify object namespace in code, this solves two issues:
+File-based modules use the containing source code filename to store exported object. So programmers do not need to explicitly specify object namespace in code, this solves several issues:
 - code written in this style is independent of its containing file location. 
 - code looks more isolated.
 - multiple versions of the same code can coexist.
 
 > One not-so-convenient thing is that the user must explicitly load every referenced external modules written in this way in every file. This is the primary reason why the common NPL library are NOT written in this way. 
-
 
 ### Defining file-based module
 There are three ways to define a file-based module. Suppose, you have a file called `A.npl` and you want to export some object from it. 
@@ -109,12 +108,12 @@ end
 ```
 
 - Another way is simply return the object to be associated with the current file at the last line of code, like below.
+This is also a lua-compatible way.
 ```lua
 -- this is A.npl file
 local A = {};
 return A;
 ```
-This is also a lua-compatible way
 
 - finally, there is an advanced manual way to simply add to the `_file_mod_` table.
 ```lua
@@ -123,17 +122,18 @@ local A = {};
 _file_mod_[parent_mod_abs_filepath.."A.npl"] = A;
 ```
 
-As you can see, file-based module simply automatically stores the mapping from the module's full filename to its exported object in a hidden global table. If one changes the filename or file location, the mapping key also changes. 
+As you can see, file-based module simply automatically stores the mapping from the module's full filename to its exported object in a hidden global table. If one changes the filename or file location, the mapping key also changes. This is why you can load multiple versions of the same module and let the user to choose which one to use in a given source file. 
 
 ### Loading file-based module
-To import a file-based module, one calls `NPL.load(filename)`. `NPL.load` is a versatile function which can load either standard source files or file-based modules. 
+To import a file-based module, one calls `NPL.load(filename)`. `NPL.load` is a versatile function which can load either standard source files or file-based modules and return the exported module object. 
 
 > To make the code lua-compatible, `require` function is replaced by `NPL.load`.
 
 Every file who wants to use an external module must explicitly import (load or get) the module by its filename. This could be pretty inefficient if you have lots of files, each using lots of modules, but we have designed several ways to make importing module easy. 
 
-- If the module is a top-level module defined in file `Mod/[modname]/main.npl|lua` or `Mod/[modname]/[modname].npl|lua`
-We can import it with `NPL.load([modname])`. `modname` must not contain `/ or \\`. 
+- If the module is a top-level module defined in following locations, We can import it with `NPL.load([modname])`. `modname` must not contain `/ or \\`. 
+  - `Mod/[modname]/main.npl|lua`
+  - `Mod/[modname]/[modname].npl|lua`
 - If the module can be found by a relative path, we can load by relative path, such as `NPL.load("./subfolder/localmodule.lua")`
 - If a module is loaded from another module defined in the same `Mod/[modname]` folder, we can load the module using relative to `Mod/[modname]` path, such as `NPL.load("/lib/submodule.lua")`
 
