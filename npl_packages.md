@@ -149,19 +149,20 @@ end
 local A = NPL.load("./A.lua")
 local B = NPL.export();
 function B.print(s)
-  echo(s);
+  echo(s..type(A));
 end
 ``` 
 
 > `NPL.export()` is the core of file module system in NPL, it will return the default empty table representing the current file. This is the same way as how `commonlib.gettable()` solve cyclic dependency.
 
 #### Modules with Object Oriented Class Inheritance
-The following shows an example of two class table with inheritance.
+The following shows an example of two class table with inheritance, and also cyclic dependency.
 ```lua
 -- base_class.lua
 local derived_class = NPL.load("./derived_class.lua")
 local base_class = commonlib.inherit(nil, NPL.export());
 function base_class:ctor()
+   derived_class:cyclic_dependency_test();
 end
 ``` 
 
@@ -170,6 +171,8 @@ end
 local base_class = NPL.load("./base_class.lua")
 local B = commonlib.inherit(base_class, NPL.export());
 function B:ctor()
+end
+function B:cyclic_dependency_test()
 end
 ``` 
 
