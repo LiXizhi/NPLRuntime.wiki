@@ -110,7 +110,7 @@ end
 Following is a better and recommended way, which works with cyclic dependencies. See `Module Cyclic Reference` section for details.
 ```lua
 -- this is A.npl file
-local A = NPL.export(A);
+local A = NPL.export();
 function A.print(s)
   echo(s);
 end
