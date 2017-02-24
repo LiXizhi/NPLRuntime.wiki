@@ -86,7 +86,7 @@ git clone https://github.com/NPLPackages/main.git
 
 See also [paracraft package](https://github.com/NPLPackages/paracraft/wiki) for another example.
 
-## File-based Modules in NPL package
+## File-based Modules
 File-based modules use the containing source code filename to store exported object. So programmers do not need to explicitly specify object namespace in code, this solves several issues:
 - code written in this style is independent of its containing file location. 
 - code looks more isolated.
