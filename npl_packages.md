@@ -96,7 +96,7 @@ File-based modules use the containing source code filename to store exported obj
 
 ### Defining file-based module
 There are three ways to define a file-based module. Suppose, you have a file called `A.npl` and you want to export some object from it. 
-- One way is to call `NPL.export` when file is loaded. This is also the recommended way.
+- One way is to call `NPL.export` when file is loaded. See `Module Cyclic Reference` section for the recommended way.
 ```lua
 -- this is A.npl file
 local A = {};
@@ -123,6 +123,46 @@ _file_mod_[parent_mod_abs_filepath.."A.npl"] = A;
 ```
 
 As you can see, file-based module simply automatically stores the mapping from the module's full filename to its exported object in a hidden global table. If one changes the filename or file location, the mapping key also changes. This is why you can load multiple versions of the same module and let the user to choose which one to use in a given source file. 
+
+#### Module Cyclic Reference
+The above code may return nil object if there are cyclic dependencies between modules. One workaround is to modify the default exported object, which is always an empty table, instead of creating a local table. See below. We have two modules reference each other. 
+```lua
+-- A.lua
+local B = NPL.load("./B.lua")
+local A = NPL.export();
+function A.print(s)
+  B.print(s)
+end
+``` 
+
+```lua
+-- B.lua
+local A = NPL.load("./A.lua")
+local B = NPL.export();
+function B.print(s)
+  echo(s);
+end
+``` 
+
+`NPL.export()` will return the default empty table. This is the same way as how `commonlib.gettable()` solve cyclic dependency.
+
+#### Modules with Object Oriented Class Inheritance
+The following shows an example of two class table with inheritance.
+```lua
+-- base_class.lua
+local derived_class = NPL.load("./derived_class.lua")
+local base_class = commonlib.inherit(nil, NPL.export());
+function base_class:ctor()
+end
+``` 
+
+```lua
+-- derived_class.lua
+local base_class = NPL.load("./base_class.lua")
+local B = commonlib.inherit(base_class, NPL.export());
+function B:ctor()
+end
+``` 
 
 ### Loading file-based module
 To import a file-based module, one calls `NPL.load(filename)`. `NPL.load` is a versatile function which can load either standard source files or file-based modules and return the exported module object. 
