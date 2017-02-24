@@ -132,16 +132,22 @@ To import a file-based module, one calls `NPL.load(filename)`. `NPL.load` is a v
 Every file who wants to use an external module must explicitly import (load or get) the module by its filename. This could be pretty inefficient if you have lots of files, each using lots of modules, but we have designed several ways to make importing module easy. 
 
 - If the module is a top-level module defined in following locations, We can import it with `NPL.load([modname])`. `modname` must not contain `/ or \\`. 
-  - `Mod/[modname]/main.npl|lua`
-  - `Mod/[modname]/[modname].npl|lua`
+  - `npl_mod/[modname]/[modname].npl|lua`
+  - `npl_packages/[modname]/Mod/[modname]/[modname].npl|lua`  (Mostly for developers)
 - If the module can be found by a relative path, we can load by relative path, such as `NPL.load("./subfolder/localmodule.lua")`
-- If a module is loaded from another module defined in the same `Mod/[modname]` folder, we can load the module using relative to `Mod/[modname]` path, such as `NPL.load("/lib/submodule.lua")`
+- If a module is loaded from another module defined in the same `npl_mod/[modname]` folder, we can load the module using relative to `npl_mod/[modname]` path, such as `NPL.load("/lib/submodule.lua")`
 
 > Filenames prefixed with `(gl)` are always treated as a global full path, and none of above rules are applied.  
 
 ### Buddle and Release File-Modules as NPL package
-Module and package in NPL are two different concepts. 
-TODO: write more
+Modules and packages in NPL are two different concepts. NPL Package can be used to redistribute or install file based modules. 
+
+You can redistribute your mod file as below and upload to github.
+```
+./npl_mod/[modname]/[modname].lua
+```
+
+> TODO: provide an example mod project link on github.
 
 ## How to Contribute
 It is NOT advised to modify or add files in the ./npl_packages folder, instead create a similar directory structure in your project's development directory if you want to add or modify package source code. If you do want to contribute to any npl packages, please fork it on github and send pull requests to its author on github.
