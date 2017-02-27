@@ -185,7 +185,7 @@ Every file who wants to use an external module must explicitly import (load or g
 
 - If the module is a top-level module defined in following locations, We can import it with `NPL.load([modname])`. `modname` must not contain `/ or \\`. 
   - `npl_mod/[modname]/[modname].npl|lua`
-  - `npl_packages/[modname]/Mod/[modname]/[modname].npl|lua`  (Mostly for developers)
+  - `npl_packages/[modname]/npl_mod/[modname]/[modname].npl|lua`  (Mostly for developers)
 - If the module can be found by a relative path, we can load by relative path, such as `NPL.load("./subfolder/localmodule.lua")`
 - If a module is loaded from another module defined in the same `npl_mod/[modname]` folder, we can load the module using relative to `npl_mod/[modname]` path, such as `NPL.load("/lib/submodule.lua")`
 
@@ -208,4 +208,3 @@ For example, if you want to modify or add a file like `./npl_packages/main/.../A
 Instead of modify it in the npl package folder, you simply create a file at the root development folder with the same directory structure like this `./.../ABC.lua`. At runtime, your version of file will be loaded instead of the one in npl package folder. 
 
 When your code is mature, you may consider fork the given npl_package in another place, and merge your changed files and send the author a pull request. If the author responds fast, he or she may accept your changes and you can later get rid of your changed files in your original project. 
-
