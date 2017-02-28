@@ -193,9 +193,9 @@ Every file who wants to use an external module must explicitly import (load or g
 For more information on NPL file module, please see [[npl_packages]]
 
 ### Do not Use `require`
-> Say it again: **Do not Use `require`**
+> Update: NPL injects a custom loader into original lua's `require` function, so you can do `require("./filename.npl")` which is identical to `NPL.load("./filename.npl")`. But we do not recommend using `require` in your own code, unless you are reusing third-party lua library. 
 
-`require` is the Lua's way to load a module. However, one should only use it to load C++ plugins, never use it for your own native NPL scripts. `require` is ugly, and rated low in community. Its implementation is same, but use a similar global hidden table, whose logic you never know, in a flat manner. It also does not support cyclic dependency so far. 
+`require` is the Lua's way to load a module. However, one should only use it to load C++ plugins, do not use it in your own NPL scripts. `require` is rated low in community. Its implementation is same, but use a similar global hidden table, whose logic you never know, in a flat manner. It also does not support cyclic dependency so far. 
 
 Moreover, some application may need to create sandbox environment to isolate code execution (code are injected to specified global table), using `require` give you no control of code injection. 
 
