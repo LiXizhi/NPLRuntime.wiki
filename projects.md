@@ -18,7 +18,7 @@ I am using it to promote NPL language in self learning college to teach students
 * Started: 2016-present
 * Website: [wikicraft.cn](http://wikicraft.cn)
 
-Project is still in development.
+Project is still in development. It is web site developed using [NPL web framework](WebServer). 
 
 ## Magic Haqi
 * Started: 2009-2014 (still operating)
