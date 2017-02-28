@@ -80,6 +80,115 @@ end
 
 > please see [[ObjectOriented]] for details. 
 
+
+## File-based Modules
+File-based modules use the containing source code filename to store exported object. So programmers do not need to explicitly specify object namespace in code, this solves several issues:
+- code written in this style is independent of its containing file location. 
+- code looks more isolated.
+- multiple versions of the same code can coexist.
+
+> One not-so-convenient thing is that the user must explicitly load every referenced external modules written in this way in every file. This is the primary reason why the common NPL library are NOT written in this way. 
+
+### Defining file-based module
+There are three ways to define a file-based module. Suppose, you have a file called `A.npl` and you want to export some object from it. 
+- One way is to call `NPL.export` when file is loaded. 
+```lua
+-- this is A.npl file
+local A = {};
+NPL.export(A);
+
+function A.print(s)
+  echo(s);
+end
+```
+
+Following is a better and recommended way, which works with cyclic dependencies. See `Module Cyclic Reference` section for details.
+```lua
+-- this is A.npl file
+local A = NPL.export();
+function A.print(s)
+  echo(s);
+end
+```
+
+- Another way is simply return the object to be associated with the current file at the last line of code, like below.
+This is also a lua-compatible way. It does not work when there are cyclic dependencies.
+```lua
+-- this is A.npl file
+local A = {};
+return A;
+```
+
+- finally, there is an advanced manual way to simply add to the `_file_mod_` table.
+```lua
+-- this is A.npl file
+local A = {};
+_file_mod_[NPL.filename():gsub("([^/]*$)", "").."A.npl"] = A;
+```
+
+As you can see, file-based module simply automatically stores the mapping from the module's full filename to its exported object in a hidden global table. If one changes the filename or file location, the mapping key also changes. This is why you can load multiple versions of the same module and let the user to choose which one to use in a given source file. 
+
+#### Module Cyclic Reference
+When you write file modules that depends on each file, there are cyclic dependencies. One workaround is to modify the default exported object, which is always an empty table, instead of creating a local table. See below. We have two files A and B that reference each other. 
+```lua
+-- A.lua
+local B = NPL.load("./B.lua")
+local A = NPL.export();
+function A.print(s)
+  B.print(s)
+end
+``` 
+
+```lua
+-- B.lua
+local A = NPL.load("./A.lua")
+local B = NPL.export();
+function B.print(s)
+  echo(s..type(A));
+end
+``` 
+
+> `NPL.export()` is the core of file module system in NPL, it will return the default empty table representing the current file. This is the same way as how `commonlib.gettable()` solve cyclic dependency.
+
+#### Modules with Object Oriented Class Inheritance
+The following shows an example of two class table with inheritance, and also cyclic dependency.
+```lua
+-- base_class.lua
+local derived_class = NPL.load("./derived_class.lua")
+local base_class = commonlib.inherit(nil, NPL.export());
+function base_class:ctor()
+   derived_class:cyclic_dependency_test();
+end
+``` 
+
+```lua
+-- derived_class.lua
+local base_class = NPL.load("./base_class.lua")
+local B = commonlib.inherit(base_class, NPL.export());
+function B:ctor()
+end
+function B:cyclic_dependency_test()
+end
+``` 
+
+### Loading file-based module
+To import a file-based module, one calls `NPL.load(filename)`. `NPL.load` is a versatile function which can load either standard source files or file-based modules and return the exported module object. 
+
+> To make the code lua-compatible, `require` function is replaced by `NPL.load`.
+
+Every file who wants to use an external module must explicitly import (load or get) the module by its filename. This could be pretty inefficient if you have lots of files, each using lots of modules, but we have designed several ways to make importing module easy. 
+
+- If the module is a top-level module defined in following locations, We can import it with `NPL.load([modname])`. `modname` must not contain `/ or \\`. 
+  - `npl_mod/[modname]/[modname].npl|lua`
+  - `npl_packages/[modname]/npl_mod/[modname]/[modname].npl|lua`  (Mostly for developers)
+- If the module can be found by a relative path, we can load by relative path, such as `NPL.load("./subfolder/localmodule.lua")`
+- If a module is loaded from another module defined in the same `npl_mod/[modname]` folder, we can load the module using relative to `npl_mod/[modname]` path, such as `NPL.load("/lib/submodule.lua")`
+
+> Filenames prefixed with `(gl)` are always treated as a global full path, and none of above rules are applied.  
+
+### NPL Packages
+For more information on NPL file module, please see [[npl_packages]]
+
 ### Do not Use `require`
 > Say it again: **Do not Use `require`**
 
