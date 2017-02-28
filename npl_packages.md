@@ -128,7 +128,7 @@ return A;
 ```lua
 -- this is A.npl file
 local A = {};
-_file_mod_[parent_mod_abs_filepath.."A.npl"] = A;
+_file_mod_[NPL.filename():gsub("([^/]*$)", "").."A.npl"] = A;
 ```
 
 As you can see, file-based module simply automatically stores the mapping from the module's full filename to its exported object in a hidden global table. If one changes the filename or file location, the mapping key also changes. This is why you can load multiple versions of the same module and let the user to choose which one to use in a given source file. 
