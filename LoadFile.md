@@ -2,10 +2,13 @@
 In NPL code, one may call something like `NPL.load("script/ide/commonlib.lua")` to load a file. 
 All NPL code needs to be compiled in order to run. `NPL.load` does following things automatically for you. 
 - find the correct file either in NPL zip package or according to NPL search path defined in [[npl_packages]] and automatically use precompiled binary version (`*.o`) if available (see [[DeployGuide]]).
+   - relative path is supported, but only recommended for private files. 
 - automatically resolve recursion.(such as File A load File B, while B also load A).
 - compiles the script code if not yet compiled
-- The first time code is compiled, it also execute the code chunk in protected mode with `pcall`. In most cases,  this means injecting new code to the global table, so that one can later use them. 
+   - if file extension is `*.npl`, NPL [meta compiler](MetaProgramming) will be invoked.
+- The first time code is compiled, it also execute the code chunk in protected mode with `pcall`. In most cases,  this means injecting new code to the global or exported table, so that one can use them later. 
 - it can also be used to load `C++/Mono C#/NPL packages`
+- return the exported file module if any. See `file based module` section below for details. 
 
 ```cpp
 /**
@@ -192,7 +195,7 @@ For more information on NPL file module, please see [[npl_packages]]
 ### Do not Use `require`
 > Say it again: **Do not Use `require`**
 
-`require` is the Lua's way to load a module. However, one should only use it to load C++ plugins, never use it for your own native NPL scripts. `require` is ugly, and rated low in community. Its implementation is same, but use a similar global hidden table, whose logic you never know, in a flat manner. 
+`require` is the Lua's way to load a module. However, one should only use it to load C++ plugins, never use it for your own native NPL scripts. `require` is ugly, and rated low in community. Its implementation is same, but use a similar global hidden table, whose logic you never know, in a flat manner. It also does not support cyclic dependency so far. 
 
 Moreover, some application may need to create sandbox environment to isolate code execution (code are injected to specified global table), using `require` give you no control of code injection. 
 
