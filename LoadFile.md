@@ -2,7 +2,8 @@
 In NPL code, one may call something like `NPL.load("script/ide/commonlib.lua")` to load a file. 
 All NPL code needs to be compiled in order to run. `NPL.load` does following things automatically for you. 
 - find the correct file either in NPL zip package or according to NPL search path defined in [[npl_packages]] and automatically use precompiled binary version (`*.o`) if available (see [[DeployGuide]]).
-   - relative path is supported, but only recommended for private files. 
+   - relative path is supported, but only recommended for private files, such as `NPL.load("./A.lua") or NPL.load("../../B.lua")`
+   - when using relative path, file extension can be omitted, where *.npl and *.lua are searched, such as `NPL.load("./A") or NPL.load("../../B")`
 - automatically resolve recursion.(such as File A load File B, while B also load A).
 - compiles the script code if not yet compiled
    - if file extension is `*.npl`, NPL [meta compiler](MetaProgramming) will be invoked.
@@ -177,18 +178,37 @@ end
 ### Loading file-based module With module name
 To import a file-based module, one calls `NPL.load(modname)`. `NPL.load` is a versatile function which can load either standard source files or file-based modules and return the exported module object. 
 
-> A `modname` is different from filename, a string is treated as `modname` if and only if it does NOT contain file extension or begin with "./" or "../". 
+> A `modname` is different from filename, a string is treated as `modname` if and only if it does NOT contain file extension or begin with "./" or "../". such as `NPL.load("sample_mod")`
 
-`NPL.load(modname)` will automatically find the source file of the module by trying the following locations in order until it finds one. 
+
+`NPL.load(modname)` will automatically find the source file of the module by trying the following locations in order until it finds one. Using module name in NPL.load is less efficient than using explicit filename, because it needs to do the search every time it is called, so only use it at file-load time, such as at the beginning of a file. 
+
 - if the code that invokes `NPL.load` is from `npl_packages/[parentModDir]/`
-   - First try, `npl_packages/[parentModDir]/npl_mod/[modname]/[modname].lua|npl`
-   - second try, `npl_packages/[parentModDir]/npl_packages/[modname]/npl_mod/[modname]/[modname].lua|npl`
-- `npl_mod/[modname]/[modname].npl|lua`
-  - `npl_packages/[modname]/npl_mod/[modname]/[modname].npl|lua`  (Mostly for developers)
-> Filenames prefixed with `(gl)` are always treated as a global full path, and none of above rules are applied.  
+   - try: `npl_packages/[parentModDir]/npl_mod/[modname]/[modname].lua|npl`
+   - try: `npl_packages/[parentModDir]/npl_packages/[modname]/npl_mod/[modname]/[modname].lua|npl`
+- try: `npl_mod/[modname]/[modname].npl|lua`
+- try: `npl_packages/[modname]/npl_mod/[modname]/[modname].npl|lua` 
 
-### NPL Packages
-For more information on NPL file module, please see [[npl_packages]]
+Example 1: NPL.load("sample_mod") will test following file locations for both *.npl and *.lua file:
+- if code that invokes it is from `npl_packages/[parentModDir]/`
+   - `npl_packages/[parentModDir]/npl_mod/sample_mod/sample_mod.npl`
+   - `npl_packages/[parentModDir]/npl_packages/sample_mod/npl_mod/sample_mod/sample_mod.npl`
+- `npl_mod/sample_mod/sample_mod.npl`
+- `npl_packages/sample_mod/npl_mod/sample_mod/sample_mod.npl` 
+
+Example 2: NPL.load("sample_mod.xxx.yyy") will test following file locations for both *.npl and *.lua file:
+- if code that invokes it is from `npl_packages/[parentModDir]/`
+   - `npl_packages/[parentModDir]/npl_mod/sample_mod/xxx/yyy.npl`
+   - `npl_packages/[parentModDir]/npl_packages/sample_mod/npl_mod/sample_mod/xxx/yyy.npl`
+- `npl_mod/sample_mod/xxx/yyy.npl`
+- `npl_packages/sample_mod/npl_mod/sample_mod/xxx/yyy.npl` 
+
+As you can see, the `npl_packages/` and `npl_mod/` are two special folders to search for when loading file based module.
+code inside npl_packages/xxx/ folder always use local `npl_mod` and local npl_packages before searching for global ones, this allow multiple versions of the same npl_mod to coexist in different npl_packages. It is up to the developer to decide how to package and release their application or modules. 
+
+Here is an [example of npl_mod](https://github.com/NPLPackages/main/tree/master/npl_mod/sample_mod) in main package
+
+For more information on NPL packages, please see [[npl_packages]]
 
 ### Do not Use `require`
 > Update: NPL injects a custom loader into original lua's `require` function, so you can do `require("./filename.npl")` which is identical to `NPL.load("./filename.npl")`. But we do not recommend using `require` in your own code, unless you are reusing third-party lua library. 
