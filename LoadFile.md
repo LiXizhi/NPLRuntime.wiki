@@ -174,19 +174,17 @@ function B:cyclic_dependency_test()
 end
 ``` 
 
-### Loading file-based module
-To import a file-based module, one calls `NPL.load(filename)`. `NPL.load` is a versatile function which can load either standard source files or file-based modules and return the exported module object. 
+### Loading file-based module With module name
+To import a file-based module, one calls `NPL.load(modname)`. `NPL.load` is a versatile function which can load either standard source files or file-based modules and return the exported module object. 
 
-> To make the code lua-compatible, `require` function is replaced by `NPL.load`.
+> A `modname` is different from filename, a string is treated as `modname` if and only if it does NOT contain file extension or begin with "./" or "../". 
 
-Every file who wants to use an external module must explicitly import (load or get) the module by its filename. This could be pretty inefficient if you have lots of files, each using lots of modules, but we have designed several ways to make importing module easy. 
-
-- If the module is a top-level module defined in following locations, We can import it with `NPL.load([modname])`. `modname` must not contain `/ or \\`. 
-  - `npl_mod/[modname]/[modname].npl|lua`
+`NPL.load(modname)` will automatically find the source file of the module by trying the following locations in order until it finds one. 
+- if the code that invokes `NPL.load` is from `npl_packages/[parentModDir]/`
+   - First try, `npl_packages/[parentModDir]/npl_mod/[modname]/[modname].lua|npl`
+   - second try, `npl_packages/[parentModDir]/npl_packages/[modname]/npl_mod/[modname]/[modname].lua|npl`
+- `npl_mod/[modname]/[modname].npl|lua`
   - `npl_packages/[modname]/npl_mod/[modname]/[modname].npl|lua`  (Mostly for developers)
-- If the module can be found by a relative path, we can load by relative path, such as `NPL.load("./subfolder/localmodule.lua")`
-- If a module is loaded from another module defined in the same `npl_mod/[modname]` folder, we can load the module using relative to `npl_mod/[modname]` path, such as `NPL.load("/lib/submodule.lua")`
-
 > Filenames prefixed with `(gl)` are always treated as a global full path, and none of above rules are applied.  
 
 ### NPL Packages
