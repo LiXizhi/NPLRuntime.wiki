@@ -74,8 +74,7 @@ i.e. If you want other developers' to use your code, you can upload your working
 #### For other developers: 
 > Other developers should merge all used npl_packages to working directory, before releasing their software. 
 
-i.e. It is the developer's job to resolve dependencies, in case multiple versions of the same file exist among used npl_packages. At release time, it is recommended NOT to redistribute the npl_package folder, but copy/merge the content in them to the working directory, pre-compile all source code and package code and/or assets in one or multiple archive files. 
-Please see the [[DeployGuide]] for details.
+i.e. It is the developer's job to resolve dependencies, in case multiple versions of the same file exist among used npl_packages. At release time, it is recommended NOT to redistribute the npl_package folder, but copy/merge the content in them to the working directory, pre-compile all source code and package code and/or assets in one or multiple archive files. Please see the [[DeployGuide]] for details. However, if different versions of the same file must coexist, we can use [file-based modules](LoadFile) to distribute in separate `npl_packages` folders.
 
 ## Where To Find NPL Packages
 Each repository under [NPLPackages](https://github.com/NPLPackages/) is a valid npl_package managed by the community.
