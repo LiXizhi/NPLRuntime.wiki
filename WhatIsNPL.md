@@ -28,12 +28,24 @@ print("hello world");
 Now, there comes a more complicated helloworld. It turns an ordinary `helloworld.lua` file into a neuron file, by associating an `activate` function with it. The file is then callable from any NPL thread or remote computer by its NPL address(url). 
 ~~~lua
 local function activate()
+   local msg = msg;
    if(msg) then
       print(msg.data or "");
    end
    NPL.activate("(gl)helloworld.lua", {data="hello world!"})
 end
 NPL.this(activate);
+~~~
+
+If your code has `*.npl` file extension, you can use or extend NPL syntax via [meta programming](MetaProgramming).
+For example, above code can be written with NPL syntax in `helloworld.npl` as below.
+~~~lua
+this(msg){
+   if(msg) then
+      print(msg.data or "");
+   end
+   NPL.activate("(gl)helloworld.npl", {data="hello world!"})
+}
 ~~~
 
 ## Why Should I Use NPL?
