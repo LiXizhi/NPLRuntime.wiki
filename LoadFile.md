@@ -210,13 +210,16 @@ Here is an [example of npl_mod](https://github.com/NPLPackages/main/tree/master/
 
 For more information on NPL packages, please see [[npl_packages]]
 
-### Do not Use `require`
-> Update: NPL injects a custom loader into original lua's `require` function, so you can do `require("./filename.npl")` which is identical to `NPL.load("./filename.npl")`. But we do not recommend using `require` in your own code, unless you are reusing third-party lua library. 
+### When to Use `require`
+`require` is Lua's way to load a file based module. NPL hooks into this function to always call `NPL.load` with the same input before passing down. More specifically, NPL injects a custom loader (at index 2) into the lua's `package.loaders`. So calling `require` is almost identical to calling `NPL.load` so far, except that multiple code versions can not coexist.
 
-`require` is the Lua's way to load a module. However, one should only use it to load C++ plugins, do not use it in your own NPL scripts. `require` is rated low in community. Its implementation is same, but use a similar global hidden table, whose logic you never know, in a flat manner. It also does not support cyclic dependency so far. 
+#### Do not Use `require`
+Since NPL.load now hooks original lua's require function. Facts in this section may not be true, but we still do not recommend using `require` in your own code, unless you are reusing third-party lua libraries. The reason is simple, NPL.load is backward-compatible with the original require, but the original require does not support features provided by NPL.load. Using require in your own code may confuse other lua developers. Therefore, code written for NPL developers should always use NPL.load. 
+
+One should only use `require` to load lua C plugins, do not use it in your own NPL scripts. `require` is rated low in community. Its original implementation is same, but use a similar global hidden table, whose logic you never know, in a flat manner. It also does not support cyclic dependency so far. 
 
 Moreover, some application may need to create sandbox environment to isolate code execution (code are injected to specified global table), using `require` give you no control of code injection. 
 
 Different NPL applications may have their own sandbox environments, which have their own dedicated global tables, for example all `*.page` files use a separate global table per URL request in NPL Web Server App.
 
-Finally, `require` is slow and uses different search paths than NPL; while NPL.load is fast and honors precompiled code either in package zip file or in search paths defined in [[npl_packages]], and consistent on all platforms. 
+Finally, require` is slow and uses different search paths than NPL; while NPL.load is fast and honors precompiled code either in package zip file or in search paths defined in [[npl_packages]], and consistent on all platforms. 
