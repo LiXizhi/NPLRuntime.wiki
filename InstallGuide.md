@@ -5,7 +5,10 @@ However, this section is only about installing NPL runtime to your development c
 
 ## Install on Windows
 ### Install from Windows Installer 
-It is very easy to install on windows. The win32 executable of NPL runtime is currently released with the ParacraftSDK.
+It is very easy to install on windows. The win32 executable of NPL runtime is currently released in two forms, choose one that is most suitable to you:
+- 32bits/64bits most recent development version (recommended for standalone application or module dev). [Click to download](https://github.com/LiXizhi/NPLRuntime/releases)
+- Official stable version released in ParacraftSDK (recommended for paracraft mod dev). See below.
+
 [Paracraft](http://www.paracraft.cn) is an IDE written completely in NPL. 
 Follow the steps:
 * Download [ParacraftSDK](https://github.com/LiXizhi/ParaCraftSDK/archive/master.zip)
@@ -30,9 +33,11 @@ NPLRuntime\install.bat
    * The above path will be added to your `%path%` variable, so that you can run npl script from any folder. 
 
 #### Update NPL Runtime to latest version
-We regularly update `paracraft` (weekly) on windows platform, you can update to latest version of NPL Runtime following following steps (p.s. compiling from source code is always the latest version, see next section). 
-- run `redist\paracraft.exe` to update paracraft's NPL runtime in `redist` folder
-- run `NPLRuntime\install.bat` to copy NPL runtime executable from `redist` to `NPLRuntime/win/bin` folder
+- If you use NPLRuntime installer, simply [download and reinstall it here](https://github.com/LiXizhi/NPLRuntime/releases)
+- If you use paracraftSDK, we regularly update `paracraft` (weekly) on windows platform, you can update to latest version of NPL Runtime following following steps. 
+  - run `redist\paracraft.exe` to update paracraft's NPL runtime in `redist` folder
+  - run `NPLRuntime\install.bat` to copy NPL runtime executable from `redist` to `NPLRuntime/win/bin` folder
+- Compiling from source code is always the latest version (recommended for serious developers), see next section.
 
 #### On 64bits version
 To build 64bits version of NPLRuntime, you need to build from source code (see next section), or download prebuild version from [[http://www.paracraft.cn]]. 
