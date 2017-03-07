@@ -65,5 +65,21 @@ For each active viewport, we do the following:
 - `RenderImportance` property of ParaObject only affects render order in a given queue. 
 - `RenderOrder` property of ParaObject will affect which queue the object goes into, as well as the order inside the queue. However, only `RenderOrder>100` is used to insert objects to `post render queue`. 
 
+For example, the following code will ensure the two objects are rendered last and ztest is disabled. 
+```lua
+local asset = ParaAsset.LoadStaticMesh("","model/common/editor/z.x")
+	local obj = ParaScene.CreateMeshPhysicsObject("blueprint_center", asset, 1,1,1, false, "1,0,0,0,1,0,0,0,1,0,0,0");
+	obj:SetPosition(ParaScene.GetPlayer():GetPosition());
+	obj:SetField("progress",1);
+	obj:GetEffectParamBlock():SetBoolean("ztest", false);
+	obj:SetField("RenderOrder", 101)
+	ParaScene.Attach(obj);
 
+	local player = ParaScene.CreateCharacter ("MyPlayer1", ParaAsset.LoadParaX("","character/v3/Elf/Female/ElfFemale.x"), "", true, 0.35, 0, 1.0);
+	local x,y,z = ParaScene.GetPlayer():GetPosition()
+	player:SetPosition(x+1,y,z);
+	player:SetField("RenderOrder", 100)
+	player:GetEffectParamBlock():SetBoolean("ztest", false);
+	ParaScene.Attach(player);
+```
 
