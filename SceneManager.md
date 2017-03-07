@@ -67,7 +67,7 @@ For each active viewport, we do the following:
 
 For example, the following code will ensure the two objects are rendered last and ztest is disabled. 
 ```lua
-local asset = ParaAsset.LoadStaticMesh("","model/common/editor/z.x")
+	local asset = ParaAsset.LoadStaticMesh("","model/common/editor/z.x")
 	local obj = ParaScene.CreateMeshPhysicsObject("blueprint_center", asset, 1,1,1, false, "1,0,0,0,1,0,0,0,1,0,0,0");
 	obj:SetPosition(ParaScene.GetPlayer():GetPosition());
 	obj:SetField("progress",1);
