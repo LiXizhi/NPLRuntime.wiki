@@ -10,10 +10,9 @@ ParaScene.GetAttributeObject():SetField("MaxCharTriangles", 150000);
 Faraway objects exceeding this value will be skipped during rendering. Another way of reducing triangle count is via level-of-detail (LOD) when loading mesh or characters. Currently, one must manually provide all LOD of mesh when loading a 3d file. 
 
 ## Rendering Pipeline
-Currently all fixed function, shaders and deferred shading share the same predefined rendering pipelines. The pipeline can be configured via `RenderImportance`, `RenderOrder`, `Shader files` property. But in general, it is a fixed general purpose rendering pipeline suitable in most situations. 
+Currently all fixed function, shaders and deferred shading share the same predefined rendering pipelines. The render order can be partially affected by `RenderImportance`, `RenderOrder`, several `Shader files` property. But in general, it is a fixed general purpose rendering pipeline suitable in most situations. 
 
 The source code of the pipeline is hard-coded in `SceneObject.cpp's AdvanceScene()` function. 
-
 
 Here is what it does:
 
@@ -21,38 +20,38 @@ For each active viewport, we do the following:
 - traverse the scene and quad-tree tile manager and call `PrepareRender()` for each visible scene object, which will insert the object into a number of predefined global render queues. 
 - `PIPELINE_3D_SCENE`
    - draw `MiniSceneGraph` with local cameras and render into textures
-   - draw custom owner objects like render targets.
+   - draw owner-draw objects like render targets.
    - draw all m_mirrorSurfaces into local textures
    - tesselate `global terrain` according to current camera
-   - render shadow map for shadow casters queue, and other global object that cast shadows. 
+   - render shadow map for shadow casters queue, and other global object like blocks that cast shadows. 
    - draw block engine multiframe world texture
    - render `global terrain`
    - draw opaque blocks in block engine
-   - draw alpha-Test blocks in block engine
+   - draw alpha-test enabled blocks in block engine
    - draw static meshes in big mesh queue from front to back
    - draw static meshes in small mesh queue from back to front
    - draw sprite objects queue
    - draw animated characters queue
    - render selection queue
-   - render sky box
+   - render current sky object
    - draw block engine multiframe world texture on sky
    - draw missile object queue
    - draw block engine water reflection pass
-   - block engine deferred shading post processing for opaque object
+   - block engine deferred shading post processing for opaque objects
    - draw batched transparent particles
    - block engine draw all alpha blended blocks
    - draw transparent animated characters in transparent biped queue
    - block engine deferred shading post processing for alpha blended object
-   - block engine render deferred lights
-   - draw all head on display
-   - draw simulated ocean 
+   - draw block engine deferred lights
+   - draw all head-on display
+   - draw simulated global ocean surface
    - draw transparent static mesh objects in transparent mesh queue
-   - draw transparent face groups
-   - draw objects in post render queue
+   - draw transparent triangle face groups
+   - draw objects in `post render queue`
    - draw particle systems
-   - invoke custom post rendering pipeline in NPL script for 3d scene
+   - invoke custom post rendering shaders in NPL script for 3d scene
    - draw water waves
-   - draw helpers for physics debugging 
+   - draw helpers for physics world debugging 
    - draw helpers for bounding boxes of scene objects
    - draw portal system
    - draw overlays
@@ -64,7 +63,7 @@ For each active viewport, we do the following:
    
 ### Pipeline customization
 - `RenderImportance` property of ParaObject only affects render order in a given queue. 
-- `RenderOrder` property of ParaObject will affect which queue the object goes into. However, only `RenderOrder>100` is used to insert object to post render queue. 
+- `RenderOrder` property of ParaObject will affect which queue the object goes into. However, only `RenderOrder>100` is used to insert object to `post render queue`. 
 
 
 
