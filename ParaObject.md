@@ -21,6 +21,15 @@ ParaScene.Attach(obj);
 
 Please note all asset are async-loaded, when asset is not loaded, object renders nothing. 
 
-## Get Bounding Volume
+## Get View Parameters
+
+```lua
+local obj = ParaScene.GetObject("")
+local params = {};
+param.rotation = obj:GetRotation({})
+param.scaling = obj:GetScale();
+param.facing = obj:GetFacing();	
+param.ViewBox = obj:GetViewBox({});
+```
 
 
