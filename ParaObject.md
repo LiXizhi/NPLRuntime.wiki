@@ -24,7 +24,7 @@ Please note all asset are async-loaded, when asset is not loaded, object renders
 ## Get View Parameters
 
 ```lua
-local obj = ParaScene.GetObject("")
+local obj = ParaScene.GetObject("MyPlayer")
 local params = {};
 param.rotation = obj:GetRotation({})
 param.scaling = obj:GetScale();
