@@ -5,19 +5,18 @@ ParaObject is the scripting proxy to a 3D object on the C++ engine. In most case
 
 Use `CreateCharacter` to create animated character based on a ParaX asset file. 
 ```lua
-	local player = ParaScene.CreateCharacter ("MyPlayer", ParaAsset.LoadParaX("","character/v3/Elf/Female/ElfFemale.x"), "", true, 0.35, 0, 1.0);
-	player:SetPosition(ParaScene.GetPlayer():GetPosition());
-	ParaScene.Attach(player);
-end	
+local player = ParaScene.CreateCharacter ("MyPlayer", ParaAsset.LoadParaX("","character/v3/Elf/Female/ElfFemale.x"), "", true, 0.35, 0, 1.0);
+player:SetPosition(ParaScene.GetPlayer():GetPosition());
+ParaScene.Attach(player);
 ```
 
 Use `CreateMeshPhysicsObject` to create a static mesh object based on a mesh asset file
 ```lua
-	local asset = ParaAsset.LoadStaticMesh("","model/common/editor/z.x")
-	local obj = ParaScene.CreateMeshPhysicsObject("blueprint_center", asset, 1,1,1, false, "1,0,0,0,1,0,0,0,1,0,0,0");
-	obj:SetPosition(ParaScene.GetPlayer():GetPosition());
-	obj:GetAttributeObject():SetField("progress",1);
-	ParaScene.Attach(obj);
+local asset = ParaAsset.LoadStaticMesh("","model/common/editor/z.x")
+local obj = ParaScene.CreateMeshPhysicsObject("blueprint_center", asset, 1,1,1, false, "1,0,0,0,1,0,0,0,1,0,0,0");
+obj:SetPosition(ParaScene.GetPlayer():GetPosition());
+obj:GetAttributeObject():SetField("progress",1);
+ParaScene.Attach(obj);
 ```
 
 Please note all asset are async-loaded, when asset is not loaded, object renders nothing. 
