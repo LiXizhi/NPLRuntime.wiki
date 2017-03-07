@@ -19,10 +19,9 @@ obj:GetAttributeObject():SetField("progress",1);
 ParaScene.Attach(obj);
 ```
 
-Please note all asset are async-loaded, when asset is not loaded, object renders nothing. 
-
 ## Get View Parameters
-
+> Please note all asset are async-loaded, when asset is not loaded, object renders nothing, and following parameters may not be correct when associated mesh asset is not async-loaded.
+ 
 ```lua
 local obj = ParaScene.GetObject("MyPlayer")
 local params = {};
