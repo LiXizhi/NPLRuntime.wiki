@@ -63,7 +63,7 @@ For each active viewport, we do the following:
    
 ### Pipeline customization
 - `RenderImportance` property of ParaObject only affects render order in a given queue. 
-- `RenderOrder` property of ParaObject will affect which queue the object goes into. However, only `RenderOrder>100` is used to insert object to `post render queue`. 
+- `RenderOrder` property of ParaObject will affect which queue the object goes into, as well as the order inside the queue. However, only `RenderOrder>100` is used to insert objects to `post render queue`. 
 
 
 
