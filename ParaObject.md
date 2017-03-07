@@ -30,8 +30,8 @@ param.rotation = obj:GetRotation({})
 param.scaling = obj:GetScale();
 param.facing = obj:GetFacing();	
 param.ViewBox = obj:GetViewBox({});
+local x,y,z = obj:GetViewCenter(); 
 ```
-
 
 ## References:
 More Complete API reference, please see [ParaObject Reference](https://codedocs.xyz/LiXizhi/NPLRuntime/classParaScripting_1_1ParaObject.html)
