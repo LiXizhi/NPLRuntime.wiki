@@ -1,6 +1,6 @@
 # Table of Content
 * [中文手册](NPLGuide_zhCN)
-* [[What is NPL?|WhatIsNPL]]
+* [What is NPL?](WhatIsNPL)
   * [[Install Guide|InstallGuide]]
   * [[Projects written in NPL|projects]]
   * [[NPL vs Lua|NPLVsLua]]
