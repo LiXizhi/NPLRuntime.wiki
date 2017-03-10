@@ -2,7 +2,7 @@
 
 NPL is short for neural parallel language.  
 * NPL is a general-purpose open-source language. Its syntax is 100% compatible with [Lua](http://www.lua.org/). 
-* NPL provides essential functionality for building `3D/2D/Web/Server` [applications](projects/).
+* NPL provides essential functionality for building `3D/2D/Web/Server` [applications](projects).
 * NPL provides rich C/C++ [API](https://codedocs.xyz/LiXizhi/NPLRuntime/) and large collections of [libraries](https://github.com/NPLPackages/main/tree/master/script/ide) written in NPL.
 * NPL is a single language solution for advanced and interactive GUI, complex opengl/DirectX 3D graphics, scalable [webserver](WebServer) and distributed software frameworks. It is cross-platform, [high performance](NPLPerformance), extensible and [debuggable](NPLCodeWiki).
 * NPL is a language system initially designed to operate like the brain. Nodes and connections are ubiquitous; [threading](MultiThreading) and networking logics are hidden from developers.
@@ -51,7 +51,7 @@ this(msg){
 ## Why Should I Use NPL?
 You may write your next big project in NPL, if you meet any following condition, if not all: 
 * If you like truly dynamic language like lua.
-* If you care about C/C++ compatibility and [[performance|NPLPerformance]]. 
+* If you care about C/C++ compatibility and [performance](NPLPerformance). 
 * Coming from the C/C++ world, yet looking for a replacement language for java/C#, that can handle heavy load of 2d/3d graphical client or server applications, easier than C/C++.
 * Looking for a scripting language for both client and server development that is small and easy to deploy on windows and other platforms. 
 * Looking for a dynamic language that can be just-in-time compiled and modified at run time. 
@@ -87,7 +87,7 @@ Communication in NPL is the same as above. Each file can become a neuron file to
 * `Lua`:
   * `Pros`: NPL is 100% compatible with it. Really dynamic language, highly extensible by C/C++, and syntax is clear for C/C++ developers.
   * `Cons`: Born as an embedded language, it does not have a standalone general-purpose runtime with native API support and rich libraries for complex client/server side programming. This is where NPL fits in. 
-* [[Concurrency Model|Concurrency]]: in-depth compare with erlang, GO, scala
+* [Concurrency Model](Concurrency): in-depth compare with erlang, GO, scala
 
 ## References
 Click the links, if you like to read the old history:
