@@ -2,11 +2,11 @@
 NPL Package is a special folder under `npl_packages/[package_name]/`. Files in it are always organized as if they are relative to the working directory. So this folder can be used as a search path directly, or zipped to a `*.zip|pkg` to be used as an [archive file](DeployGuide), or loaded by [file module name](LoadFile) all at the same time.  
 
 NPL package serves following purposes:
-- it provides a way to release your software modules to be used by someone else.
+- it provides a way to buddle and release multiple software modules to be used by someone else.
 - it can be used as additional search path for third-party plugins, which I will explain later. 
 - it provides a way to allow different versions of the same file module to coexist by putting them in different npl packages in a single application. See [[LoadFile]]
 - it provides a way to install third-party modules at development time. 
-
+- it provides a way to share big asset files (like textures, 3d models, audios) between modules, because all npl_packages share the same working directory.
 
 ## Package As Search Path
 Files in `npl_packages/[package_name]` are usually relative to the root working directory. 
