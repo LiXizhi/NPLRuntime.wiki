@@ -69,7 +69,7 @@ Please note, `msg.tid or msg.nid` always match to a single low-level TCP connect
 
 Please see 
 ## Neuron File Visibility
-For security reasons, all neuron files can be activated by other files in the same process. This includes scripts in other local threads of the same process. See also [[MultiThreading]].
+For security reasons, all neuron files can be activated by other files in the same process. This includes scripts in other local threads of the same process. See also [MultiThreading](MultiThreading).
 
 To expose script to remote computers, one needs to do two things. 
 * one is to start NPL server by listening to an IP and port: NPL uses TCP protocol for all communications.  
@@ -207,9 +207,9 @@ local function activate()
 end
 NPL.this(activate);
 ```
-The above server is actually multi-threaded, please see [[MultiThreading]] for details.
+The above server is actually multi-threaded, please see [MultiThreading](MultiThreading) for details.
 
-> The first time, `NPL.activate` calls a new remote server (with which we have not established TCP connection), the message is dropped and returned a non-zero value. `NPLExtension.lua` contains a number of helper functions to help you for sending a guaranteed message, such as `NPL.activate_with_timeout`.You need to include [[commonlib]] to use it.
+> The first time, `NPL.activate` calls a new remote server (with which we have not established TCP connection), the message is dropped and returned a non-zero value. `NPLExtension.lua` contains a number of helper functions to help you for sending a guaranteed message, such as `NPL.activate_with_timeout`.You need to include [commonlib](commonlib) to use it.
 
 ## Trusted Connections and NID
 In the receiver's activate function, it can assign any name or `nid` to incoming connection's NPL runtime. 
@@ -349,4 +349,4 @@ end
 NPL.this(activate)
 ```
 
-For a full-fledged build-in HTTP server framework in NPL, please see [[WebServer]]
+For a full-fledged build-in HTTP server framework in NPL, please see [WebServer](WebServer)
