@@ -13,7 +13,7 @@ To activate the script in a remote computer `B`'s `C` thread, one can use
 NPL.activate("(C)B:helloworld.lua", {});
 ```
 
-For more information, please see [[file activation|ActivationFile]]
+For more information, please see [file activation](ActivationFile)
 
 ## Creating NPL Worker Thread
 NPL worker thread must be created, before messages to it can be processed by script running in that thread. 

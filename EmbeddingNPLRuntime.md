@@ -3,7 +3,7 @@ NPLRuntime comes with a general purpose executable for launching NPL based appli
 
 However, some client application may prefer embedding NPLRuntime in their own executable file, or even as child window of their own application. This is possible via NPLRuntime dll or (`paraengineclient.dll`) under windows platform. 
 
-Please see [[https://github.com/LiXizhi/ParaCraftSDK/blob/master/samples/MyAppExe/MyApp.cpp]] for details. 
+Please see [https://github.com/LiXizhi/ParaCraftSDK/blob/master/samples/MyAppExe/MyApp.cpp](https://github.com/LiXizhi/ParaCraftSDK/blob/master/samples/MyAppExe/MyApp.cpp) for details. 
 
 ```c
 #include "PEtypes.h"
@@ -40,8 +40,8 @@ INT WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR lpCmdLine, INT)
 
 ### Building Custom Executable Application
 To build your custom application, you must download NPLRuntime source code (for header files) and set CMAKE include directory properly. 
-- Download the sample at [[https://github.com/LiXizhi/ParaCraftSDK/blob/master/samples/MyAppExe]]
-- Set CMAKE include directory to [[https://github.com/LiXizhi/NPLRuntime/tree/master/Client/trunk/ParaEngineClient/Core]]
+- Download the sample at [https://github.com/LiXizhi/ParaCraftSDK/blob/master/samples/MyAppExe](https://github.com/LiXizhi/ParaCraftSDK/blob/master/samples/MyAppExe)
+- Set CMAKE include directory to [https://github.com/LiXizhi/NPLRuntime/tree/master/Client/trunk/ParaEngineClient/Core](https://github.com/LiXizhi/NPLRuntime/tree/master/Client/trunk/ParaEngineClient/Core)
 - `paraengineclient.dll` is dynamically loaded at runtime via NPL plugin interface, which means that your executable does not need to link to any library file.  **All you need when embedding NPLRuntime is header files. ** This decouples your host application executable from NPLRuntime library files which may be upgraded separately without rebuilding your host executable. 
    - Main header files: 
       - [IParaEngineCore.h](https://github.com/LiXizhi/NPLRuntime/blob/master/Client/trunk/ParaEngineClient/Core/IParaEngineCore.h)

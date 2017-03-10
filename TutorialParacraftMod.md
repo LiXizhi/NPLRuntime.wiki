@@ -1,7 +1,7 @@
 # Video Tutorial: Create Paracraft Mod
 [video](#)
 
-In this video tutorial, you will learn how to create 3D applications with NPL. Make sure you have read our previous video [[TutorialWebSite]]. This is also going to be a very long video, be prepared and patient!
+In this video tutorial, you will learn how to create 3D applications with NPL. Make sure you have read our previous video [TutorialWebSite](TutorialWebSite). This is also going to be a very long video, be prepared and patient!
 
 ### 3D Graphics Powered By ParaEngine
 NPL's graphics API is powered by a built-in 3D computer game engine called ParaEngine, which is written as early as 2005 (NPL was started in 2004). Its development goes side-by-side with NPL in the same repository. If you read the [source code](https://github.com/LiXizhi/NPLRuntime) of NPLRuntime, you will notice two namespaces called `NPL` and `ParaEngine`.
@@ -11,7 +11,7 @@ In the past years, I have made several attempts to make the ParaEngine portion m
 ### Introducing Our 3D World Editor: Paracraft
 First of all, creating 3D applications isn't easy in general. Fortunately, NPL offers a free and [open source](https://github.com/NPLPackages/paracraft) NPL package called Paracraft, which is 3d world editor written in NPL. 
 
-Paracraft itself is also a standard alone software product for every one (including kids above 7 years old) to create 3D world, animated characters, movies and codes all in a single application. See [[http://www.paracraft.cn/]] for its official website. Actually there are hundreds of interactive 3D worlds, movies and games created by paracraft users without the need of any third-party software. 
+Paracraft itself is also a standard alone software product for every one (including kids above 7 years old) to create 3D world, animated characters, movies and codes all in a single application. See [http://www.paracraft.cn/](http://www.paracraft.cn/) for its official website. Actually there are hundreds of interactive 3D worlds, movies and games created by paracraft users without the need of any third-party software. 
 
 ![image](https://cloud.githubusercontent.com/assets/94537/19154692/2fad2be8-8c0e-11e6-938e-fa0d5ea202ef.png)
 
@@ -56,7 +56,7 @@ git clone https://github.com/LiXizhi/ParaCraftSDK.git
   * In visual studio, select `menu::Tools::Extensions`, and search online for `npl` or `lua` to install following plugins:
 [NPL/Lua language service for visual studio](https://visualstudiogallery.msdn.microsoft.com/7782dc20-924a-4726-8656-d876cdbb3417): this will give you all the syntax highlighting, intellisense and debugging capability for NPL in visual studio. 
 
-see [[Install Guide|InstallGuide]] and [ParaCraftSDK Simple Plugin](https://github.com/LiXizhi/ParaCraftSDK/wiki/TutorialSimplePlugin) for more information.
+see [Install Guide](InstallGuide) and [ParaCraftSDK Simple Plugin](https://github.com/LiXizhi/ParaCraftSDK/wiki/TutorialSimplePlugin) for more information.
 
 ##### Create `HelloWorld` Mod
 - Run `./bin/CreateParacraftMod.bat` and enter the name of your plugin, such as `HelloWorld`. A folder at `./_mod/HelloWorld ` will be generated.
@@ -87,7 +87,7 @@ git clone https://github.com/NPLPackages/paracraft.git
 ```
 You may edit `InstallPackages.bat` to install other packages, and run it regularly to stay up-to-date with git source.  
 
-> it is NOT advised to modify or add files in the ./npl_packages folder, instead create a similar directory structure in your mod directory if you want to add or modify package source code.  Read [[npl_packages]] for how to contribute.
+> it is NOT advised to modify or add files in the ./npl_packages folder, instead create a similar directory structure in your mod directory if you want to add or modify package source code.  Read [npl_packages](npl_packages) for how to contribute.
 
 ##### Setup Project Files
 NPL is a dynamic language, it does not require you to build anything in order to run, so you can create any type of visual studio project you like and begin adding files to it. Open `ModProject.sln` with visual studio in your mod directory, everything should already have been setup for you. You can `Ctrl+F5` to run. 

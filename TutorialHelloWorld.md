@@ -8,7 +8,7 @@ This tutorial demonstrates
 > This article is an aggregates of information you will find in this wiki guide. Skip this tutorial, if you have already read all related pages.
 
 ## Setup Development Environment
-For more information, see [[Install Guide|InstallGuide]].
+For more information, see [Install Guide](InstallGuide).
 
 * Download [ParacraftSDK](https://github.com/LiXizhi/ParaCraftSDK/archive/master.zip)
   * or you can clone it by running: 
@@ -63,4 +63,4 @@ In NPL script, you can reference any file using path relative to the working dir
 ## Further Readings
 [ParacraftSDK](https://github.com/LiXizhi/ParaCraftSDK) contains many example projects written in NPL. 
 * See [ParacraftSDK wiki](https://github.com/LiXizhi/ParaCraftSDK/wiki) site for more details.
-* See [[Source Code Overview | SourceCodeOverview]]
+* See [Source Code Overview](SourceCodeOverview)

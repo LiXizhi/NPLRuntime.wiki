@@ -1,12 +1,12 @@
 # Extending NPLRuntime With C++ Plugins
 
-NPL provides three extensibility modes: (1) NPL scripting  (2) Mono C# dll (3) C++ plugin interface. All of them can be used simultaneously. Please see [[BasicConcept]] for details.
+NPL provides three extensibility modes: (1) NPL scripting  (2) Mono C# dll (3) C++ plugin interface. All of them can be used simultaneously. Please see [BasicConcept](BasicConcept) for details.
 
 ## C++ plugins
 C++ plugins allows us to treat dll/so file as a single script file. We would only want to use it for performance critical tasks or functions that make heavy use of other third-party C/C++ libraries. 
 
 The following is a sample c++ plugin.
-[[https://github.com/LiXizhi/ParaCraftSDK/tree/master/samples/plugins/HelloWorldCppDll]]
+[https://github.com/LiXizhi/ParaCraftSDK/tree/master/samples/plugins/HelloWorldCppDll](https://github.com/LiXizhi/ParaCraftSDK/tree/master/samples/plugins/HelloWorldCppDll)
 
 ```cpp
 #include "stdafx.h"

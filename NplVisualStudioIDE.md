@@ -5,13 +5,13 @@ Although one can use any text editor that support lua syntax highlighting to dev
 - Install visual studio 2015 [community edition here](https://www.visualstudio.com/)
 - In vs, click menu `Tools::Extensions And Update`, click `Online` tab, search for `NPL` in visual studio gallery, you will need to install `NPL_LuaLanguageService` and `NPL_LuaDebuggerPackage`. Alternatively, you can install from following links
    - [NPL/Lua language service for visual studio](https://visualstudiogallery.msdn.microsoft.com/7782dc20-924a-4726-8656-d876cdbb3417): this provide features like syntax highlighting, code-complition, goto definition, etc. 
-   - [NPL Debugger for visual studio](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db): this one provides graphical debugging in visual studio. One can escape this one if [[NPL Http Debugger|DebugAndLog]] is preferred. 
+   - [NPL Debugger for visual studio](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db): this one provides graphical debugging in visual studio. One can escape this one if [NPL Http Debugger](DebugAndLog) is preferred. 
 
 Once installed, you will have a number features as described in the links above. 
 ![NPL language service](https://visualstudiogallery.msdn.microsoft.com/site/view/file/205772/1/NPLLanguageService2.png)
 
 #### Install NPL Debugger
-You need to run as administrator in order to complete installation of `NPL_LuaDebuggerPackage`, please read very carefully [here](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db).  If you still can not get it to work, then use [[NPL Http Debugger|DebugAndLog]] which is the build-in graphical debugger in NPL runtime. 
+You need to run as administrator in order to complete installation of `NPL_LuaDebuggerPackage`, please read very carefully [here](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db).  If you still can not get it to work, then use [NPL Http Debugger](DebugAndLog) which is the build-in graphical debugger in NPL runtime. 
 
 
 ### Creating Your First Project
@@ -21,7 +21,7 @@ All we need is to create an empty visual C++ or C# project/solution, and add our
 You can then configure the `command line program`, `parameters`, `working directory` in the project's property page, so that they point to the proper NPL executable. Then you can use the standard `Ctrl+F5` to launch your specified program. Some people prefer to write `shell script` or `batch files` to launch NPL applications externally. You can use whichever way you find comfortable. Batch file is a more automated way for experienced programmers, since different batch files can bring programmer to a give place of interest faster. 
 
 ### Adding Packages
-Most NPL application needs one or more [[NPL packages|npl_packages]] to run. In most cases, you need at least the [main package](https://github.com/NPLPackages/main). 
+Most NPL application needs one or more [NPL packages](npl_packages) to run. In most cases, you need at least the [main package](https://github.com/NPLPackages/main). 
 
 In your development directory, you can install the main package by following command. 
 ```
@@ -74,11 +74,11 @@ In the top toolbar of `solution explorer` of visual studio, one can click `Show 
 ### Debugging And Setting Breakpoint
 There are two exclusive ways to debug NPL process. 
 - One is to install [NPL_LuaDebuggerPackage](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db)
-- The other is to use the [[NPL Http Debugger|DebugAndLog]]: this is always the recommended way to debug both lua and page script files. 
+- The other is to use the [NPL Http Debugger](DebugAndLog): this is always the recommended way to debug both lua and page script files. 
 
 #### Using NPL HTTP Debugger in Visual Studio
 Make sure you have installed the [NPL/Lua language service for visual studio](https://visualstudiogallery.msdn.microsoft.com/7782dc20-924a-4726-8656-d876cdbb3417).
 
-In visual studio, open your NPL script or page file, right click the line where you want to set breakpoint, and from the context menu, select `NPL Set Breakpoint Here`. See [[NPL Http Debugger|DebugAndLog]] for details. 
+In visual studio, open your NPL script or page file, right click the line where you want to set breakpoint, and from the context menu, select `NPL Set Breakpoint Here`. See [NPL Http Debugger](DebugAndLog) for details. 
 
 ![setbreakpoint](https://cloud.githubusercontent.com/assets/94537/16826877/ccc6e736-49b3-11e6-9937-a72703a84ef2.png)

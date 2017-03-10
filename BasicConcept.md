@@ -24,7 +24,7 @@ A close answer is `lua`; the complete answer is `NPL`.
    * `php` which pre-process code-mixed hyper text into complete programming code.
    * `Scala` to 'Java'
    * `CoffeeScript` to `Javascript`
-* NPL is NOT `meta programming`. But [[NPL web server|WebServer]] library use a similar technique to make coding server web pages that generate HTML5/javascript on the client more easily.  
+* NPL is NOT `meta programming`. But [NPL web server](WebServer) library use a similar technique to make coding server web pages that generate HTML5/javascript on the client more easily.  
 * NPL is not syntactic sugar or meta-programming for concurrent programming library. It is the programmer's job to write or use libraries that support concurrent programming, rather than introducing some non-intuitive syntax to the language itself. 
 
 ## NPL Runtime Architecture

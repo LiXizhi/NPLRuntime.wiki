@@ -1,4 +1,4 @@
-# Table Database
+﻿# Table Database
 `Table database` is implemented in NPL and is the default and recommended database engine. It can be used without any external dependency or configuration. 
 
 ## Introduction to Table Database
@@ -288,7 +288,7 @@ local task = db.User:insertOne(nil, {name="LXZ2", email="sync mode"}, function(e
 Synchronous call will pause the entire NPL thread, and is `NOT` the recommended to use, that is why we disabled this feature by default. 
 
 Instead, during web development, there is another way to use async API in synchronous way, which is to use coroutine.
-In NPL web server, we provide `resume/yield`. See [[NPLServerPage]]'s mixing sync/async code section. 
+In NPL web server, we provide `resume/yield`. See [NPLServerPage](NPLServerPage)'s mixing sync/async code section. 
 
 ### Ranged Query and Pagination
 Paging through your data is one of the most common operations with TableDB. A typical scenario is the need to display your results in chunks in your UI. If you are batch processing your data it is also important to get your paging strategy correct so that your data processing can scale.
@@ -521,7 +521,7 @@ For other single key situations, standard key is recommended. For example, with 
 that belongs to a given `userid` very efficiently, given that each user has far less than 1000 projects.  
 
 ### Database Viewer Tools
-[[NPLCodeWiki]] contains a `db manager` in its tools menu, which can be used to view and modify data, as well as examine and removing `table indices`. It is very important to examine and remove unnecessary indices due to coding mistakes. 
+[NPLCodeWiki](NPLCodeWiki) contains a `db manager` in its tools menu, which can be used to view and modify data, as well as examine and removing `table indices`. It is very important to examine and remove unnecessary indices due to coding mistakes. 
 
 ![image](https://cloud.githubusercontent.com/assets/94537/19043995/0451b770-89c5-11e6-9eed-12ea7faa4302.png)
 
@@ -619,11 +619,11 @@ NPL language itself is designed for parallelism, the current version of tableDB 
 It is hence not hard to use NPL to leverage TableDB to a fully distributed and fault-tolerant database system. 
 
 ### TODO: RAFT implementation coming in 2017
-[[https://raft.github.io/]] is a concensus algorithm that we are going to implement using NPL and TableDB itself to leverage TableDB to support `master/slave` data replication for high-availability database systems. 
+[https://raft.github.io/](https://raft.github.io/) is a concensus algorithm that we are going to implement using NPL and TableDB itself to leverage TableDB to support `master/slave` data replication for high-availability database systems. 
 
 There are many existing distributed SQL server that are built over similar architecture and use [Sqlite](https://www.sqlite.org/famous.html) as the storage engine, like these
-- [[http://www.actordb.com/]] 
-- [[http://www.cortex-ag.com/]]
-- [[https://github.com/rqlite/rqlite]]
+- [http://www.actordb.com/](http://www.actordb.com/) 
+- [http://www.cortex-ag.com/](http://www.cortex-ag.com/)
+- [https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite)
 
 

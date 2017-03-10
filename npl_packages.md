@@ -4,7 +4,7 @@ NPL Package is a special folder under `npl_packages/[package_name]/`. Files in i
 NPL package serves following purposes:
 - it provides a way to buddle and release multiple software modules to be used by someone else.
 - it can be used as additional search path for third-party plugins, which I will explain later. 
-- it provides a way to allow different versions of the same file module to coexist by putting them in different npl packages in a single application. See [[LoadFile]]
+- it provides a way to allow different versions of the same file module to coexist by putting them in different npl packages in a single application. See [LoadFile](LoadFile)
 - it provides a way to install third-party modules at development time. 
 - it provides a way to share big asset files (like textures, 3d models, audios) between modules, because all npl_packages share the same working directory.
 
@@ -20,7 +20,7 @@ in a number of possible locations (see next section), and then add it to the glo
 By default, when NPL starts, it will always try to load the official 'npl_packages/main/' package. 
 So you do not need to call `NPL.load("npl_packages/main/")` in order to use the rich set of open source NPL libraries.
 
-Another way is to load via command line, such as below. See [[NPLCommandLine]]
+Another way is to load via command line, such as below. See [NPLCommandLine](NPLCommandLine)
 ```
 npl loadpackage="npl_packages/paracraft/" dev="/"
 ```
@@ -74,7 +74,7 @@ i.e. If you want other developers' to use your code, you can upload your working
 #### For other developers: 
 > Other developers should merge all used npl_packages to working directory, before releasing their software. 
 
-i.e. It is the developer's job to resolve dependencies, in case multiple versions of the same file exist among used npl_packages. At release time, it is recommended NOT to redistribute the npl_package folder, but copy/merge the content in them to the working directory, pre-compile all source code and package code and/or assets in one or multiple archive files. Please see the [[DeployGuide]] for details. However, if different versions of the same file must coexist, we can use [file-based modules](LoadFile) to distribute in separate `npl_packages` folders.
+i.e. It is the developer's job to resolve dependencies, in case multiple versions of the same file exist among used npl_packages. At release time, it is recommended NOT to redistribute the npl_package folder, but copy/merge the content in them to the working directory, pre-compile all source code and package code and/or assets in one or multiple archive files. Please see the [DeployGuide](DeployGuide) for details. However, if different versions of the same file must coexist, we can use [file-based modules](LoadFile) to distribute in separate `npl_packages` folders.
 
 ## Where To Find NPL Packages
 Each repository under [NPLPackages](https://github.com/NPLPackages/) is a valid npl_package managed by the community.
@@ -93,7 +93,7 @@ git clone https://github.com/NPLPackages/main.git
 See also [paracraft package](https://github.com/NPLPackages/paracraft/wiki) for another example.
 
 ## File-based Modules
-See [[LoadFile]].
+See [LoadFile](LoadFile).
 
 ## How to Contribute
 It is NOT advised to modify or add files in the ./npl_packages folder, instead create a similar directory structure in your project's development directory if you want to add or modify package source code. If you do want to contribute to any npl packages, please fork it on github and send pull requests to its author on github.

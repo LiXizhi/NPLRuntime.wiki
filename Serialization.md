@@ -1,4 +1,4 @@
-# Serialization, Encoding and Logging
+﻿# Serialization, Encoding and Logging
 
 - Serialization: [script/ide/serialization.lua](https://github.com/NPLPackages/main/tree/master/script/ide/serialization.lua)
 - Encoding: [script/ide/Encoding.lua](https://github.com/NPLPackages/main/tree/master/script/ide/Encoding.lua)
@@ -173,7 +173,7 @@ LOG.std(nil,"warn", "sub_system_name", "warning");
 ```
 
 Log redirection and configurations:
-It is also possible to redirect `log.txt` to different files on startup. see [[NPLCommandLine]]
+It is also possible to redirect `log.txt` to different files on startup. see [NPLCommandLine](NPLCommandLine)
 ```lua
 NPL.load("(gl)script/ide/log.lua");
 commonlib.log("hello %s \n", "paraengine")

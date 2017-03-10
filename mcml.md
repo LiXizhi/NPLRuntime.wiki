@@ -1,4 +1,4 @@
-# MCML Markup Language For 2D GUI
+﻿# MCML Markup Language For 2D GUI
 MCML or Micro Cosmos Markup Language is a meta language written in NPL since 2008, since then it has become the standard of writing 2D user interface in NPL. MCML is inspired by early version of ASP.net, however it uses local architecture for local user interface. 
 
 ### Quick Sample
@@ -24,7 +24,7 @@ Here is an example of mcml page in a `.html` file, such as `source/HelloWorldMCM
 </div>
 </pe:mcml>
 ```
-To render the page, one can launch it with a window like below. See [[System.Window]] for details.
+To render the page, one can launch it with a window like below. See [System.Window](System.Window) for details.
 ```lua
 	NPL.load("(gl)script/ide/System/Windows/Window.lua");
 	local Window = commonlib.gettable("System.Windows.Window")
@@ -44,7 +44,7 @@ There two implementations of MCML: `v1` and `v2`. The example above is given by 
 
 
 ### Mcml tags
-There are a number of tags which you can use to create interactive content. Besides, one can also create your own custom tags with UI controls, see [[System.Window]] for details. All mcml build-in tags are in the `pe:` xml namespace, which stands for ParaEngine or pe.
+There are a number of tags which you can use to create interactive content. Besides, one can also create your own custom tags with UI controls, see [System.Window](System.Window) for details. All mcml build-in tags are in the `pe:` xml namespace, which stands for ParaEngine or pe.
 
 - [pe:div](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/mcml/Elements/pe_div.lua)
 - [pe:button](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/mcml/Elements/pe_button.lua)
@@ -127,7 +127,7 @@ end
 ```
 
 ### MCML Layout
-Please see [[System.Window]] first for basic alignment types. There are over 12 different alignment types, which supports automatic resizing of controls according to parent window size. 
+Please see [System.Window](System.Window) first for basic alignment types. There are over 12 different alignment types, which supports automatic resizing of controls according to parent window size. 
 
 - mcml v1 have a `<pe:container>` control which supports all alignment types via `alignment` attribute.
 - mcml v1 and v2's `<div>` supports a limited set of alignment type via `align` and `valign` attribute, where you can align object to left or right.  Please note, due to mcml v1's one pass rendering algorithm, `right` alignment only works when parent width is fixed sized. mcml v2 does not have this limitation because it uses two pass algorithm. A workaround for mcml v1 is to use `<pe:container>` instead of `<div>` and use `alignment` for right alignment. 

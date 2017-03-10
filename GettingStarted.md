@@ -5,7 +5,7 @@ The syntax of NPL is 100% compatible with lua. If you are unfamiliar with lua, t
 
 ## NPL/Lua Syntax in 15 minutes
 
-The following NPL code is modified from [[http://learnxinyminutes.com/]]
+The following NPL code is modified from [http://learnxinyminutes.com/](http://learnxinyminutes.com/)
 
 ~~~lua
 -- Two dashes start a one-line comment.
@@ -336,7 +336,7 @@ We have developed NPL Code Wiki to help you learn and practice NPL.
 To launch NPL Code Wiki, you need to 
 * install [Paracraft](http://www.paracraft.cn) 
 * create an empty world or load online world like [this one (HourOfCode)](https://github.com/LiXizhi/HourOfCode/wiki)
-* press F11 to launch [[NPL Code Wiki|NPLCodeWiki]].
+* press F11 to launch [NPL Code Wiki](NPLCodeWiki).
 
 You can then enter any NPL code in the console. See below:
 

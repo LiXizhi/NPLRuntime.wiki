@@ -32,7 +32,7 @@ NPL.load("(gl)script/kids/ParaWorldCore.lua");
 ## Documentation
 NPL libraries are themselves written in pure NPL scripts. They usually have no external dependencies, but on the low level NPL API provided by NPL runtime. These API is in turn implemented in C/C++ in cross-platform ways. 
 
-> The documentation for low level API is here [[https://codedocs.xyz/LiXizhi/NPLRuntime/modules.html]]
+> The documentation for low level API is here [https://codedocs.xyz/LiXizhi/NPLRuntime/modules.html](https://codedocs.xyz/LiXizhi/NPLRuntime/modules.html)
 
 However, it is not particularly useful to read low level API. All you need to do it is to glance over it, and then dive into the source code of NPL libraries [here](https://github.com/LiXizhi/ParaCraftSDK/tree/master/src/script). 
 

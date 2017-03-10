@@ -1,5 +1,5 @@
 # Debugging And Logs
-There are many ways to debug your NPL scripts, including printing logs, via [[NPL Code Wiki|NPLCodeWiki]], or via IDE like visual studio or vscode, etc.  
+There are many ways to debug your NPL scripts, including printing logs, via [NPL Code Wiki](NPLCodeWiki), or via IDE like visual studio or vscode, etc.  
 
 ## Logs in NPL
 `log.txt` file is the most important place to look for errors. When your application starts, NPL runtime will create a new `log.txt` in the current working directory. 
@@ -27,7 +27,7 @@ A good practice is to insert permanent log line with debug level set to `debug` 
 ## Use A Graphical Debugger
 
 ### HTTP Debugger in NPL Code Wiki
-Sometimes inserting temporary log lines into code can be inefficient. One can also use NPL HTTP debugger to debug code via HTTP in a HTML5 web browser with nice GUI. NPL HTTP Debugger allows you to debug remote process, such as debugging linux/android/ios NPL process on a windows or mac computer. See [[NPLCodeWiki]] for details.
+Sometimes inserting temporary log lines into code can be inefficient. One can also use NPL HTTP debugger to debug code via HTTP in a HTML5 web browser with nice GUI. NPL HTTP Debugger allows you to debug remote process, such as debugging linux/android/ios NPL process on a windows or mac computer. See [NPLCodeWiki](NPLCodeWiki) for details.
 
 ![npldebugger](https://cloud.githubusercontent.com/assets/94537/14600035/5c626b10-058d-11e6-886f-be5954010bf4.png)
 
@@ -42,7 +42,7 @@ If you have started your NPL process, visual studio will open the HTTP debugger 
 ![httpdebugger](https://cloud.githubusercontent.com/assets/94537/16826881/d7df6e04-49b3-11e6-881b-7c07324994d4.png)
 
 ### Debugger Plugin for Visual Studio 
-We also provide open source NPL debugger plugins that is integrated with visual studio and vscode, see [[InstallGuide]] for details.However, it is a little complex to install visual studio debugger plugin, please follow instruction [here: How To Install NPL Debugger for VS](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db)
+We also provide open source NPL debugger plugins that is integrated with visual studio and vscode, see [InstallGuide](InstallGuide) for details.However, it is a little complex to install visual studio debugger plugin, please follow instruction [here: How To Install NPL Debugger for VS](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db)
 
 Once installed, you can debug by selecting from visual studio menu `Tools::Launch NPL Debugger...`
 

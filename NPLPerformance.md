@@ -1,4 +1,4 @@
-# NPL Runtime Performance Compare
+﻿# NPL Runtime Performance Compare
 
 ## High-Performance JIT Compiler
 NPL syntax is 100% compatible with Lua, therefore it can be configured to utilize JIT compiler (Luajit). 
@@ -32,7 +32,7 @@ These benchmarks, while not comprehensive, do test compiler performance on a ran
 
 
 ## NPL Database Performance
-More information, please see [[UsingTableDatabase]]
+More information, please see [UsingTableDatabase](UsingTableDatabase)
 
 Following is tested on my Intel-i7-3GHZ CPU. See [test folder](https://github.com/NPLPackages/main/blob/master/script/ide/System/Database/test/test_TableDatabase.lua) for test source code.
 
@@ -55,7 +55,7 @@ Following is averaged value from 100000+ operations in a single thread
 
 ## NPL Web Server Performance
 
-The following is done using ApacheBench (AB tool) with 5000 requests and 1000 concurrency on a 1 CPU 1GB memory virtual machine. The queried content is [[http://paracraft.wiki/]], which is a fairly standard dynamic web page. 
+The following is done using ApacheBench (AB tool) with 5000 requests and 1000 concurrency on a 1 CPU 1GB memory virtual machine. The queried content is [http://paracraft.wiki/](http://paracraft.wiki/), which is a fairly standard dynamic web page. 
 
 ```
 root@iZ62yqw316fZ:/opt/paracraftwiki# ab -n 5000 -c 1000 http://paracraft.wiki/
@@ -88,7 +88,7 @@ Transfer rate:          40538.43 [Kbytes/sec] received
 ```
 ## References
 There are a few benchmark compare sites: 
-- [[https://github.com/attractivechaos/plb]]: [[algorithm compare |http://attractivechaos.github.io/plb/]]
+- [https://github.com/attractivechaos/plb](https://github.com/attractivechaos/plb): [algorithm compare](http://attractivechaos.github.io/plb/)
 - [TechEmpower](https://github.com/TechEmpower/FrameworkBenchmarks): compare web server framework only
 - [Luajit Performance](http://luajit.org/performance.html)
 - [Computer benchmark game](http://benchmarksgame.alioth.debian.org/): No luajit.

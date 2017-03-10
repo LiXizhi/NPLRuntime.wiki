@@ -1,5 +1,5 @@
 # System Library
-All system library is contained in the [main](https://github.com/NPLPackages/main) package. See [[here|npl_packages]] for how to install packages. 
+All system library is contained in the [main](https://github.com/NPLPackages/main) package. See [here](npl_packages) for how to install packages. 
 
 ## Commonly used packages
 

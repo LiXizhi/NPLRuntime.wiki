@@ -1,11 +1,11 @@
 # Networking 
-> This topic is FAQ to networking API, please see [[Activation File|ActivationFile]] for real guide of remote communications. 
+> This topic is FAQ to networking API, please see [Activation File](ActivationFile) for real guide of remote communications. 
 
 In NPL, you do not need to create any sockets or writing message loops for communication with remote computers. 
-Instead, all communications are managed by NPL very efficiently (see [[NPLArchitecture]] for details). Users only need one [single function](ActivationFile) to establish connection, authenticate and communicate with remote computers. 
+Instead, all communications are managed by NPL very efficiently (see [NPLArchitecture](NPLArchitecture) for details). Users only need one [single function](ActivationFile) to establish connection, authenticate and communicate with remote computers. 
 
 ## Initialize Networking Interface
-By default, NPL is started without listening on any port, unless you called some library, such as the [[WebServer]]. 
+By default, NPL is started without listening on any port, unless you called some library, such as the [WebServer](WebServer). 
 To enable networking in NPL, one needs to call
 ```lua
 -- a server that listen on 8080 for all IP addresses
@@ -16,10 +16,10 @@ The client also needs to call `NPL.StartNetServer`.
 -- a client that does not listen on any port. Just start the network interface. 
 NPL.StartNetServer("127.0.0.1", "0");
 ```
-Please see [[Activation File|ActivationFile]] for details. 
+Please see [Activation File](ActivationFile) for details. 
 
 ### Server Parameters
-The following is from [[WebServer]]'s config file. You can have a general picture of what is configurable in NPL. 
+The following is from [WebServer](WebServer)'s config file. You can have a general picture of what is configurable in NPL. 
 ```xml
     <!--HTTP server related-->
     <table name='NPLRuntime'>

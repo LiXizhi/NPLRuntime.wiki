@@ -1,7 +1,7 @@
 # NPL Load File
 In NPL code, one may call something like `NPL.load("script/ide/commonlib.lua")` to load a file. 
 All NPL code needs to be compiled in order to run. `NPL.load` does following things automatically for you. 
-- find the correct file either in NPL zip package or according to NPL search path defined in [[npl_packages]] and automatically use precompiled binary version (`*.o`) if available (see [[DeployGuide]]).
+- find the correct file either in NPL zip package or according to NPL search path defined in [npl_packages](npl_packages) and automatically use precompiled binary version (`*.o`) if available (see [DeployGuide](DeployGuide)).
    - relative path is supported, but only recommended for private files, such as `NPL.load("./A.lua") or NPL.load("../../B.lua")`
    - when using relative path, file extension can be omitted, where *.npl and *.lua are searched, such as `NPL.load("./A") or NPL.load("../../B")`
 - automatically resolve recursion.(such as File A load File B, while B also load A).
@@ -41,7 +41,7 @@ NPL.load(filePath, bReload)
 ### Code Injection Model
 Since, in NPL/lua, table and functions are first class object, we use a very flexible code injection model to manage all dynamically loaded code during the life time of an application. 
 
-To inject new code, we use method like `commonlib.gettable`, `commonlib.inherit`, please see [[ObjectOriented]] for details. The developer should ensure they inject their code with unique names (such as `CompanyName.AppName.ModuleName` etc). In other words, do not pollute the global table. 
+To inject new code, we use method like `commonlib.gettable`, `commonlib.inherit`, please see [ObjectOriented](ObjectOriented) for details. The developer should ensure they inject their code with unique names (such as `CompanyName.AppName.ModuleName` etc). In other words, do not pollute the global table. 
 
 To reference these code, the user needs to call `NPL.load` as well as `commonlib.gettable` to create a local stub variable in the file scope. Please note, due to `NPL.load` order, the stub may be created before the actual code is injected into it. 
 
@@ -82,7 +82,7 @@ function UserClass:ctor()
 end
 ```
 
-> please see [[ObjectOriented]] for details. 
+> please see [ObjectOriented](ObjectOriented) for details. 
 
 
 ## File-based Modules
@@ -208,7 +208,7 @@ code inside npl_packages/xxx/ folder always use local `npl_mod` and local npl_pa
 
 Here is an [example of npl_mod](https://github.com/NPLPackages/main/tree/master/npl_mod/sample_mod) in main package
 
-For more information on NPL packages, please see [[npl_packages]]
+For more information on NPL packages, please see [npl_packages](npl_packages)
 
 ### When to Use `require`
 `require` is Lua's way to load a file based module. NPL hooks into this function to always call `NPL.load` with the same input before passing down. More specifically, NPL injects a custom loader (at index 2) into the lua's `package.loaders`. So calling `require` is almost identical to calling `NPL.load` so far, except that multiple code versions can not coexist.
@@ -222,4 +222,4 @@ Moreover, some application may need to create sandbox environment to isolate cod
 
 Different NPL applications may have their own sandbox environments, which have their own dedicated global tables, for example all `*.page` files use a separate global table per URL request in NPL Web Server App.
 
-Finally, require` is slow and uses different search paths than NPL; while NPL.load is fast and honors precompiled code either in package zip file or in search paths defined in [[npl_packages]], and consistent on all platforms. 
+Finally, require` is slow and uses different search paths than NPL; while NPL.load is fast and honors precompiled code either in package zip file or in search paths defined in [npl_packages](npl_packages), and consistent on all platforms. 

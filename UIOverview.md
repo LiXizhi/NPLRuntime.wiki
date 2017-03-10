@@ -12,6 +12,6 @@ Moreover, there are a number of high-level graphical libraries written in NPL wh
    - One new implementation is based on Painting API,  in `System.Window.mcml` namespace. 
 
 ## Further Reading
-- [[Low-level drawing API | DrawingAPI]]
-- [[UI Controls | System.Window]]
-- [[mcml]]
+- [Low-level drawing API](DrawingAPI)
+- [UI Controls](System.Window)
+- [mcml](mcml)

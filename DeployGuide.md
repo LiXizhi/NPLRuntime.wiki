@@ -35,7 +35,7 @@ NPL.load("pluginABC.pkg");
 -- or using explicit calls
 ParaAsset.OpenArchive("pluginABC.pkg", true);
 ```
-The second parameter is whether to use relative path in archive files. (i.e. file path in archive file are relative to the containing directory). Search paths, such as from [[npl_packages]] are honored when loading archives.
+The second parameter is whether to use relative path in archive files. (i.e. file path in archive file are relative to the containing directory). Search paths, such as from [npl_packages](npl_packages) are honored when loading archives.
 
 ## Deploy NPLRuntime Side-By-Side
 Deploying NPL Runtime side-by-side is as easy as copying all executable files to the application directory.

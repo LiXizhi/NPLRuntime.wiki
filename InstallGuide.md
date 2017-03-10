@@ -40,7 +40,7 @@ NPLRuntime\install.bat
 - Compiling from source code is always the latest version (recommended for serious developers), see next section.
 
 #### On 64bits version
-To build 64bits version of NPLRuntime, you need to build from source code (see next section), or download prebuild version from [[http://www.paracraft.cn]]. 
+To build 64bits version of NPLRuntime, you need to build from source code (see next section), or download prebuild version from [http://www.paracraft.cn](http://www.paracraft.cn). 
 
 Our current build target for public users is still 32bits on windows platform. 
 

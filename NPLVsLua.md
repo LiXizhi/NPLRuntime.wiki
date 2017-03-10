@@ -12,8 +12,8 @@ For example, some version of JAVA, python, mono C#, objective C are first compil
 ### Facts about NPL vs Lua:
 - NPL provides its own set of libraries written in NPL scripts, whose syntax is 100% compatible with Lua. This means that one can use any existing Lua code in NPL script, but the reverse is NOT possible. 
 - NPL runtime has over 700 000 lines of C/C++ [NPL Host API](https://codedocs.xyz/LiXizhi/NPLRuntime/) code (not counting third-party library files), on which all  NPL library files depends on. In NPL, we advise writing NPL modules in our recommend way, rather than using Lua's `require` function to load any external third-party modules. 
-- NPL library has over 1 000 000 lines of NPL script code covering many aspects of general-purpose programming. They are distributed as open source [[NPL packages|npl_packages]]. You are welcome to contribute your own NPL package utilizing our rich set of host API and libraries.
-- NPL provides both non-preemptive and [[preemptive programming paradigm|Concurrency]] that is not available in Lua. 
+- NPL library has over 1 000 000 lines of NPL script code covering many aspects of general-purpose programming. They are distributed as open source [NPL packages](npl_packages). You are welcome to contribute your own NPL package utilizing our rich set of host API and libraries.
+- NPL provides both non-preemptive and [preemptive programming paradigm](Concurrency) that is not available in Lua. 
 - NPL has built-in support for multi-threading and message passing system that is not available in lua.
 - Finally, NPL loves Lua syntax. By default all NPL script files has `.lua` extension for ease of editing. Whenever possible, NPL will not deviate its syntax from lua. However, in case, NPL extends Lua syntax, NPL script file will use a different file extension. For example, `*.page`, `*.npl` are used just in case the script uses Non-Lua compatible syntax. 
 
@@ -24,7 +24,7 @@ NPL runtime state can run on top of three compiler frameworks simultaneously:
 - Lua/Luajit compiler
 - C/C++
 - Mono/C# compiler
-Which means that you can write code with all NPL API and framework features in either of the above three compilers, and these code can communicate with one another with `NPL.activate` in the same NPL runtime process.  Please see [[NPL Architecture|NPLArchitecture]] for details. 
+Which means that you can write code with all NPL API and framework features in either of the above three compilers, and these code can communicate with one another with `NPL.activate` in the same NPL runtime process.  Please see [NPL Architecture](NPLArchitecture) for details. 
 
 > Code targeting C/C++ should be pre-compiled. The other two can be compiled on the fly. 
 

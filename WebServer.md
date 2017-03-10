@@ -27,7 +27,7 @@ yield();
 assert(value == "Set");
 ```
 
-Please note, `resume/yield` is NOT the ones as in multithreaded programming where locks and signals are involved. It is a special `coroutine` internally; the code is completely lock-free and the thread is `NOT` waiting but processing other URL requests. Please see [[NPLServerPage]] for details. 
+Please note, `resume/yield` is NOT the ones as in multithreaded programming where locks and signals are involved. It is a special `coroutine` internally; the code is completely lock-free and the thread is `NOT` waiting but processing other URL requests. Please see [NPLServerPage](NPLServerPage) for details. 
 
 ### Self-Contained Client/Server Solution
 
@@ -191,7 +191,7 @@ The output of above server page, when viewed in a web browser, such as `http://l
 ### Web Server Source Code
  * [script/apps/WebServer](https://github.com/LiXizhi/ParaCraftSDK/tree/master/src/script/apps/WebServer): implementation of a web server (like Apache) in NPL. 
  * [script/apps/WebServer/WebServer.lua](https://github.com/LiXizhi/ParaCraftSDK/tree/master/src/script/apps/WebServer/WebServer.lua): entry file
- * [script/apps/WebServer/admin](https://github.com/LiXizhi/ParaCraftSDK/tree/master/src/script/apps/WebServer/admin): A php-like web site framework in NPL. See [[AdminSiteFramework]] for details
+ * [script/apps/WebServer/admin](https://github.com/LiXizhi/ParaCraftSDK/tree/master/src/script/apps/WebServer/admin): A php-like web site framework in NPL. See [AdminSiteFramework](AdminSiteFramework) for details
 
 
 ## Introduction
@@ -204,7 +204,7 @@ See below:
 ## Website Examples
    - [WebServerExample](https://github.com/NPLPackages/WebServerExample): a sample web site with NPL code wiki
    - [Wikicraft](https://github.com/tatfook/wikicraft): full website example
-   - `script/apps/WebServer/admin` is a NPL based web site framework similar to the famous `WordPress.org`. It is recommended that you xcopy all files in it to your own web root directory and work from there. See [[AdminSiteFramework]] for details.
+   - `script/apps/WebServer/admin` is a NPL based web site framework similar to the famous `WordPress.org`. It is recommended that you xcopy all files in it to your own web root directory and work from there. See [AdminSiteFramework](AdminSiteFramework) for details.
    - `script/apps/WebServer/test` is a test site, where you can see the test code. 
 
 ## starting a web server programmatically
@@ -216,7 +216,7 @@ Starting server from a web root directory:
 Open `http://localhost:8099/helloworld.lua` in your web browser to test. See `log.txt` for details.
 
 There can be a `webserver.config.xml` file in the web root directory. see below.
-if no config file is found, [`default.webserver.config.xml`](https://github.com/NPLPackages/main/blob/master/script/apps/WebServer/default.webserver.config.xml) is used, which will redirect all request without extension to `index.page` and serve *.lua, *.page, and all static files in the root directory and it will also host NPL code wiki at [[http://127.0.0.1:8099]]. 
+if no config file is found, [`default.webserver.config.xml`](https://github.com/NPLPackages/main/blob/master/script/apps/WebServer/default.webserver.config.xml) is used, which will redirect all request without extension to `index.page` and serve *.lua, *.page, and all static files in the root directory and it will also host NPL code wiki at [http://127.0.0.1:8099](http://127.0.0.1:8099). 
 
 #### starting a web server from command line
 You can bootstrap a webserver using the buildin file, run following commmand:

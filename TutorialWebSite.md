@@ -9,10 +9,10 @@ In this video tutorial, you will learn how to create a web site like [this](http
 - Use table database
 - MVC frameworks for serious web development
 
-> For complete explanation behind the scene, please read [[WebServer]]
+> For complete explanation behind the scene, please read [WebServer](WebServer)
 
 ### Setup NPL web development environment
-For more information, see [[Install Guide|InstallGuide]]. The following is only about setting up the recommended IDE under win32. 
+For more information, see [Install Guide](InstallGuide). The following is only about setting up the recommended IDE under win32. 
 
 * Install [Git](https://git-scm.com/) so that you can call `git` command from your cmd line.
 * Download [ParacraftSDK](https://github.com/LiXizhi/ParaCraftSDK/archive/master.zip)
@@ -37,8 +37,8 @@ There are two ways to do it. Please use `the lazy way` but read `the manual one`
 - cd into the source directory and run `./update_packages.bat`
 - open the `sln` file with visual studio
 - run `start.bat`, you will see the npl server started. 
-   - visit [[http://localhost:8099]] for the main site.
-   - visit [[http://127.0.0.1:8099]] for the NPL code wiki web site. 
+   - visit [http://localhost:8099](http://localhost:8099) for the main site.
+   - visit [http://127.0.0.1:8099](http://127.0.0.1:8099) for the NPL code wiki web site. 
 - rename the project to your preferred name and begin coding in the `./www` folder. (see next chapter) 
 - finally, see the `configure the project property` step in `the manual one` section.
 
@@ -60,7 +60,7 @@ git clone https://github.com/NPLPackages/main.git
 - add main project at `npl_packages/main/*.csproj` to your newly created solution file, so that you have all the source code of NPL and NPL web server for debugging and documentation. **Reopen your visual studio solution file for NPL documentation intellisense to take effect.** 
 - create `www/` directory and add `index.page` file to it. 
 - Press `Ctrl+F5` in visual studio, and you will launch the web server. 
-   - visit [[http://localhost:8099/index.page]] in your browser.
+   - visit [http://localhost:8099/index.page](http://localhost:8099/index.page) in your browser.
 
 ### NPL server page programming model
 NPL web server itself is an open source application written completely in NPL. For its complete source code, please see `script/apps/WebServer/WebServer.lua` in the [main](https://github.com/NPLPackages/main/) npl_package.
@@ -70,15 +70,15 @@ So to start a website in a given folder such as `./www/`, we need to call
 npl bootstrapper="script/apps/WebServer/WebServer.lua" port="8099" root="www/"
 ```
 Normally, we also need to place a file called `webserver.config.xml` in the web root folder.
-If no config file is found, [`default.webserver.config.xml`](https://github.com/NPLPackages/main/blob/master/script/apps/WebServer/default.webserver.config.xml) is used, which will redirect all request without extension to `index.page` and serve `*.npl`, `*.page`, and all static files in the root directory and it will also host NPL code wiki at [[http://127.0.0.1:8099]]. For more information, please see [[WebServer]]
+If no config file is found, [`default.webserver.config.xml`](https://github.com/NPLPackages/main/blob/master/script/apps/WebServer/default.webserver.config.xml) is used, which will redirect all request without extension to `index.page` and serve `*.npl`, `*.page`, and all static files in the root directory and it will also host NPL code wiki at [http://127.0.0.1:8099](http://127.0.0.1:8099). For more information, please see [WebServer](WebServer)
 
 #### Play with Mixed Code Web Programming
-NPL server page is a mixed HTML/NPL file, usually with the extension `.page`. You can now play with it by creating new `*.page` file in `./www/` directory under visual studio. For more information, see [[NPLServerPage]].
+NPL server page is a mixed HTML/NPL file, usually with the extension `.page`. You can now play with it by creating new `*.page` file in `./www/` directory under visual studio. For more information, see [NPLServerPage](NPLServerPage).
 
 **Intellisense in visual studio** 
 
 If you have installed NPL language service plugin and added main package csproj to your solution, you should already noticed intellisense in your visual studio IDE for all `*.lua, *.npl, *.page` files. 
-Everything under `./Documentation` folder is used for auto-code completion.  Please see `npl_packages/main/Documentation/`, you can also add your own intellisense by adding xml files to your own project's './Documentation' folder. For more information, please see [[NplVisualStudioIDE]].
+Everything under `./Documentation` folder is used for auto-code completion.  Please see `npl_packages/main/Documentation/`, you can also add your own intellisense by adding xml files to your own project's './Documentation' folder. For more information, please see [NplVisualStudioIDE](NplVisualStudioIDE).
 
 ![NPL language service](https://visualstudiogallery.msdn.microsoft.com/site/view/file/205772/1/NPLLanguageService2.png)
 
@@ -114,7 +114,7 @@ echo ("</body></html>");
 When running above page script, `echo` command will generate the final HTML response text to be sent back to client. 
 
 #### Internals and Performance
-Normally, a single NPL server can serve over 1000 dynamic page requests per seconds and with millions of concurrent connections (limited by your OS). It can serve over 40000 req/sec if it is very simple dynamic page without database query. See [[NPLPerformance]] and [[WebServer]] for details. 
+Normally, a single NPL server can serve over 1000 dynamic page requests per seconds and with millions of concurrent connections (limited by your OS). It can serve over 40000 req/sec if it is very simple dynamic page without database query. See [NPLPerformance](NPLPerformance) and [WebServer](WebServer) for details. 
 
 Unlike other preprocessed page language like `PHP`, database queries inside npl page file are actually invoked asynchronously, but written in the more human-friendly synchronous fashion. Please see `Use table database` chapter for details.
 
@@ -130,7 +130,7 @@ Most page errors are rendered to the HTTP stream, which is usually directly visi
 
 ![setbreakpoint](https://cloud.githubusercontent.com/assets/94537/16826877/ccc6e736-49b3-11e6-9937-a72703a84ef2.png)
 
-Please see [[DebugAndLog]] for general purpose NPL debugging. 
+Please see [DebugAndLog](DebugAndLog) for general purpose NPL debugging. 
 
 ### Use table database
 Table database is written in NPL and is the default and recommended database engine for your website. It can be used without any external dependency or configuration. 
@@ -175,7 +175,7 @@ err, users = yield(); -- async wait when job is done
 </body>
 </html>
 ```
-Try above code. See [[UsingTableDatabase]] for details.
+Try above code. See [UsingTableDatabase](UsingTableDatabase) for details.
 
 ### MVC frameworks for serious web development
 There are many ways to write MVC framework with NPL. For robust web development, we will introduce the MVC coding style used in [this](https://github.com/tatfook/wikicraft) sample web site. 

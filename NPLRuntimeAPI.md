@@ -34,14 +34,14 @@ It is like a GDI engine used by 2D Engine for drawing 2D and simple 3d objects, 
 * MinisceneGraph: it is a simplified version of SceneObject, which usually manages a small number of 3d objects which can be rendered separately in to a 2D texture. 
 * TerrainEngine: infinitely large terrain with a heightmap, and multiple texture layers. It is rendered with dynamic level-of-detail algorithm.
 * Other Scene objects:
-* [[BlockEngine]]: it manages rendering of `32000x32000x256` blocks. 
+* [BlockEngine](BlockEngine): it manages rendering of `32000x32000x256` blocks. 
    * BlockRegion: manages `512x512x256` blocks, which are saved into a single file
    * ChunkColumn: `16x16x256`
    * Chunk: `16x16x16`, a static renderable object.
 
 ### Physics Engine
 It uses the open source Bullet physics engine for static mesh objects in the scene. 
-Block physics is handled separately by the [[BlockEngine]] itself. 
+Block physics is handled separately by the [BlockEngine](BlockEngine) itself. 
 
 ### Asset Management:
 Usually each static asset file is a asset entity. `AssetEntity` is the based class to all assets in the system. Assets provides data and sometimes rendering methods to be used any other 2d/3d objects. 
