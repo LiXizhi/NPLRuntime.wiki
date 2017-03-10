@@ -60,11 +60,11 @@
   * [NPL Admin Site](AdminSiteFramework)
   * [Using TableDatabase](UsingTableDatabase)
   * [Using MySql](UsingMySql)
-  * [[HTTPS SSL Server|SecureDeployServer]]
-* [[Resources]]
+  * [HTTPS SSL Server](SecureDeployServer)
+* [Resources](Resources)
   * [NPL Reference](https://codedocs.xyz/LiXizhi/NPLRuntime/)
   * [ParaEngine Book](http://lixizhi.github.io/downloads/DisGameEngineVol1_review.pdf)
-  * [[References]]
-  * [[NPL Performance|NPLPerformance]]
-  * [[ParacraftSnippets]]
+  * [References](References)
+  * [NPL Performance](NPLPerformance)
+  * [ParacraftSnippets](ParacraftSnippets)
 * [Join Us](https://github.com/LiXizhi/ParaCraft/wiki/JoinUs)
