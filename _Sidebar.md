@@ -1,4 +1,4 @@
-## Table of Content
+# Table of Content
 * [中文手册](NPLGuide_zhCN)
 * [[What is NPL?|WhatIsNPL]]
   * [[Install Guide|InstallGuide]]
