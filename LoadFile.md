@@ -222,4 +222,4 @@ Moreover, some application may need to create sandbox environment to isolate cod
 
 Different NPL applications may have their own sandbox environments, which have their own dedicated global tables, for example all `*.page` files use a separate global table per URL request in NPL Web Server App.
 
-Finally, require` is slow and uses different search paths than NPL; while NPL.load is fast and honors precompiled code either in package zip file or in search paths defined in [npl_packages](npl_packages), and consistent on all platforms. 
+Finally, `require` is slow and uses different search paths than NPL; while `NPL.load` is fast and honors precompiled code either in package zip file or in search paths defined in [npl_packages](npl_packages), and consistent on all platforms. 
