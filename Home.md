@@ -4,6 +4,8 @@ NPL or Neural Parallel Language is an open source, fast, general purpose scripti
 
 > NPL技术交流QQ群 543474853
 
+> NPL wiki is also available at [[http://docs.paraengine.com/]], you can also perform full-text search in the search bar.
+
 ### Install Guide
 ```
 git clone https://github.com/LiXizhi/NPLRuntime.git
