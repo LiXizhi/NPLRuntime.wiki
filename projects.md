@@ -16,7 +16,8 @@ I am using it to promote NPL language in self learning college to teach students
 ## KeepWork 
 * Started: 2016-present
 * Website: [keepwork.com](http://keepwork.com)
-Keep work is personal web site builder & data sharing service using markdown with lots of extensions and distribute git like github pages. Project is still in development. It is a web site developed using [NPL web framework](WebServer) and [TableDatabase](UsingTableDatabase). 
+
+Keepwork (old name is wikicraft) is a personal web site builder & data sharing service using markdown with lots of extensions and distribute-git like github's spoke. Project is still in development. It is a web site developed using [NPL web framework](WebServer) and [TableDatabase](UsingTableDatabase). 
 
 ## Magic Haqi
 * Started: 2009-2014 (still operating)
