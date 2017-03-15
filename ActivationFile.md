@@ -88,7 +88,7 @@ The second parameter to `NPL.AddPublicFile` is an integer, which is transmitted 
 > Please note, that file name must be relative to working directory. such as `NPL.AddPublicFile("script/test/test.lua", 1)`. Absolute path is not supported at the moment.
 
 ## Activating remote file
-Once a server NPL runtime exposes a public file, other client NPL runtime can activate it with the `NPL.activate` function. Please note that, an NPL runtime can be both server and client. The one who started the connection is usually called server. Pure client must also call `NPL.StartNetServer` in order to activate the server. But it can specify `port="0"` to indicate that it will not listen for incoming connections.
+Once a server NPL runtime exposes a public file, other client NPL runtime can activate it with the `NPL.activate` function. Please note that, an NPL runtime can be both server and client. The one who started the connection is usually called client. Pure client must also call `NPL.StartNetServer` in order to activate the server. But it can specify `port="0"` to indicate that it will not listen for incoming connections.
 
 However, on the client, we need to assign a local name to the remote server using the `NPL.AddNPLRuntimeAddress`, so that we can refer to this server by name in all subsequent `NPL.activate` call. 
 
