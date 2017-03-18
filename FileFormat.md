@@ -12,6 +12,53 @@ ParaEngine supports following built-in or standard file format.
 - BMAX (*.bmax): This is our built-in block max file format, which is used exclusively by Paracraft application for storing static and animated blocks. 
 - STL format (*.stl): This is a file format used for 3d printing.
 
+### Reading ParaX file content from NPL script
+It is possible to read binary data from ParaX file from NPL script. See following for details:
+[[https://github.com/NPLPackages/main/blob/master/script/ide/System/Scene/Assets/ParaXModelAttr.lua]]
+
+ParaXModelAttr can be used to get information of ParaX Model asset file. It can be used to dump textures, vertices, matrices, bones, etc. 
+There are two sets of API, one is cdata API, the other is scripting API. 
+- cdata API function name is like xxxCData: such as GetObjectNumCData is very fast, it uses the same data reference to internal C++ ParaXModel without any memory allocation. 
+Thus providing a way to read/write big C++ data without any memory allocation on scripting environment. 
+Thanks to luajit ffi, the speed of referencing cdata field is close to native C++ speed.
+- scripting API function name is like xxx: such as ParaXModelAttr:GetVertices() will copy cdata into standard lua table and cache the result, which could be slow and requires lots of memory allocations. 
+
+
+```lua
+-- Example 1: load from cdata into npl table objects
+NPL.load("(gl)script/ide/System/Scene/Assets/ParaXModelAttr.lua");
+local ParaXModelAttr = commonlib.gettable("System.Scene.Assets.ParaXModelAttr");
+local attr = ParaXModelAttr:new():initFromPlayer(ParaScene.GetPlayer())
+echo(attr:GetObjectNum());
+echo(attr:GetRenderPasses());
+echo(attr:GetGeosets());
+for i=1, attr:GetObjectNum().nTextures do
+	echo({texture = attr:GetTextureName(i-1)});
+end
+for i=1, attr:GetObjectNum().nBones do
+	local bone = attr:GetBone(i-1);
+	echo({bone_name = bone:GetField("name", ""), PivotPoint = bone:GetField("PivotPoint", {}), ParentIndex = bone:GetField("ParentIndex", -1) });
+end
+echo(attr:GetVertices());
+echo(attr:GetIndices());
+-- Example 2: loading from a given *.x or *.fbx file. 
+NPL.load("(gl)script/ide/System/Scene/Assets/ParaXModelAttr.lua");
+local ParaXModelAttr = commonlib.gettable("System.Scene.Assets.ParaXModelAttr");
+local attr = ParaXModelAttr:new():initFromAssetFile("character/bmax/test_multianim.fbx", function(attr)
+	attr:DrawStaticAsText()
+end)
+-- Example 3: using cdata directly without any memory allocation on scripting environment
+NPL.load("(gl)script/ide/System/Scene/Assets/ParaXModelAttr.lua");
+local ParaXModelAttr = commonlib.gettable("System.Scene.Assets.ParaXModelAttr");
+local attr = ParaXModelAttr:new():initFromAssetFile("character/bmax/test_multianim.fbx", function(attr)
+	local vertices = attr:GetVerticesCData();
+	local nCount = attr:GetObjectNumCData().nVertices;
+	for i=0, nCount-1 do
+		echo({vertices[i].pos.x, vertices[i].pos.y, vertices[i].pos.z})
+	end
+end)
+```
+
 ### BMax file format
 BMAX is short for Block Max, it is a file format used exclusively in Paracraft for storing and exchanging block data. 
 In paracraft, the world is made up of blocks, each block may contain `x,y,z, block_id, block_data, custom_data`
