@@ -20,3 +20,15 @@ The following params are handled by the NPL system module
 The following params are handled by the Paracraft Package
 * `world="worlds/DesignHouse/myworld"` : Load a given world at start up.
 * `mc="true"`: force paracraft (in case of running from MagicHaqi directory)
+
+## Get command line arguments from NPL script
+To get a given command line parameter use following.
+```lua
+-- for example, if you started npl process with `npl param1="abc"`, param1 will be filled with "abc"
+local param1 = ParaEngine.GetAppCommandLineByParam("param1", "default_value");
+```
+One can also get the full command line string with following function.
+```lua
+local cmdline = ParaEngine.GetAppCommandLine();
+echo(cmdline)
+```
