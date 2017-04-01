@@ -5,3 +5,4 @@
 ### 目录
 - [NPL初学者教程](NPL初学者教程)
 - [NPL Web开发视频教程](TutorialWebSite): 下载里面的1080p视频
+- [ParacarftSDK教学](ParacraftSDKTutorial)
