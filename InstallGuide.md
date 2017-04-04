@@ -55,6 +55,10 @@ Suppose you have unzipped the boost to `D:\boost`, you can build with following 
 bootstrap
 b2 --build-type=complete
 ```
+or one can just build boost with the static runtime, which is much faster like below
+```
+b2 runtime-link=static --with-thread --with-date_time --with-filesystem --with-system --with-chrono --with-signals --with-serialization --with-iostreams --with-regex stage
+```
 and then add a system environment variable called `BOOST_ROOT`, with value `D:\boost`(or where your boost is located), so that our build-tool will find boost for you.
 * Download [NPLRuntime source code](https://github.com/LiXizhi/NPLRuntime), or clone it by running:
 ```
