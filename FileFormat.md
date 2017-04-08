@@ -2,6 +2,8 @@
 ParaEngine/NPL support several build-in file format. Some is used for 3d models, some for 3d world
 
 ## 2D Image file format
+We support `dds, png, jpg, tga` image files. `dds` is the native device format and fastest to load. png is also the recommended format for 32bits lossless format. 
+
 DirectX/opengl graphic drivers require textures with dimensions of order of 2, like 1, 2, 4, 8,16, 32, 64, 128, 256, 512, etc. Non-order of 2 textures are scaled and may look blurred. So it is always recommended to use order of 2 textures. 
 
 
