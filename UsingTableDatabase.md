@@ -34,68 +34,68 @@ See `Store.lua` for details. By default, this feature is off.
 
 Code Examples:
 ```lua
-	NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
-	local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
-	-- this will start both db client and db server if not.
-	local db = TableDatabase:new():connect("temp/mydatabase/", function() end);
-	
-	-- Note: `db.User` will automatically create the `User` collection table if not.
-	-- clear all data
-	db.User:makeEmpty({}, function(err, count) echo("deleted"..(count or 0)) end);
-	-- insert 1
-	db.User:insertOne(nil, {name="1", email="1@1",}, function(err, data)  assert(data.email=="1@1") 	end)
-	-- insert 1 with duplicate name
-	db.User:insertOne(nil, {name="1", email="1@1.dup",}, function(err, data)  assert(data.email=="1@1.dup") 	end)
-	
-	-- find or findOne will automatically create index on `name` and `email` field.
-	-- indices are NOT forced to be unique. The caller needs to ensure this see `insertOne` below. 
-	db.User:find({name="1",}, function(err, rows) assert(#rows==2); end);
-	db.User:find({name="1", email="1@1"}, function(err, rows) assert(rows[1].email=="1@1"); end);
-	-- find with compound index of name and email
-	db.User:find({ ["+name+email"] = {"1", "1@1"} }, function(err, rows) assert(#rows==1); end);
-	
-	-- force insert
-	db.User:insertOne(nil, {name="LXZ", password="123"}, function(err, data)  assert(data.password=="123") 	end)
-	-- this is an update or insert command, if the query has result, it will actually update first matching row rather than inserting one. 
-	-- this is usually a good way to force uniqueness on key or compound keys, 
-	db.User:insertOne({name="LXZ"}, {name="LXZ", password="1", email="lixizhi@yeah.net"}, function(err, data)  assert(data.password=="1") 	end)
+NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+-- this will start both db client and db server if not.
+local db = TableDatabase:new():connect("temp/mydatabase/", function() end);
 
-	-- insert another one
-	db.User:insertOne({name="LXZ2"}, {name="LXZ2", password="123", email="lixizhi@yeah.net"}, function(err, data)  assert(data.password=="123") 	end)
-	-- update one
-	db.User:updateOne({name="LXZ2",}, {name="LXZ2", password="2", email="lixizhi@yeah.net"}, function(err, data)  assert(data.password=="2") end)
-	-- remove and update fields
-	db.User:updateOne({name="LXZ2",}, {_unset = {"password"}, updated="with unset"}, function(err, data)  assert(data.password==nil and data.updated=="with unset") end)
-	-- replace the entire document
-	db.User:replaceOne({name="LXZ2",}, {name="LXZ2", email="lixizhi@yeah.net"}, function(err, data)  assert(data.updated==nil) end)
-	-- force flush to disk, otherwise the db IO thread will do this at fixed interval
-    db.User:flush({}, function(err, bFlushed) assert(bFlushed==true) end);
-	-- select one, this will automatically create `name` index
-	db.User:findOne({name="LXZ"}, function(err, user) assert(user.password=="1");	end)
-	-- array field such as {"password", "1"} are additional checks, but does not use index. 
-	db.User:findOne({name="LXZ", {"password", "1"}, {"email", "lixizhi@yeah.net"}}, function(err, user) assert(user.password=="1");	end)
-	-- search on non-unqiue-indexed rows, this will create index `email` (not-unique index)
-	db.User:find({email="lixizhi@yeah.net"}, function(err, rows) assert(#rows==2); end);
-	-- search and filter result with password=="1"
-	db.User:find({name="LXZ", email="lixizhi@yeah.net", {"password", "1"}, }, function(err, rows) assert(#rows==1 and rows[1].password=="1"); end);
-	-- find all rows with custom timeout 1 second
-	db.User:find({}, function(err, rows) assert(#rows==4); end, 1000);
-	-- remove item
-	db.User:deleteOne({name="LXZ2"}, function(err, count) assert(count==1);	end);
-	-- wait flush may take up to 3 seconds
-	db.User:waitflush({}, function(err, bFlushed) assert(bFlushed==true) end);
-	-- set cache to 2000KB
-	db.User:exec({CacheSize=-2000}, function(err, data) end);
-	-- run select command from Collection 
-	db.User:exec("Select * from Collection", function(err, rows) assert(#rows==3) end);
-	-- remove index fields
-	db.User:removeIndex({"email", "name"}, function(err, bSucceed) assert(bSucceed == true) end)
-	-- full table scan without using index by query with array items.
-	db.User:find({ {"name", "LXZ"}, {"password", "1"} }, function(err, rows) assert(#rows==1 and rows[1].name=="LXZ"); end);
-	-- find with left subset of previously created compound key "+name+email"
-	db.User:find({ ["+name"] = {"1", limit=2} }, function(err, rows) assert(#rows==2); end);
-	-- return at most 1 row whose id is greater than -1
-	db.User:find({ _id = { gt = -1, limit = 1, skip == 1} }, function(err, rows) assert(#rows==1); echo("all tests succeed!") end);
+-- Note: `db.User` will automatically create the `User` collection table if not.
+-- clear all data
+db.User:makeEmpty({}, function(err, count) echo("deleted"..(count or 0)) end);
+-- insert 1
+db.User:insertOne(nil, {name="1", email="1@1",}, function(err, data) assert(data.email=="1@1") end)
+-- insert 1 with duplicate name
+db.User:insertOne(nil, {name="1", email="1@1.dup",}, function(err, data) assert(data.email=="1@1.dup") end)
+
+-- find or findOne will automatically create index on `name` and `email` field.
+-- indices are NOT forced to be unique. The caller needs to ensure this see `insertOne` below. 
+db.User:find({name="1",}, function(err, rows) assert(#rows==2); end);
+db.User:find({name="1", email="1@1"}, function(err, rows) assert(rows[1].email=="1@1"); end);
+-- find with compound index of name and email
+db.User:find({ ["+name+email"] = {"1", "1@1"} }, function(err, rows) assert(#rows==1); end);
+
+-- force insert
+db.User:insertOne(nil, {name="LXZ", password="123"}, function(err, data)  assert(data.password=="123") 	end)
+-- this is an update or insert command, if the query has result, it will actually update first matching row rather than inserting one. 
+-- this is usually a good way to force uniqueness on key or compound keys, 
+db.User:insertOne({name="LXZ"}, {name="LXZ", password="1", email="lixizhi@yeah.net"}, function(err, data)  assert(data.password=="1") end)
+
+-- insert another one
+db.User:insertOne({name="LXZ2"}, {name="LXZ2", password="123", email="lixizhi@yeah.net"}, function(err, data)  assert(data.password=="123") end)
+-- update one
+db.User:updateOne({name="LXZ2",}, {name="LXZ2", password="2", email="lixizhi@yeah.net"}, function(err, data)  assert(data.password=="2") end)
+-- remove and update fields
+db.User:updateOne({name="LXZ2",}, {_unset = {"password"}, updated="with unset"}, function(err, data)  assert(data.password==nil and data.updated=="with unset") end)
+-- replace the entire document
+db.User:replaceOne({name="LXZ2",}, {name="LXZ2", email="lixizhi@yeah.net"}, function(err, data)  assert(data.updated==nil) end)
+-- force flush to disk, otherwise the db IO thread will do this at fixed interval
+db.User:flush({}, function(err, bFlushed) assert(bFlushed==true) end);
+-- select one, this will automatically create `name` index
+db.User:findOne({name="LXZ"}, function(err, user) assert(user.password=="1");	end)
+-- array field such as {"password", "1"} are additional checks, but does not use index. 
+db.User:findOne({name="LXZ", {"password", "1"}, {"email", "lixizhi@yeah.net"}}, function(err, user) assert(user.password=="1");	end)
+-- search on non-unqiue-indexed rows, this will create index `email` (not-unique index)
+db.User:find({email="lixizhi@yeah.net"}, function(err, rows) assert(#rows==2); end);
+-- search and filter result with password=="1"
+db.User:find({name="LXZ", email="lixizhi@yeah.net", {"password", "1"}, }, function(err, rows) assert(#rows==1 and rows[1].password=="1"); end);
+-- find all rows with custom timeout 1 second
+db.User:find({}, function(err, rows) assert(#rows==4); end, 1000);
+-- remove item
+db.User:deleteOne({name="LXZ2"}, function(err, count) assert(count==1);	end);
+-- wait flush may take up to 3 seconds
+db.User:waitflush({}, function(err, bFlushed) assert(bFlushed==true) end);
+-- set cache to 2000KB
+db.User:exec({CacheSize=-2000}, function(err, data) end);
+-- run select command from Collection 
+db.User:exec("Select * from Collection", function(err, rows) assert(#rows==3) end);
+-- remove index fields
+db.User:removeIndex({"email", "name"}, function(err, bSucceed) assert(bSucceed == true) end)
+-- full table scan without using index by query with array items.
+db.User:find({ {"name", "LXZ"}, {"password", "1"} }, function(err, rows) assert(#rows==1 and rows[1].name=="LXZ"); end);
+-- find with left subset of previously created compound key "+name+email"
+db.User:find({ ["+name"] = {"1", limit=2} }, function(err, rows) assert(#rows==2); end);
+-- return at most 1 row whose id is greater than -1
+db.User:find({ _id = { gt = -1, limit = 1, skip == 1} }, function(err, rows) assert(#rows==1); echo("all tests succeed!") end);
 ```
 
 ## Why A New Database System?
@@ -156,39 +156,39 @@ All subsequent query commands such as `findOne` or `find` or `insertOne`, `delet
 > One can also force not-to-use index when querying by using array items rather than key,value pairs in the query parameter, see below. 
 
 ```lua
-	NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
-	local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
-	-- this will start both db client and db server if not.
-	local db = TableDatabase:new():connect("temp/mydatabase/", function() end);
-	
-	-- Note: `db.User` will automatically create the `User` collection table if not.
-	-- clear all data
-	db.User:makeEmpty({}, function(err, count) echo("deleted"..(count or 0)) end);
-	-- insert 1
-	db.User:insertOne(nil, {name="1", email="1@1",}, function(err, data)  echo(data) 	end)
-	-- insert 1 with duplicate name
-	db.User:insertOne(nil, {name="1", email="1@1.dup",}, function(err, data)  echo(data) 	end)
-	
-	-- find or findOne will automatically create index on `name` and `email` field.
-	-- indices are NOT forced to be unique. The caller needs to ensure this see `insertOne` below. 
-	-- this will return two records using one index table `name`
-	db.User:find({name="1",}, function(err, rows) echo(rows); end);
-	-- this will return one record using two index table `name` and `email`
-	db.User:find({name="1", email="1@1"}, function(err, rows) echo(rows); end);
-	
-	-- force insert, insertOne with no query parameter will force insertion.
-	db.User:insertOne(nil, {name="LXZ", password="123"}, function(err, data)  echo(data) 	end)
-	-- this is an update or insert command, if the query has result, it will actually update first matching row rather than inserting one. 
-	-- this is usually a good way to force uniqueness on key or compound keys 
-	-- so the following will update existing record rather than inserting a new one
-	db.User:insertOne({name="LXZ"}, {name="LXZ", password="1", email="lixizhi@yeah.net"}, function(err, data)  echo(data) 	end)
+NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+-- this will start both db client and db server if not.
+local db = TableDatabase:new():connect("temp/mydatabase/", function() end);
+
+-- Note: `db.User` will automatically create the `User` collection table if not.
+-- clear all data
+db.User:makeEmpty({}, function(err, count) echo("deleted"..(count or 0)) end);
+-- insert 1
+db.User:insertOne(nil, {name="1", email="1@1",}, function(err, data) echo(data) end)
+-- insert 1 with duplicate name
+db.User:insertOne(nil, {name="1", email="1@1.dup",}, function(err, data) echo(data) end)
+
+-- find or findOne will automatically create index on `name` and `email` field.
+-- indices are NOT forced to be unique. The caller needs to ensure this see `insertOne` below. 
+-- this will return two records using one index table `name`
+db.User:find({name="1",}, function(err, rows) echo(rows); end);
+-- this will return one record using two index table `name` and `email`
+db.User:find({name="1", email="1@1"}, function(err, rows) echo(rows); end);
+
+-- force insert, insertOne with no query parameter will force insertion.
+db.User:insertOne(nil, {name="LXZ", password="123"}, function(err, data) echo(data) end)
+-- this is an update or insert command, if the query has result, it will actually update first matching row rather than inserting one. 
+-- this is usually a good way to force uniqueness on key or compound keys 
+-- so the following will update existing record rather than inserting a new one
+db.User:insertOne({name="LXZ"}, {name="LXZ", password="1", email="lixizhi@yeah.net"}, function(err, data) echo(data) end)
 ```
 
 All query fields in `findOne`, `updateOne`, etc can contain array items, which performs additional filter checks without automatically create index, like below. `name` is an indexed key, where as `password` and `email` are not, so they need be specified as array items in the query parameter. 
 
 ```lua
-	-- array fields such as {"password", "1"} are additional checks, but does not use index. 
-	db.User:findOne({name="LXZ", {"password", "1"}, {"email", "lixizhi@yeah.net"}}, function(err, user) echo(user);	end)
+-- array fields such as {"password", "1"} are additional checks, but does not use index. 
+db.User:findOne({name="LXZ", {"password", "1"}, {"email", "lixizhi@yeah.net"}}, function(err, user) echo(user);	end)
 ```
 In case, you make a mistake with index during development, please use `DB manager` in NPL code wiki to remove any index that you accidentally create. or simply call `removeIndex` to remove all or given index keys. 
 
@@ -199,7 +199,7 @@ If you want to force uniqueness on a given key, one can specify the unique key i
 -- this is an update or insert command, if the query has result, it will actually update first matching row rather than inserting one. 
 -- this is usually a good way to force uniqueness on key or compound keys 
 -- so the following will update existing record rather than inserting a new one
-db.User:insertOne({name="LXZ"}, {name="LXZ", password="1", email="lixizhi@yeah.net"}, function(err, data)  echo(data) 	end)
+db.User:insertOne({name="LXZ"}, {name="LXZ", password="1", email="lixizhi@yeah.net"}, function(err, data)  echo(data) end)
 ```
 
 Some notes:
@@ -238,36 +238,36 @@ Table database usually has a high throughout such as 5000-40000 requests/sec. Ho
 
 Following is example of inserting 1 million records (takes about 23 seconds). You can paste following code to NPL Code Wiki's console to test.
 ```lua
-	NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
-	local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
 
-        -- this will start both db client and db server if not.
-	local db = TableDatabase:new():connect("temp/mydatabase/");
+-- this will start both db client and db server if not.
+local db = TableDatabase:new():connect("temp/mydatabase/");
+
+db.insertNoIndex:makeEmpty({});
+db.insertNoIndex:flush({});
 	
-	db.insertNoIndex:makeEmpty({});
-	db.insertNoIndex:flush({});
-		
-	NPL.load("(gl)script/ide/Debugger/NPLProfiler.lua");
-	local npl_profiler = commonlib.gettable("commonlib.npl_profiler");
-	npl_profiler.perf_reset();
+NPL.load("(gl)script/ide/Debugger/NPLProfiler.lua");
+local npl_profiler = commonlib.gettable("commonlib.npl_profiler");
+npl_profiler.perf_reset();
 
-	npl_profiler.perf_begin("tableDB_BlockingAPILatency", true)
-	local total_times = 1000000; -- a million non-indexed insert operation
-	local max_jobs = 1000; -- concurrent jobs count
-	NPL.load("(gl)script/ide/System/Concurrent/Parallel.lua");
-	local Parallel = commonlib.gettable("System.Concurrent.Parallel");
-	local p = Parallel:new():init()
-	p:RunManyTimes(function(count)
-		db.insertNoIndex:insertOne(nil, {count=count, data=math.random()}, function(err, data)
-			if(err) then
-				echo({err, data});
-			end
-			p:Next();
-		end)
-	end, total_times, max_jobs):OnFinished(function(total)
-		npl_profiler.perf_end("tableDB_BlockingAPILatency", true)
-		log(commonlib.serialize(npl_profiler.perf_get(), true));			
-	end);
+npl_profiler.perf_begin("tableDB_BlockingAPILatency", true)
+local total_times = 1000000; -- a million non-indexed insert operation
+local max_jobs = 1000; -- concurrent jobs count
+NPL.load("(gl)script/ide/System/Concurrent/Parallel.lua");
+local Parallel = commonlib.gettable("System.Concurrent.Parallel");
+local p = Parallel:new():init()
+p:RunManyTimes(function(count)
+	db.insertNoIndex:insertOne(nil, {count=count, data=math.random()}, function(err, data)
+		if(err) then
+			echo({err, data});
+		end
+		p:Next();
+	end)
+end, total_times, max_jobs):OnFinished(function(total)
+	npl_profiler.perf_end("tableDB_BlockingAPILatency", true)
+	log(commonlib.serialize(npl_profiler.perf_get(), true));			
+end);
 ```
 > In future version, we may support build-in Bulk API.
 
@@ -296,15 +296,15 @@ Paging through your data is one of the most common operations with TableDB. A ty
 Let’s walk through an example to see the different ways of paging through data in TableDB. In this example, we have a database of user data that we need to page through and display 10 users at a time. So in effect, our page size is 10. Let us first create our db with 10000 users of scheme `{_id, name, company, state}`.
 
 ```lua
-	NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
-	local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
-	local db = TableDatabase:new():connect("temp/mydatabase/");	
+NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+local db = TableDatabase:new():connect("temp/mydatabase/");	
 
-	-- add some data
-	for i=1, 10000 do
-		db.pagedUsers:insertOne({name="name"..i}, 
-			{name="name"..i, company="company"..i, state="state"..i}, function() end)
-	end
+-- add some data
+for i=1, 10000 do
+	db.pagedUsers:insertOne({name="name"..i}, 
+		{name="name"..i, company="company"..i, state="state"..i}, function() end)
+end
 ```
 #### Approach One: Use `limit` and `skip`
 TableDB support `limit` and `offset|skip` key words in query parameter on an indexed field or the internal `_id` field.
