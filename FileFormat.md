@@ -6,6 +6,13 @@ We support `dds, png, jpg, tga` image files. `dds` is the native device format a
 
 DirectX/opengl graphic drivers require textures with dimensions of order of 2, like 1, 2, 4, 8,16, 32, 64, 128, 256, 512, etc. Non-order of 2 textures are scaled and may look blurred. So it is always recommended to use order of 2 textures. 
 
+- if file extension is "dds", both format and mip levels are loaded from the file.
+- if file extension is "png" and file name ends with "_32bits", format is D3DFMT_A8R8G8B8, mip level is 1.
+- if file extension is "png" and file name does not ends with "_32bits", format is DXT3, complete mip level chain is created.
+- if file extension is "png" and file path contains "blocks", we will use 32bits texture and full mipmap levels. if filename further contains "leaves" it will only has 1 mip level. 
+- in all other cases, such as "tga", format is D3DFMT_UNKNOWN and mip level is D3DX_DEFAULT.
+
+> To use a subregion of an image, one can use `filename;left top width height`
 
 ## 3D Model file format
 
