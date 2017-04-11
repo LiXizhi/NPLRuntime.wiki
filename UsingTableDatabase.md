@@ -311,18 +311,18 @@ TableDB support `limit` and `offset|skip` key words in query parameter on an ind
 `offset or skip` tells TableDB to skip some items before returning at most `limit` number of items. `gt` means `greater than` to select a given range of data.
 
 ```lua
-	-- page 1
-	db.pagedUsers:find({_id = {gt=-1, limit=10, skip=0}}, function(err, users)  echo(users) end);
-	-- page 2
-	db.pagedUsers:find({_id = {gt=-1, limit=10, skip=10}}, function(err, users)  echo(users) end);
-	-- page 3
-	db.pagedUsers:find({_id = {gt=-1, limit=10, skip=20}}, function(err, users)  echo(users) end);
+-- page 1
+db.pagedUsers:find({_id = {gt=-1, limit=10, skip=0}}, function(err, users)  echo(users) end);
+-- page 2
+db.pagedUsers:find({_id = {gt=-1, limit=10, skip=10}}, function(err, users)  echo(users) end);
+-- page 3
+db.pagedUsers:find({_id = {gt=-1, limit=10, skip=20}}, function(err, users)  echo(users) end);
 ```
 You get the idea. In general to retrieve page `n` the code looks like this
 
 ```lua
-	local pagesize = 10; local n = 10;
-	db.pagedUsers:find({_id = {gt=-1, limit=pagesize, skip=(n-1)*pagesize}}, function(err, users)  echo(users) end);
+local pagesize = 10; local n = 10;
+db.pagedUsers:find({_id = {gt=-1, limit=pagesize, skip=(n-1)*pagesize}}, function(err, users)  echo(users) end);
 ```
 However as the `offset` of your data increases this approach has serious performance problems. The reason is that every time the query is executed, the server has to walk from the beginning of the first non-skipped row to the specified offset. As your offset increases this process gets slower and slower.  Also this process does not make efficient use of the indexes.  So typically the `skip` and `limit` approach is useful when you have small `offset`. If you are working with large data sets with very big `offset` values you need to consider other approaches.
 
@@ -330,55 +330,55 @@ However as the `offset` of your data increases this approach has serious perform
 The reason the previous approach does not scale very well is the `skip` command. So the goal in this section is to implement paging without using the `skip` command. For this we are going to leverage the natural order in the stored data like a time stamp or an id stored in the document. In this example we are going to use the `_id` stored in each document. `_id` is a TableDB auto-increased internal id.
 
 ```lua
-	-- page 1
-	db.pagedUsers:find({_id = { gt = -1, limit=10}}, function(err, users)  
-		echo(users)
-		-- Find the id of the last document in this page
-		local last_id = users[#users]._id;
+-- page 1
+db.pagedUsers:find({_id = { gt = -1, limit=10}}, function(err, users)  
+	echo(users)
+	-- Find the id of the last document in this page
+	local last_id = users[#users]._id;
 
-		-- page 2
-		db.pagedUsers:find({_id = { gt = last_id, limit=10}}, function(err, users)  
-		   echo(users)
-		   -- Find the id of the last document in this page
-		   local last_id = users[#users]._id;
-		   -- page 3
-		   -- ...
-		end);
+	-- page 2
+	db.pagedUsers:find({_id = { gt = last_id, limit=10}}, function(err, users)  
+	   echo(users)
+	   -- Find the id of the last document in this page
+	   local last_id = users[#users]._id;
+	   -- page 3
+	   -- ...
 	end);
+end);
 ```
 
 Notice how the `gt` keywords to select rows whose values is `greater than` the specified value and sort data in ascending order. One can do this for any indexed field, either it is number or string, see below for ranged query in TableDB:
 
 ```lua
-	NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
-	local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
 
-	-- this will start both db client and db server if not.
-	local db = TableDatabase:new():connect("temp/mydatabase/");	
+-- this will start both db client and db server if not.
+local db = TableDatabase:new():connect("temp/mydatabase/");	
 
-	-- add some data
-	for i=1, 100 do
-		db.rangedTest:insertOne({i=i}, {i=i, data="data"..i}, function() end)
-	end
+-- add some data
+for i=1, 100 do
+	db.rangedTest:insertOne({i=i}, {i=i, data="data"..i}, function() end)
+end
 
-	-- return at most 5 records with i > 90, skipping 2. result in ascending order
-	db.rangedTest:find({ i = { gt = 95, limit = 5, offset=2} }, function(err, rows)
-		echo(rows); --> 98,99,100
-	end);
+-- return at most 5 records with i > 90, skipping 2. result in ascending order
+db.rangedTest:find({ i = { gt = 95, limit = 5, offset=2} }, function(err, rows)
+	echo(rows); --> 98,99,100
+end);
 
-	-- return at most 20 records with _id > 98, result in ascending order
-	db.rangedTest:find({ _id = { gt = 98, limit = 20} }, function(err, rows)
-		echo(rows); --> 99,100
-	end);
+-- return at most 20 records with _id > 98, result in ascending order
+db.rangedTest:find({ _id = { gt = 98, limit = 20} }, function(err, rows)
+	echo(rows); --> 99,100
+end);
 
-	-- do a full table scan without using index
-	db.rangedTest:find({ {"i", { gt = 55, limit=2, offset=1} }, {"data", {lt="data60"} }, }, function(err, rows)
-		echo(rows); --> 57,58
-	end);
+-- do a full table scan without using index
+db.rangedTest:find({ {"i", { gt = 55, limit=2, offset=1} }, {"data", {lt="data60"} }, }, function(err, rows)
+	echo(rows); --> 57,58
+end);
 
-	db.rangedTest:find({ {"i", { gt = 55} }, {"data", "data60"}, }, function(err, rows)
-		echo(rows); --> 60
-	end);
+db.rangedTest:find({ {"i", { gt = 55} }, {"data", "data60"}, }, function(err, rows)
+	echo(rows); --> 60
+end);
 ```
 > Please note that array fields in query object will not auto-create or use any index, instead a full table scan is performed which can be slow. Ranged query is also supported in array fields, but it is implemented via full table scan. 
 
@@ -393,32 +393,32 @@ For a faster count, you can create a counter table and let your application upda
 
 If you do not mind the performance or your table size is small, TableDB provides the `count` query
 ```lua
-	NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
-	local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
-	local db = TableDatabase:new():connect("temp/mydatabase/");	
-	
-	db.countTest:removeIndex({}, function(err, bRemoved) end);
+NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+local db = TableDatabase:new():connect("temp/mydatabase/");	
 
-	-- compound keys
-	for i=1, 100 do
-		db.countTest:insertOne({name="name"..i}, { 
-			name="name"..i, 
-			company = (i%2 == 0) and "tatfook" or "paraengine", 
-			state = (i%3 == 0) and "china" or "usa"}, function() end)
-	end
+db.countTest:removeIndex({}, function(err, bRemoved) end);
 
-	-- count all rows
-	db.countTest:count({}, function(err, count)  
-		assert(count == 100) 
-	end);
-	-- count with compound keys
-	db.countTest:count({["+company"] = {"tatfook"}}, function(err, count)  
-		assert(count == 50) 
-	end);
-	-- count with complex query
-	db.countTest:count({["+state+name+company"] = {"china", gt="name50"}}, function(err, count)  
-		assert(count == 19) 
-	end);
+-- compound keys
+for i=1, 100 do
+	db.countTest:insertOne({name="name"..i}, { 
+		name="name"..i, 
+		company = (i%2 == 0) and "tatfook" or "paraengine", 
+		state = (i%3 == 0) and "china" or "usa"}, function() end)
+end
+
+-- count all rows
+db.countTest:count({}, function(err, count)  
+	assert(count == 100) 
+end);
+-- count with compound keys
+db.countTest:count({["+company"] = {"tatfook"}}, function(err, count)  
+	assert(count == 50) 
+end);
+-- count with complex query
+db.countTest:count({["+state+name+company"] = {"china", gt="name50"}}, function(err, count)  
+	assert(count == 19) 
+end);
 ```
 
 ### Compound Indices
@@ -433,66 +433,66 @@ The syntax of using compound key is by prepending "+|-" to one or more field nam
 
 Examples:
 ```lua
-	NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
-	local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
-	local db = TableDatabase:new():connect("temp/mydatabase/");	
-	
-	db.compoundTest:removeIndex({}, function(err, bRemoved) end);
+NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+local db = TableDatabase:new():connect("temp/mydatabase/");	
 
-	-- compound keys
-	for i=1, 100 do
-		db.compoundTest:insertOne({name="name"..i}, { 
-			name="name"..i, 
-			company = (i%2 == 0) and "tatfook" or "paraengine", 
-			state = (i%3 == 0) and "china" or "usa"}, function() end)
-	end
+db.compoundTest:removeIndex({}, function(err, bRemoved) end);
 
-	-- compound key can also be created on single field "+company". it differs from standard key "company". 
-	db.compoundTest:find({["+company"] = {"paraengine", limit=5, skip=3}}, function(err, users)  
-		assert(#users == 5)
-	end);
+-- compound keys
+for i=1, 100 do
+	db.compoundTest:insertOne({name="name"..i}, { 
+		name="name"..i, 
+		company = (i%2 == 0) and "tatfook" or "paraengine", 
+		state = (i%3 == 0) and "china" or "usa"}, function() end)
+end
 
-	-- create a compound key on +company+name (only the right most key can be paged)
-	-- `+` means index should use ascending order, `-` means descending. such as "+company-name"
-	-- it will remove "+company" key, since the new component key already contains the "+company". 
-	db.compoundTest:find({["+company+name"] = {"tatfook", gt="", limit=5, skip=3}}, function(err, users)  
-		assert(#users == 5)
-	end);
+-- compound key can also be created on single field "+company". it differs from standard key "company". 
+db.compoundTest:find({["+company"] = {"paraengine", limit=5, skip=3}}, function(err, users)  
+	assert(#users == 5)
+end);
 
-	-- a query of exact same left keys after a compound key is created will automatically use 
-	-- the previously created compound key, so "+company",  "+company+name" in following query are the same.
-	db.compoundTest:find({["+company"] = {"tatfook", limit=5, skip=3}}, function(err, users)  
-		assert(#users == 5)
-	end);
+-- create a compound key on +company+name (only the right most key can be paged)
+-- `+` means index should use ascending order, `-` means descending. such as "+company-name"
+-- it will remove "+company" key, since the new component key already contains the "+company". 
+db.compoundTest:find({["+company+name"] = {"tatfook", gt="", limit=5, skip=3}}, function(err, users)  
+	assert(#users == 5)
+end);
 
-	-- the order of key names in compound index is important. for example:
-	-- "+company+state+name" shares the same compound index with "+company" and "+company+state"
-	-- "+state+name+company" shares the same compound index with "+state" and "+state+name"
-	db.compoundTest:find({["+state+name+company"] = {"china", gt="name50", limit=5, skip=3}}, function(err, users)  
-		assert(#users == 5)
-	end);
+-- a query of exact same left keys after a compound key is created will automatically use 
+-- the previously created compound key, so "+company",  "+company+name" in following query are the same.
+db.compoundTest:find({["+company"] = {"tatfook", limit=5, skip=3}}, function(err, users)  
+	assert(#users == 5)
+end);
 
-	-- compound keys with descending order. Notice the "-" sign before `name`.
-	db.compoundTest:find({["+state-name+company"] = {"china", limit=5, skip=3}}, function(err, users)  
-		assert(#users == 5)
-	end);
+-- the order of key names in compound index is important. for example:
+-- "+company+state+name" shares the same compound index with "+company" and "+company+state"
+-- "+state+name+company" shares the same compound index with "+state" and "+state+name"
+db.compoundTest:find({["+state+name+company"] = {"china", gt="name50", limit=5, skip=3}}, function(err, users)  
+	assert(#users == 5)
+end);
 
-	-- updateOne with compound key
-	db.compoundTest:updateOne({["+state-name+company"] = {"usa", "name1", "paraengine"}}, {name="name0_modified"}, function(err, user)  
-		assert(user.name == "name0_modified")
-	end);
+-- compound keys with descending order. Notice the "-" sign before `name`.
+db.compoundTest:find({["+state-name+company"] = {"china", limit=5, skip=3}}, function(err, users)  
+	assert(#users == 5)
+end);
 
-	-- this query is ineffient since it uses intersection of single keys (with many duplications). 
-	-- one should consider use "+state+company", instead of this. 
-	db.compoundTest:find({state="china", company="tatfook"}, function(err, users)  
-		assert(#users == 16)
-	end);
+-- updateOne with compound key
+db.compoundTest:updateOne({["+state-name+company"] = {"usa", "name1", "paraengine"}}, {name="name0_modified"}, function(err, user)  
+	assert(user.name == "name0_modified")
+end);
 
-	-- this query is ineffient since it uses intersection of single keys. 
-	-- one should consider use "+state+company", instead of this. 
-	db.compoundTest:count({state="china", company="tatfook"}, function(err, count)  
-		assert(count == 16)
-	end);
+-- this query is ineffient since it uses intersection of single keys (with many duplications). 
+-- one should consider use "+state+company", instead of this. 
+db.compoundTest:find({state="china", company="tatfook"}, function(err, users)  
+	assert(#users == 16)
+end);
+
+-- this query is ineffient since it uses intersection of single keys. 
+-- one should consider use "+state+company", instead of this. 
+db.compoundTest:count({state="china", company="tatfook"}, function(err, count)  
+	assert(count == 16)
+end);
 ```
 
 ### Compound key vs Standard key
@@ -528,11 +528,11 @@ that belongs to a given `userid` very efficiently, given that each user has far 
 ### Remove Table Fields
 To remove table fields, use `updateOne` with `_unset` query parameter like below.
 ```lua
-    -- remove "password" field from the given row
-    db.User:updateOne({name="LXZ2",}, {_unset = {"password"}, updated="with unset"}, 
-       function(err, data)        
-          assert(data.password==nil and data.updated=="with unset") 
-    end)
+-- remove "password" field from the given row
+db.User:updateOne({name="LXZ2",}, {_unset = {"password"}, updated="with unset"}, 
+   function(err, data)        
+      assert(data.password==nil and data.updated=="with unset") 
+end)
 ```
 
 Another way is the use `replaceOne` to replace the entire document. 
@@ -554,37 +554,37 @@ Following code illustrates the basic ideas.
 
 Router page such as in `routes.page`
 ```lua
-		local model = models and models[modelname];
-		if(not model) then
-			return response:status(404):send({message="model not found"});
-		else
-			model = model:new();
-		end
+local model = models and models[modelname];
+if(not model) then
+	return response:status(404):send({message="model not found"});
+else
+	model = model:new();
+end
 
-		-- redirect CRUB URL to method in model.
-		if(request:GetMethod() == "GET") then
-			if(model.get) then
-				local result = model:get(request:getparams());
-				return response:send(result);
-			end
-		elseif(request:GetMethod() == "PUT") then
-			if(params and params:match("^new")) then
-				if(model.create) then
-					local result = model:create(request:getparams());
-					return response:send(result);
-				end
-			else
-				if(model.update) then
-					local result = model:update(request:getparams());
-					return response:send(result);
-				end
-			end
-		elseif(request:GetMethod() == "DELETE") then
-			if(model.delete) then
-				local result = model:delete(request:getparams());
-				return response:send(result);
-			end
+-- redirect CRUB URL to method in model.
+if(request:GetMethod() == "GET") then
+	if(model.get) then
+		local result = model:get(request:getparams());
+		return response:send(result);
+	end
+elseif(request:GetMethod() == "PUT") then
+	if(params and params:match("^new")) then
+		if(model.create) then
+			local result = model:create(request:getparams());
+			return response:send(result);
 		end
+	else
+		if(model.update) then
+			local result = model:update(request:getparams());
+			return response:send(result);
+		end
+	end
+elseif(request:GetMethod() == "DELETE") then
+	if(model.delete) then
+		local result = model:delete(request:getparams());
+		return response:send(result);
+	end
+end
 ```
 
 And in model class, such as `models/site.page`
