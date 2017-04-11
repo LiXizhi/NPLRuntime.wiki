@@ -27,7 +27,7 @@ One can also create a custom buffer and render any 3d objects on demand.
 
 ```lua
 NPL.load("(gl)script/ide/System/Scene/BufferPicking.lua");
-	local MyPickBuffer = commonlib.inherit(commonlib.gettable("System.Scene.BufferPicking"), commonlib.gettable("Tests.MyPickBuffer"));
+local MyPickBuffer = commonlib.inherit(commonlib.gettable("System.Scene.BufferPicking"), commonlib.gettable("Tests.MyPickBuffer"));
 MyPickBuffer:Property("Name", "MyCustomBuffer"); 
 -- only called when Pick function is called 
 function MyPickBuffer:paintEvent(painter)
@@ -54,6 +54,15 @@ commonlib.Timer:new({callbackFunc = function(timer)
 	echo(MyPickBuffer:Pick(nil, nil, 2, 2));
 end}):Change(0, 1000)
 ```
+
+You may notice this line in the `paintEvent` of above code
+```
+local vOrigin = self:GetRenderOrigin();
+x, y, z = x - vOrigin[1], y - vOrigin[2], z - vOrigin[3];
+```
+World position has double precision which is usually far away from the camera origin. 
+When rendering 3d objects, object's world position must subtract this vector, 
+so that all objects are close to camera before we do any matrix4 transforms.
 
 ## References
 - [script/ide/System/Scene/BufferPicking.lua](https://github.com/NPLPackages/main/blob/master/script/ide/System/Scene/BufferPicking.lua)
