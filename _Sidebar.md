@@ -55,6 +55,7 @@
   * [Mini Scenegraph](MiniScenegraph)
   * [Terrain Engine](TerrainEngine)
   * [Block Engine](BlockEngine)
+  * [Buffer Picking](BufferPicking)
 * [Web Server](WebServer)
   * [NPL Server Page](NPLServerPage)
   * [NPL Admin Site](AdminSiteFramework)
