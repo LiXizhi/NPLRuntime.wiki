@@ -46,6 +46,16 @@ commonlib.Encoding.Utf8ToDefault(text)
 commonlib.Encoding.DefaultToUtf8(text)
 ```
 
+### UTF8 to/from UTF16
+Source code of NPL and page files are always assumed to be utf8 encoded text. It is always recommended to use utf8 encoding at all possible occasions in your application. However, if you obtained some utf16 encoded string, such as from javascript string, you can convert it to utf8 using following method. 
+```lua
+NPL.load("(gl)script/ide/Encoding.lua");
+local Encoding = commonlib.gettable("commonlib.Encoding");
+local a = Encoding.Utf8ToUtf16("中文")
+local b = Encoding.Utf16ToUtf8(a);
+assert(b == "中文");
+```
+
 ### Json Encoding
 - Json Encoding: [script/ide/Json.lua](https://github.com/NPLPackages/main/tree/master/script/ide/Json.lua)
 
