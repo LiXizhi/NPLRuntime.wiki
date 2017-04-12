@@ -1,10 +1,11 @@
 # Table of Content
-* [中文手册](NPLGuide_zhCN)
 * [What is NPL?](WhatIsNPL)
   * [Install Guide](InstallGuide)
   * [Projects written in NPL](projects)
   * [NPL vs Lua](NPLVsLua)
   * [NPL Architecture](NPLArchitecture)
+  * [中文手册](NPLGuide_zhCN)
+  * [:quest Ask Question](https://github.com/LiXizhi/NPLRuntime/issues)
 * [Getting Started](GettingStarted)
   * [Tutorial: HelloWorld](TutorialHelloWorld)
   * [Tutorial: WebSite](TutorialWebSite)
