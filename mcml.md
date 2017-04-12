@@ -365,6 +365,8 @@ To change the style of unthemed tags or buildin classes, one must progammaticall
 ### 9-Tile Image
 MCML supports a feature called image tiling. It can use a specified section of an image and divide the subsection into 9 images and automatically stretch the 5 middle images as the target resizes (4 images at the corner are unstretched).  This is very useful to create good looking buttons with various sizes.
 
+![image](https://cloud.githubusercontent.com/assets/94537/24950246/fa9e3888-1fa2-11e7-9f16-eb398fb53db3.png)
+
 The syntax is like this: 
 `<div style="background:url(someimage_32bits.png#0 0 64 21: 10 10 10 10);" >`
 - `#left top width height` is optional, which specifies a sub region. if ignored it means the entire image. 
