@@ -18,24 +18,8 @@ NPL.CompileFiles("script/*.lua", nil, 100);
 ```
 
 ## Buddle Scripts in Zip files
-You can buddle your script and assets in zip files. 
-There are two kinds of zip files: one is the standard `*.zip` file, the other is called `*.pkg` file. 
-You can create `*.pkg` file from a standard zip file with the NPL runtime like below. `*.pkg` use a simple encription algorithm over the zip file.
-```lua
-ParaAsset.GeneratePkgFile("main.zip", "main.pkg");
-```
-
-When application starts, NPL runtime will automatically load all `main*.pkg` and `main*.zip` files in the application's start directory into memory. The load order is based on file name, so that the a file in "main_patch2.pkg" will overwrite the same file in "main_patch1.pkg". 
-
-Please note that loading `pkg` file is very fast, it only copys the file into memory, individual script file or assets are only unzipped and parsed on first use. 
-
-A programmer can also programmatically load or unload any archive file using the NPL API like below.
-```lua
-NPL.load("pluginABC.pkg");
--- or using explicit calls
-ParaAsset.OpenArchive("pluginABC.pkg", true);
-```
-The second parameter is whether to use relative path in archive files. (i.e. file path in archive file are relative to the containing directory). Search paths, such as from [npl_packages](npl_packages) are honored when loading archives.
+You can bundle your script and assets in zip files and distribute them as one or more package file. 
+see [PKGFiles](PKGFiles) for details.
 
 ## Deploy NPLRuntime Side-By-Side
 Deploying NPL Runtime side-by-side is as easy as copying all executable files to the application directory.
