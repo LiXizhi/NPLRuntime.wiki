@@ -82,6 +82,42 @@ The output will be something like below
 Following NPL modules utilize multiple local threads.
  * `script/apps/DBServer/DBServer.lua`:  a database server, each thread for processing SQL logics, a thread monitor is used to find the most free thread to route any sql query. 
 
+## Helper class: Async RPC
+[rpc class](https://github.com/NPLPackages/main/blob/master/script/ide/System/Concurrent/rpc.lua) provides a way to easily create a function to be run in any local threads using virtual NPL files internally. 
+
+This is similar to `NPL.activate() and NPL.this(function() end)`, but without the need to explicitly use a file. 
+
+```lua
+NPL.load("(gl)script/ide/System/Concurrent/rpc.lua");
+local rpc = commonlib.gettable("System.Concurrent.Async.rpc");
+rpc:new():init("Test.testRPC", function(self, msg) 
+	LOG.std(nil, "info", "category", msg);
+	msg.output=true; 
+	ParaEngine.Sleep(1);
+	return msg; 
+end)
+
+Test.testRPC:MakePublic();
+
+-- now we can invoke it anywhere in any thread or remote address.
+Test.testRPC("", {"input"}, function(err, msg) 
+	assert(msg.output == true and msg[1] == "input")
+	echo(msg);
+end);
+
+-- time out in 500ms, this will automatically create `worker1` NPL thread
+Test.testRPC("(worker1)", {"input"}, function(err, msg) 
+	assert(err == "timeout" and msg==nil)
+	echo(err);
+end, 500);
+```
+
+by default, rpc can only be called from threads in the current NPL process. 
+in order to expose the API via NPL tcp protocol, one needs to call `rpc:MakePublic()` as in above example.
+`Test.testRPC` can be invoked in any computer, provided the class is defined and nid is specified.
+
+The first parameter to `Test.testRPC` is RPC address. if nil, it is current NPL thread. it can be thread name like "(worker1)" if NPL thread worker1 is not created, it will be automatically created. Because NPL thread is reused, it is good practice to use only limited number of NPL threads per process. For complete format, please see `NPL.activate` function. 
+
 ## Other Options
 By design, threading should be avoided to simplify software design and debugging. 
 In addition to real threads, it is usually preferred to use architecture to avoid using thread at all. 
