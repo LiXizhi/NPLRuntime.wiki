@@ -72,3 +72,14 @@ We recommend doing it in `script/config.lua`, it is loaded before any UI control
 
 Please note, for each font with different size, weight, and name, we will create a different internal temporary image file for rendering. So it is recommended to use just a few fonts in your application. 
 
+## GUI Images
+`ParaUIObject.background` property supports a feature called image tiling. It can use a specified section of an image and divide the subsection into 9 images and automatically stretch the 5 middle images as the target resizes (4 images at the corner are unstretched). This is very useful to create good looking buttons with various sizes.
+
+![image](https://cloud.githubusercontent.com/assets/94537/24950246/fa9e3888-1fa2-11e7-9f16-eb398fb53db3.png)
+
+The syntax is like this: `Filename.png;left top width height:px py pr pb`
+- such as: `obj.background="someimage_32bits.png;0 0 64 21: 10 10 10 10"`
+- `;left top width height` is optional, which specifies a sub region. if ignored it means the entire image. 
+- `:px py pr pb` means distance to left, top, right and bottom of the above sub region. 
+- `_32bits.png` means that we should use 32bits color, otherwise we will compress the color to save video memory
+- Image size must of order of 2, like 2,4,8,16,64, 128, 256, etc. Because `directX/openGL` only supports order of 2 images. If your image file is not order of 2, they will be stretched and become blurred when rendered. 
