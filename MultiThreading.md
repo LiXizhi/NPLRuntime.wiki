@@ -80,7 +80,8 @@ The output will be something like below
 
 ## Advanced Examples
 Following NPL modules utilize multiple local threads.
- * `script/apps/DBServer/DBServer.lua`:  a database server, each thread for processing SQL logics, a thread monitor is used to find the most free thread to route any sql query. 
+- [script/ide/System/Database/TableDatabase.lua](https://github.com/NPLPackages/main/blob/master/script/ide/System/Database/TableDatabase.lua): a data base server that routes all requests via IO thread to distribute load to a number of worker threads. 
+- `script/apps/DBServer/DBServer.lua`:  a database server, each thread for processing SQL logics, a thread monitor is used to find the most free thread to route any sql query. 
 
 ## Helper class: Async RPC
 [rpc class](https://github.com/NPLPackages/main/blob/master/script/ide/System/Concurrent/rpc.lua) provides a way to easily create a function to be run in any local threads using virtual NPL files internally. 
@@ -117,6 +118,17 @@ in order to expose the API via NPL tcp protocol, one needs to call `rpc:MakePubl
 `Test.testRPC` can be invoked in any computer, provided the class is defined and nid is specified.
 
 The first parameter to `Test.testRPC` is RPC address. if nil, it is current NPL thread. it can be thread name like "(worker1)" if NPL thread worker1 is not created, it will be automatically created. Because NPL thread is reused, it is good practice to use only limited number of NPL threads per process. For complete format, please see `NPL.activate` function. 
+
+For example, if you want to randomly distribute workload to 5 local threads, simple do this:
+```lua
+-- this will automatically create `workerX` NPL threads
+for i=1,10 do
+   Test.testRPC(format("(worker%d)", math.random(1,5)), {"input"}, function(err, msg) 
+      echo(msg);
+   end, 5000);
+end
+```
+Because NPL threads are not destroyed when request is finished, one can reuse those `workerX` threads for large number of requests.
 
 ## Other Options
 By design, threading should be avoided to simplify software design and debugging. 
