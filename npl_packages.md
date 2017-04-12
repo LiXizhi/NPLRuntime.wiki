@@ -1,5 +1,5 @@
 # NPL Packages
-NPL Package is a special folder under `npl_packages/[package_name]/`. Files in it are always organized as if they are relative to the working directory. So this folder can be used as a search path directly, or zipped to a `*.zip|pkg` to be used as an [archive file](DeployGuide), or loaded by [file module name](LoadFile) all at the same time.  
+NPL Package is a special folder under `npl_packages/[package_name]/`. Files in it are always organized as if they are relative to the working directory. So this folder can be used as a search path directly, or zipped to a `*.zip|pkg` to be used as an [archive file](PKGFiles), or loaded by [file module name](LoadFile) all at the same time.  
 
 NPL package serves following purposes:
 - it provides a way to buddle and release multiple software modules to be used by someone else.
