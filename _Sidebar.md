@@ -5,7 +5,7 @@
   * [NPL vs Lua](NPLVsLua)
   * [NPL Architecture](NPLArchitecture)
   * [中文手册](NPLGuide_zhCN)
-  * [:quest Ask Question](https://github.com/LiXizhi/NPLRuntime/issues)
+  * [❓ Ask Question](https://github.com/LiXizhi/NPLRuntime/issues)
 * [Getting Started](GettingStarted)
   * [Tutorial: HelloWorld](TutorialHelloWorld)
   * [Tutorial: WebSite](TutorialWebSite)
