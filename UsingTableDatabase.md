@@ -613,7 +613,26 @@ function site:ctor()
 end
 ```
 
-### Data Replication
+### Closing Database Connection
+Because TableDB is more like a local key-value file system with async data interface. It is almost stateless API. There is no need to close database connection. Simply remove references to db object is enough to garbage collect the object.  See below to open multiple database folders at the same time. 
+
+```lua
+NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+-- this will start both db client and db server if not.
+local db_cluster1 = TableDatabase:new():connect("temp/mydatabase/db_cluster1/", function() end);
+local db_cluster2 = TableDatabase:new():connect("temp/mydatabase/db_cluster2/", function() end);
+db_cluster1.User:makeEmpty({}, function(err, count) echo("deleted"..(count or 0)) end);
+db_cluster2.User:makeEmpty({}, function(err, count) echo("deleted"..(count or 0)) end);
+
+db_cluster1.User:insertOne(nil, {name="db", email="db_cluster1@1",}, function(err, data)   	end)
+db_cluster2.User:insertOne(nil, {name="db", email="db_cluster2@1",}, function(err, data)   	end)
+	
+db_cluster1.User:find({name="db",}, function(err, rows) assert(rows[1].email == "db_cluster1@1") end);
+db_cluster2.User:find({name="db",}, function(err, rows) assert(rows[1].email == "db_cluster2@1") end);
+```
+
+### Data Replication and High Availability and Scaling
 TableDB is a fully ACID and fast database (it uses [Sqlite](https://www.sqlite.org/famous.html) as its internal storage engine). We are going to support tableDB very actively as an integral part of NPL. 
 NPL language itself is designed for parallelism, the current version of tableDB is still a local SQL engine. 
 It is hence not hard to use NPL to leverage TableDB to a fully distributed and fault-tolerant database system. 
