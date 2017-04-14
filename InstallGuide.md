@@ -109,6 +109,23 @@ We use [cmake](https://cmake.org/) to build under MAC OSX, it is very similar to
 ```
 Currently, only server version is working on mac, client version is still under development.
 
+## Install using docker   
+Docker is the world’s leading software container platform. We can use Docker to run and manage apps side-by-side in isolated containers to get better compute density. This is an example in ubuntu 16.04.
+* Install docker
+```
+#sudo apt-get update
+#sudo apt-get install docker.io
+```
+* Search NPLRuntime images and pull it to localhost from docker hub
+```
+#docker search npl-runtime
+#docker pull xuntian/ubuntu-npl-runtime
+```
+* Run NPLRuntime images
+```
+#docker run -dti xuntian/ubuntu-npl-runtime bash
+```
+
 ## Editors and Debuggers
 You can use your preferred editors that support lua syntax highlighting. 
 NPL Runtime has a built-in web server called [[NPL Code Wiki|NPLCodeWiki]], it allows you to edit and debug via HTTP from any web browser on any platform.
