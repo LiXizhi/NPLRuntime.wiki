@@ -17,13 +17,50 @@ NPL.load("npl_packages/some_test_module/")
 ```
 The trick is to end with `/` in file name. What this function does is actually find the package folder
 in a number of possible locations (see next section), and then add it to the global search path.
-By default, when NPL starts, it will always try to load the official 'npl_packages/main/' package. 
+By default, when NPL starts, it will always try to load the official `npl_packages/main/` package. 
 So you do not need to call `NPL.load("npl_packages/main/")` in order to use the rich set of open source NPL libraries.
 
 Another way is to load via command line, such as below. See [NPLCommandLine](NPLCommandLine)
 ```
 npl loadpackage="npl_packages/paracraft/" dev="/"
 ```
+
+### Loading folder
+It is also possible to call `NPL.load` with a folder name that ends with `/`. 
+By default loading folder will do nothing but find the folder in a number of locations and add it to the global search path. However, there is one exception if the folder contains a file called `package.npl`. 
+
+For example, suppose, `npl_mod/sample_mod/package.npl` is like below:
+```
+-- example of NPL.load folder with package folder configuration file
+{
+	-- do not add search path when loading the containing folder via NPL.load. default to true.
+	searchpath = false,
+	-- bootstrapper = "",
+	-- main script
+	main = "fileA.lua",
+}
+```
+
+and `npl_mod/sample_mod/fileA.lua` is like this
+```lua
+local fileA = NPL.export();
+function fileA:print()
+   echo("fileA")
+end
+```
+
+Then we can load the folder as below. 
+```lua
+local fileA = NPL.load("npl_mod/sample_mod/");
+echo(fileA:print())
+```
+It will not add the folder to search path because `searchpath = false` and it will return export object from `fileA`.
+
+### `packages.npl` Configurations
+`packages.npl` file supports following parameters, all of which are optional.
+- searchpath: boolean: Whether to add search path when loading the containing folder via NPL.load. default to true.
+- bootstrapper: string: the bootstrapper file to use when loaded. In most cases, only application package contains this.
+- main: string: the main script file path to load when folder is loaded. This is a relative path if `searchpath` is false, and absolute path if `searchpath` is true or nil. 
 
 ## How NPL Locate Packages
 NPL locates package folder given by its relative path in following order:
