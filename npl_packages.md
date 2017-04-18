@@ -25,8 +25,33 @@ Another way is to load via command line, such as below. See [NPLCommandLine](NPL
 npl loadpackage="npl_packages/paracraft/" dev="/"
 ```
 
-### Loading folder
-It is also possible to call `NPL.load` with a folder name that ends with `/`. 
+## How NPL Locate Packages
+NPL locates package folder given by its relative path in following order:
+* search in current working directory
+* search in current executable directory
+* search recursively for 5 parent directories of the executable directory.
+
+For example, suppose:
+* your current working directory is `/home/myapp/`, 
+* and your executable directory is `/opt/NPLRuntime/redist/bin64/`, 
+
+then `NPL.load("npl_packages/main/")` will search following directories until one exists and add it to the search path.
+* /home/myapp/npl_packages/main/
+* /opt/NPLRuntime/redist/bin64/npl_packages/main/
+* /opt/NPLRuntime/redist/npl_packages/main/
+* /opt/NPLRuntime/npl_packages/main/
+* /opt/npl_packages/main/
+* /npl_packages/main/
+
+### What Happened After Loading A Package
+The short answer is `nothing happens`, because loading a package only add its folder to the global search path. 
+You still need to load any module files in the package folder with `NPL.load`.
+For example, support you have `NPL.load("npl_packages/test/")` successfully loaded at '/home/myapp/npl_packages/test/' 
+and there is module file at `/home/myapp/npl_packages/test/script/any_module_folder/test.lua`
+Then you can load it with relative file path. `NPL.load("script/any_module_folder/test.lua")`
+However, if there is a file at your working directory such as `/home/myapp/script/any_module_folder/test.lua`, this file will be loaded rather than the one in the global search path. 
+
+### Loading folder with `package.npl`
 By default loading folder will do nothing but find the folder in a number of locations and add it to the global search path. However, there is one exception if the folder contains a file called `package.npl`. 
 
 For example, suppose, `npl_mod/sample_mod/package.npl` is like below:
@@ -61,32 +86,6 @@ It will not add the folder to search path because `searchpath = false` and it wi
 - searchpath: boolean: Whether to add search path when loading the containing folder via NPL.load. default to true.
 - bootstrapper: string: the bootstrapper file to use when loaded. In most cases, only application package contains this.
 - main: string: the main script file path to load when folder is loaded. This is a relative path if `searchpath` is false, and absolute path if `searchpath` is true or nil. 
-
-## How NPL Locate Packages
-NPL locates package folder given by its relative path in following order:
-* search in current working directory
-* search in current executable directory
-* search recursively for 5 parent directories of the executable directory.
-
-For example, suppose:
-* your current working directory is `/home/myapp/`, 
-* and your executable directory is `/opt/NPLRuntime/redist/bin64/`, 
-
-then `NPL.load("npl_packages/main/")` will search following directories until one exists and add it to the search path.
-* /home/myapp/npl_packages/main/
-* /opt/NPLRuntime/redist/bin64/npl_packages/main/
-* /opt/NPLRuntime/redist/npl_packages/main/
-* /opt/NPLRuntime/npl_packages/main/
-* /opt/npl_packages/main/
-* /npl_packages/main/
-
-### What Happened After Loading A Package
-The short answer is `nothing happens`, because loading a package only add its folder to the global search path. 
-You still need to load any module files in the package folder with `NPL.load`.
-For example, support you have `NPL.load("npl_packages/test/")` successfully loaded at '/home/myapp/npl_packages/test/' 
-and there is module file at `/home/myapp/npl_packages/test/script/any_module_folder/test.lua`
-Then you can load it with relative file path. `NPL.load("script/any_module_folder/test.lua")`
-However, if there is a file at your working directory such as `/home/myapp/script/any_module_folder/test.lua`, this file will be loaded rather than the one in the global search path. 
 
 ### File Search Order
 Files in current working directory are always searched first (including those in zipped archive files) before we resolve to global search path. Moreover, search path added last is actually searched first.
