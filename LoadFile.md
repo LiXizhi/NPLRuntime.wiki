@@ -210,6 +210,39 @@ Here is an [example of npl_mod](https://github.com/NPLPackages/main/tree/master/
 
 For more information on NPL packages, please see [npl_packages](npl_packages)
 
+### Loading folder
+It is also possible to call `NPL.load` with a folder name that ends with `/`. 
+By default loading folder will do nothing but find the folder in a number of locations and add it to the global search path. However, there is one exception if the folder contains a file called `package.npl`. 
+
+For example, suppose, `npl_mod/sample_mod/package.npl` is like below:
+```
+-- example of NPL.load folder with package folder configuration file
+{
+	-- do not add search path when loading the containing folder via NPL.load. default to true.
+	searchpath = false,
+	-- bootstrapper = "",
+	-- main script
+	main = "fileA.lua",
+}
+```
+
+and `npl_mod/sample_mod/fileA.lua` is like this
+```lua
+local fileA = NPL.export();
+function fileA:print()
+   echo("fileA")
+end
+```
+
+Then we can load the folder as below. 
+```lua
+local fileA = NPL.load("npl_mod/sample_mod/");
+echo(fileA:print())
+```
+It will not add the folder to search path because `searchpath = false` and it will return export object from `fileA`.
+
+Loading folder is actually an NPL package feature, for more information, please see [npl_packages](npl_packages)
+
 ### When to Use `require`
 `require` is Lua's way to load a file based module. NPL hooks into this function to always call `NPL.load` with the same input before passing down. More specifically, NPL injects a custom loader (at index 2) into the lua's `package.loaders`. So calling `require` is almost identical to calling `NPL.load` so far, except that multiple code versions can not coexist.
 
