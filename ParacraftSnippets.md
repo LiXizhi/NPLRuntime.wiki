@@ -202,3 +202,9 @@ Another way is to change the `block_types.xml` of the corresponding item's model
 ```
 One can do this via `filters` when your application starts. Both `x` and `fbx` files are supported for assetfile.
 
+### Paracraft Networking API
+To understand how to extend ParaCraft's default server logic, please read this file and all the source code in its containing folder. 
+
+[Network/readme.txt](https://github.com/NPLPackages/paracraft/blob/master/script/apps/Aries/Creator/Game/Network/readme.txt)
+
+One can define your own `Paracraft Filters` or write custom packets and send pull request to the developer. 
