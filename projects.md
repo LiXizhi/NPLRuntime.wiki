@@ -56,6 +56,7 @@ Our investor will sponsor NPL related projects. If you have an idea, [click here
    - [CAD设计2期: NPL CAD图形类库函数完善](https://mart.coding.net/project/4602)
    - [CAD设计3期: Algorithm optimization](https://mart.coding.net/project/6551)
    - [CAD设计4期: Picking and GUI](https://mart.coding.net/project/6553)
+- [基于时间序列的自主人物动画系统](https://github.com/LiXizhi/ParaCraftSDK/wiki/Autonomous-Animation-Using-Time-Series)
 - [NPL集群管理](https://mart.coding.net/project/5469)
 - [Paracraft EarthGIS第一期](https://mart.coding.net/project/5022)
 - :heart: [基于GIT的NPL云存储服务1期 ](https://mart.coding.net/project/5471)
