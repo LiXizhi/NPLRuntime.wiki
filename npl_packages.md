@@ -27,11 +27,13 @@ npl loadpackage="npl_packages/paracraft/" dev="/"
 
 ## How NPL Locate Packages
 NPL locates package folder given by its relative path in following order:
+* search in dev folder if specified. See [NPLCommandLine](NPLCommandLine).
 * search in current working directory
 * search in current executable directory
 * search recursively for 5 parent directories of the executable directory.
 
 For example, suppose:
+* you are not using a dev folder.
 * your current working directory is `/home/myapp/`, 
 * and your executable directory is `/opt/NPLRuntime/redist/bin64/`, 
 
