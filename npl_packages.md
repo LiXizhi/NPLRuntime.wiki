@@ -43,6 +43,9 @@ then `NPL.load("npl_packages/main/")` will search following directories until on
 * /opt/npl_packages/main/
 * /npl_packages/main/
 
+### Layered File System
+One can think of package search path as a layered file system. All NPL code reference file using relative to root directory path. However the root directory contains multiple layered mount points (search paths), it will find the file from top layer all the way to the bottom layer using the same relative to root file path. 
+
 ### What Happened After Loading A Package
 The short answer is `nothing happens`, because loading a package only add its folder to the global search path. 
 You still need to load any module files in the package folder with `NPL.load`.
