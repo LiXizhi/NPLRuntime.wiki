@@ -56,7 +56,6 @@ Our investor will sponsor NPL related projects. If you have an idea, [click here
    - [CAD设计2期: NPL CAD图形类库函数完善](https://mart.coding.net/project/4602)
    - [CAD设计3期: Algorithm optimization](https://mart.coding.net/project/6551)
    - [CAD设计4期: Picking and GUI](https://mart.coding.net/project/6553)
-- [基于时间序列的自主人物动画系统](https://github.com/LiXizhi/ParaCraftSDK/wiki/Autonomous-Animation-Using-Time-Series)
 - [NPL集群管理](https://mart.coding.net/project/5469)
 - [Paracraft EarthGIS第一期](https://mart.coding.net/project/5022)
 - :heart: [基于GIT的NPL云存储服务1期 ](https://mart.coding.net/project/5471)
@@ -69,6 +68,10 @@ Our investor will sponsor NPL related projects. If you have an idea, [click here
 - [Npl Voxelizer](https://mart.coding.net/project/3741) finished
 - [NPL 插件管理网站](https://mart.coding.net/project/3586) finished
 - [ParaEngine/NPL 3D引擎MAC版移植](https://mart.coding.net/project/3389)
+- [ParaEngine/NPL 3D引擎Android/iOS版移植](https://mart.coding.net/project/7209)
+- [BMAX 3D模型多分变率LOD](https://mart.coding.net/project/7334)
+- [基于时间序列的自主人物动画系统](https://github.com/LiXizhi/ParaCraftSDK/wiki/Autonomous-Animation-Using-Time-Series)
+- [PDF/WORD/PPT/HTML to markdown converter](https://github.com/tatfook/wikicraft/wiki/PDF-WORD-PPT-to-markdown-converter)
 
 Other projects
 ---------------------------
