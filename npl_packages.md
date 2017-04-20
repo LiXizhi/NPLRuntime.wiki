@@ -48,6 +48,14 @@ then `NPL.load("npl_packages/main/")` will search following directories until on
 ### Layered File System
 One can think of package search path as a layered file system. All NPL code reference file using relative to root directory path. However the root directory contains multiple layered mount points (search paths), it will find the file from top layer all the way to the bottom layer using the same relative to root file path. 
 
+#### Loading File Outside the Root Directory
+As we see in layered file system, all NPL scripts are defined relative to a virtual root directory. The top layer of this root directory is the application's startup/working directory. 
+If one wants to forcibly load NPL script outside this directory, one can use absolute directory path. 
+- Under windows, you need something like `NPL.load("C:\\temp/my_mod/abc.npl")`, please note you must use `\` after `:` under windows, because the `:` is reserved for nid. In other places,  `/` and  `\` are equal. and `/` is recommended.
+- Under linux, you can use something like `NPL.load("/opt/my_mod/abc.npl")`.
+
+> it is NOT recommended to use absolute file path when loading file, because it breaks dev folder and package search paths. The only use case of this is perhaps loading some test files or temporary plugin code. 
+
 ### What Happened After Loading A Package
 The short answer is `nothing happens`, because loading a package only add its folder to the global search path. 
 You still need to load any module files in the package folder with `NPL.load`.
