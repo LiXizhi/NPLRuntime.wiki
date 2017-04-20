@@ -17,6 +17,7 @@ NPL.load("npl_packages/some_test_module/")
 ```
 The trick is to end with `/` in file name. What this function does is actually find the package folder
 in a number of possible locations (see next section), and then add it to the global search path.
+If relative path (such as `../../test/`) is used, it is always relative to dev or working directory instead of the containing scripting file.
 By default, when NPL starts, it will always try to load the official `npl_packages/main/` package. 
 So you do not need to call `NPL.load("npl_packages/main/")` in order to use the rich set of open source NPL libraries.
 
@@ -45,6 +46,8 @@ then `NPL.load("npl_packages/main/")` will search following directories until on
 * /opt/npl_packages/main/
 * /npl_packages/main/
 
+> Please note "npl_packages/" folder prefix is not mandatory, it can be any folder name, and the above locations are searched. 
+
 ### Layered File System
 One can think of package search path as a layered file system. All NPL code reference file using relative to root directory path. However the root directory contains multiple layered mount points (search paths), it will find the file from top layer all the way to the bottom layer using the same relative to root file path. 
 
@@ -55,6 +58,16 @@ If one wants to forcibly load NPL script outside this directory, one can use abs
 - Under linux, you can use something like `NPL.load("/opt/my_mod/abc.npl")`.
 
 > it is NOT recommended to use absolute file path when loading file, because it breaks dev folder and package search paths. The only use case of this is perhaps loading some test files or temporary plugin code. 
+
+#### Loading Folder Outside the Root Directory
+One can use relative or absolute file path when loading a package with NPL.load().
+If relative path (such as `../../test/`) is used, it is always relative to dev or working directory instead of the containing scripting file.
+```lua
+NPL.load("../../anotherApp/test/");
+```
+Using relative path makes the code cross-platform. But one can also use absolute path under windows like `NPL.load("C:\\temp/anotherApp/test/")` or under linux like `NPL.load("/opt/test/")`.
+
+> it is NOT recommended to load folder outside the root directory in both ways. We recommend using the standard package search path without `../` prefix.
 
 ### What Happened After Loading A Package
 The short answer is `nothing happens`, because loading a package only add its folder to the global search path. 
