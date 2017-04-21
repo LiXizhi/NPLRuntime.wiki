@@ -32,7 +32,7 @@ NPL locates package folder given by its relative path in following order:
 * search in current working directory
 * search in current executable directory
 * search recursively for 5 parent directories of the executable directory.
-
+* search in `foldername.zip|pkg`
 For example, suppose:
 * you are not using a dev folder.
 * your current working directory is `/home/myapp/`, 
@@ -45,6 +45,8 @@ then `NPL.load("npl_packages/main/")` will search following directories until on
 * /opt/NPLRuntime/npl_packages/main/
 * /opt/npl_packages/main/
 * /npl_packages/main/
+* npl_packages/main.pkg or npl_packages/main.zip
+    * the zip file may contain `package.npl` or `[anyfoldername]/package.npl`, the folder containing the `package.npl` is used as the root directory in the zip file.
 
 > Please note "npl_packages/" folder prefix is not mandatory, it can be any folder name, and the above locations are searched. 
 
