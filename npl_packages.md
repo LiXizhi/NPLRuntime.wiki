@@ -47,6 +47,8 @@ then `NPL.load("npl_packages/main/")` will search following directories until on
 * /npl_packages/main/
 * npl_packages/main.pkg or npl_packages/main.zip
     * the zip file may contain `package.npl` or `[anyfoldername]/package.npl`, the folder containing the `package.npl` is used as the root directory in the zip file.
+    * if packages.npl contains `searchpath = true` or none, file in zip archive file is treated as relative to root.
+    * if packages.npl contains `searchpath = false`, file in zip archive file is treated as relative to the load folder, i.e. `npl_package/main/`.
 
 > Please note "npl_packages/" folder prefix is not mandatory, it can be any folder name, and the above locations are searched. 
 
