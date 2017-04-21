@@ -9,7 +9,7 @@ All NPL code needs to be compiled in order to run. `NPL.load` does following thi
    - if file extension is `*.npl`, NPL [meta compiler](MetaProgramming) will be invoked.
 - The first time code is compiled, it also execute the code chunk in protected mode with `pcall`. In most cases,  this means injecting new code to the global or exported table, so that one can use them later. 
 - it can also be used to load `C++/Mono C#/NPL packages`
-- return the exported file module if any. See `file based module` section below for details. 
+- return the exported file module or nil if any. return false if module not found. See `file based module` section below for details. 
 
 ```cpp
 /**
