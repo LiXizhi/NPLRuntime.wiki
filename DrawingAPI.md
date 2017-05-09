@@ -88,4 +88,5 @@ Here is an example of UI image used in real 3D application (Paracraft):
 
 ![gamecommonicon_32bits](https://cloud.githubusercontent.com/assets/94537/25843532/33dd853a-34da-11e7-88da-44ebf5addd7e.png)
 
-We buddle all images into one or more image files and specify offset and 9 tiles when using them. 
+We usually buddle all images into one or more image files and specify offset and 9 tiles when using them. 
+Because there is extra cost when switching textures in modern graphics cards, we tend to use only a few image files (textures).
