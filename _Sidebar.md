@@ -63,6 +63,7 @@
   * [Using TableDatabase](UsingTableDatabase)
   * [Using MySql](UsingMySql)
   * [HTTPS SSL Server](SecureDeployServer)
+  * [NPL WebSocket Server](NPLWebSocketServer)
 * [Resources](Resources)
   * [NPL Reference](https://codedocs.xyz/LiXizhi/NPLRuntime/)
   * [ParaEngine Book](http://lixizhi.github.io/downloads/DisGameEngineVol1_review.pdf)
