@@ -102,7 +102,7 @@ if(file:IsValid()) then
 end
 ```
 
-### In-Memory File And Binary Buffer
+## In-Memory File And Binary Buffer
 To write binary data to string, we can use the file API with a special filename called `<memory>`, see below
 
 ```lua
@@ -128,7 +128,7 @@ end
 
 ```
 
-### Read/Write Files
+## Read/Write Files
 
 see `NPL.load("(gl)script/test/ParaIO_test.lua");`
 
@@ -371,7 +371,7 @@ function test_excel_doc_reader()
 end
 ```
 
-### Delete Files
+## Delete Files
 
 See [ParaIO Reference](https://codedocs.xyz/LiXizhi/NPLRuntime/classParaScripting_1_1ParaIO.html) for more functions
 
@@ -379,7 +379,7 @@ See [ParaIO Reference](https://codedocs.xyz/LiXizhi/NPLRuntime/classParaScriptin
 ParaIO.DeleteFile("temp/*.*");
 ```
 
-### Compress and Decompress with Zlib and Gzip 
+## Compress and Decompress with Zlib and Gzip 
 
 - Files: [script/test/TestNPL.lua](https://github.com/NPLPackages/main/tree/master/script/test/TestNPL.lua)
 
@@ -416,7 +416,7 @@ function TestNPL.Compress()
 end
 ```
 
-### Running Shell Commands
+## Running Shell Commands
 - source: [script/ide/System/os/run.lua](https://github.com/NPLPackages/main/tree/master/script/ide/System/os/run.lua)
 
 To run external command lines via windows batch or linux bash shell in either `synchronous` or `asynchronous` mode. 
@@ -444,7 +444,7 @@ echo("waiting run async reply ...")
 - Sometimes, we may prefer async API to prevent stalling the calling thread, such as NPL web server invoking some backend programs for image processing. The async API pushes a message to a processor queue and returns immediately, one can use one or more NPL threads to process any number of queued shell commands. For more details, please see doc in `System.os.runAsync` source file.
 - You need to have permissions to run these scripts. Under window 10 or above, we provide `System.os.runAdmin` to automatically popup confirmation dialog to run as administrator. Under linux, there is nothing we can do, you must give execute permission to `./temp` folder. This is the case for `selinux` core. 
 
-### Reading Image File
+## Reading Image File
 
 ```lua
 function test_reading_image_file()
