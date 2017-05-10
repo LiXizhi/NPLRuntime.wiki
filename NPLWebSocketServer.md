@@ -70,6 +70,13 @@ if(is_ajax()) then
     return
 end
 ```
+- Changing transmission protocol
+```lua
+--change user's protocol to websocket
+NPL.SetProtocol(user_id,1);
+--change user's protocol to npl
+NPL.SetProtocol(user_id,0);
+```
 ### Writing a client request
 - Create a instance of websocket
 ```js
