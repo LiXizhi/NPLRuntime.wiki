@@ -84,12 +84,16 @@ Following objects and functions can be used inside page script:
 	response:   current response object: send headers or set cookies, etc.
 	echo(text):   output html
 	__FILE__: current filename
+	__LINE__: line number
 	page: the current page (parser) object
 	_GLOBAL: the _G itself
 
 following are exposed via meta class:
 	include(filename, bReload):  inplace include another script
 	include_once(filename):  include only once, mostly for defining functions
+	gettable(tabNames): similar to commonlib.gettable() but in page scope.
+	createtable(tabNames, init_params): similar to commonlib.createtable() but in page scope.
+	inherit(baseClass, new_class): -- same as commonlib.inherit()
 	print(...):  output html with formated string.   
 	nplinfo():   output npl information.
 	exit(text), die():   end the request
