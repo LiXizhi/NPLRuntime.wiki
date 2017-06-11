@@ -20,6 +20,7 @@ The following params are handled by the NPL system module
 The following params are handled by the Paracraft Package
 * `world="worlds/DesignHouse/myworld"` : Load a given world at start up.
 * `mc="true"`: force paracraft (in case of running from MagicHaqi directory)
+* `httpdebug="true"`: enable npl http debugger console on `http://127.0.0.1:8099`
 
 ## Get command line arguments from NPL script
 To get a given command line parameter use following.
