@@ -63,6 +63,7 @@ Our investor will sponsor NPL related projects. If you have an idea, [click here
 - [NPL语言Meta编译器](https://mart.coding.net/project/4684)
 - [Paracraft 世界上传插件](https://mart.coding.net/project/4480)
 - [NPL 数据库 Replication模块](https://mart.coding.net/project/4276)
+   - [NPL 数据库 2期](https://mart.coding.net/project/8330)
 - [云端代码编辑器](https://mart.coding.net/project/3876)
 - [3D模型下载站](https://mart.coding.net/project/3742)
 - [Npl Voxelizer](https://mart.coding.net/project/3741) finished
