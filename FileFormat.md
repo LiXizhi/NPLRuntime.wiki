@@ -1,10 +1,10 @@
 # File Format
-ParaEngine/NPL support several build-in file format. Some is used for 3d models, some for 3d world
+ParaEngine/NPL support several built-in file format. Some is used for 3d models, some for 3d world
 
 ## 2D Image file format
 We support `dds, png, jpg, tga` image files. `dds` is the native device format and fastest to load. png is also the recommended format for 32bits lossless format. 
 
-DirectX/opengl graphic drivers require textures with dimensions of order of 2, like 1, 2, 4, 8,16, 32, 64, 128, 256, 512, etc. Non-order of 2 textures are scaled and may look blurred. So it is always recommended to use order of 2 textures. 
+DirectX/OpenGL graphic drivers require textures with dimensions of order of 2, like 1, 2, 4, 8,16, 32, 64, 128, 256, 512, etc. Non-order of 2 textures are scaled and may look blurred. So it is always recommended to use an order of 2 textures. 
 
 - if file extension is "dds", both format and mip levels are loaded from the file.
 - if file extension is "png" and file name ends with "_32bits", format is D3DFMT_A8R8G8B8, mip level is 1.
@@ -34,7 +34,7 @@ There are two sets of API, one is cdata API, the other is scripting API.
 - cdata API function name is like xxxCData: such as GetObjectNumCData is very fast, it uses the same data reference to internal C++ ParaXModel without any memory allocation. 
 Thus providing a way to read/write big C++ data without any memory allocation on scripting environment. 
 Thanks to luajit ffi, the speed of referencing cdata field is close to native C++ speed.
-- scripting API function name is like xxx: such as ParaXModelAttr:GetVertices() will copy cdata into standard lua table and cache the result, which could be slow and requires lots of memory allocations. 
+- the scripting API function name is like xxx: such as ParaXModelAttr:GetVertices() will copy cdata into standard lua table and cache the result, which could be slow and requires lots of memory allocations. 
 
 
 ```lua
@@ -125,7 +125,7 @@ NPL Runtime also support reading FBX file and load as ParaXModel object in C++, 
 ## ParaX File LOD
 LOD is for level of detail.  We use an XML file(LOD mesh XML file) to group several `*.x` model files. So that when the camera to object distance are within a specified range, we will use a given '*.x' model as defined in the xml file. 
 
-`LOD mesh XML file` is just a meta file referencing a collection of x files and specifying which file to use when object is within a given radius. 
+`LOD mesh XML file` is just a metafile referencing a collection of x files and specifying which file to use when the object is within a given radius. 
 
 In order to generate mesh LOD file, use the following guidelines:
 
@@ -133,7 +133,7 @@ In order to generate mesh LOD file, use the following guidelines:
 - Create a xml file called `objectName.xml` in the same directory. 
 
 E.g. in your directory, you have `chat.dds, char_LOD5.x, char_LOD10.x, char_LOD30.x`. 
-The xml file should be named as `char.xml`, and the LOD setting are retrieved from this filename. 
+The xml file should be named as `char.xml`, and the LOD setting is retrieved from this filename. 
 
 > NOTE: it is VERY important that all LOD must have the same animation lengths for all animations. because the game engine will use LOD0's animation frame number for all its LODs.
 
