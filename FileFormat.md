@@ -122,6 +122,33 @@ NPL Runtime also support reading FBX file and load as ParaXModel object in C++, 
 - The BMAX model(s) in the first movie block is used for defining bones and mesh (vertices, etc), please see [this code](https://github.com/LiXizhi/NPLRuntime/tree/master/Client/trunk/ParaEngineClient/BMaxModel) for how to translate blocks into bones, vertices and sub meshes. BMAX models in all other movie blocks are ignored. 
 - Animation data in movie blocks are used to generate bone animations for each animation id in the final ParaXModel. 
 
+## ParaX File LOD
+LOD is for level of detail.  We use an XML file(LOD mesh XML file) to group several `*.x` model files. So that when the camera to object distance are within a specified range, we will use a given '*.x' model as defined in the xml file. 
+
+`LOD mesh XML file` is just a meta file referencing a collection of x files and specifying which file to use when object is within a given radius. 
+
+In order to generate mesh LOD file, use the following guidelines:
+
+- Put all your LOD mesh's model files (all resolutions), textures in the same directory. Name each file as `objectName_LOD10.x`, `objectName_LOD20.x`. The number in the trailing "_LOD[number]" means within what distance in meters this file shall be used. 
+- Create a xml file called `objectName.xml` in the same directory. 
+
+E.g. in your directory, you have `chat.dds, char_LOD5.x, char_LOD10.x, char_LOD30.x`. 
+The xml file should be named as `char.xml`, and the LOD setting are retrieved from this filename. 
+
+> NOTE: it is VERY important that all LOD must have the same animation lengths for all animations. because the game engine will use LOD0's animation frame number for all its LODs.
+
+The format of xml file is given using an example file (`ElfFemale.xml`) below. It should be intuitive to write your own. 
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<mesh version="1" type="0">
+	<boundingbox minx="-0.336675" miny="0.000000" minz="-0.366781" maxx="0.312267" maxy="1.247474" maxz="0.335574"/>
+	<submesh loddist="5" filename="ElfFemale_LOD5.x"/>
+	<submesh loddist="15" filename="ElfFemale_LOD15.x"/>
+	<submesh loddist="30" filename="ElfFemale_LOD30.x"/>
+</mesh>
+```
+- bounding box is optional
+
 
 ## 3D World File Format
 ParaEngine/NPL can automatically save or load 3D scene object to or from disk files. 
