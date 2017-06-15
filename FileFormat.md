@@ -149,6 +149,7 @@ The format of xml file is given using an example file (`ElfFemale.xml`) below. I
 ```
 - bounding box is optional
 
+As a general principle, the first LOD has all the triangles, the second one has no more than 2000 triangles, and the third has no more than 500 triangles. For mesh with less than 500 triangles, there does not need any lod. For mesh with 2000 triangles, two LOD is enough, more mesh with more than 4000 triangles, three lods are recommended. But it is entirely up to the developer to decide how many lods a model has or none. 
 
 ## 3D World File Format
 ParaEngine/NPL can automatically save or load 3D scene object to or from disk files. 
