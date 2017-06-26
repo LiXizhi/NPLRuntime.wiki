@@ -637,8 +637,9 @@ TableDB is a fully ACID and fast database (it uses [Sqlite](https://www.sqlite.o
 NPL language itself is designed for parallelism, the current version of tableDB is still a local SQL engine. 
 It is hence not hard to use NPL to leverage TableDB to a fully distributed and fault-tolerant database system. 
 
-### TODO: RAFT implementation coming in 2017
-[https://raft.github.io/](https://raft.github.io/) is a concensus algorithm that we are going to implement using NPL and TableDB itself to leverage TableDB to support `master/slave` data replication for high-availability database systems. 
+### RAFT implementation
+[TableDB Raft](https://github.com/NPLPackages/TableDB) is a new NPLPackage that we have implemented using NPL and TableDB itself to leverage TableDB to support `master/slave` data replication for high-availability database systems. 
+For more details see [TableDB wiki](https://github.com/NPLPackages/TableDB/wiki) and [README](https://github.com/NPLPackages/TableDB)
 
 There are many existing distributed SQL server that are built over similar architecture and use [Sqlite](https://www.sqlite.org/famous.html) as the storage engine, like these
 - [http://www.actordb.com/](http://www.actordb.com/) 
