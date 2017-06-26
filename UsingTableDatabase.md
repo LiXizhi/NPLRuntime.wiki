@@ -636,7 +636,7 @@ db_cluster2.User:find({name="db",}, function(err, rows) assert(rows[1].email == 
 TableDB is a fully ACID and fast database (it uses [Sqlite](https://www.sqlite.org/famous.html) as its internal storage engine). We have also used Raft to make it a fully distributed and fault-tolerant database system. 
 
 ### RAFT implementation
-[Raft](https://raft.github.io/) is a consensus algorithm that we have [implemented](https://github.com/NPLPackages/TableDB#npl-raft) using NPL.It is feature complete and fully customizable.
+[Raft](https://raft.github.io/) is a consensus algorithm that we have [implemented](https://github.com/NPLPackages/TableDB#npl-raft) using NPL. The implementation is feature complete and fully customizable(log, statemachine. etc).
 
 ### TableDB Raft
 [TableDB Raft](https://github.com/NPLPackages/TableDB) is a new NPLPackage that we have implemented using NPL and TableDB itself to leverage TableDB to support `master/slave` data replication for high-availability database systems. 
