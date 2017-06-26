@@ -633,13 +633,15 @@ db_cluster2.User:find({name="db",}, function(err, rows) assert(rows[1].email == 
 ```
 
 ### Data Replication and High Availability and Scaling
-TableDB is a fully ACID and fast database (it uses [Sqlite](https://www.sqlite.org/famous.html) as its internal storage engine). We are going to support tableDB very actively as an integral part of NPL. 
-NPL language itself is designed for parallelism, the current version of tableDB is still a local SQL engine. 
-It is hence not hard to use NPL to leverage TableDB to a fully distributed and fault-tolerant database system. 
+TableDB is a fully ACID and fast database (it uses [Sqlite](https://www.sqlite.org/famous.html) as its internal storage engine). We have also used Raft to make it a fully distributed and fault-tolerant database system. 
 
 ### RAFT implementation
+[Raft](https://raft.github.io/) is a consensus algorithm that we have [implemented](https://github.com/NPLPackages/TableDB#npl-raft) using NPL.It is feature complete and fully customizable.
+
+### TableDB Raft
 [TableDB Raft](https://github.com/NPLPackages/TableDB) is a new NPLPackage that we have implemented using NPL and TableDB itself to leverage TableDB to support `master/slave` data replication for high-availability database systems. 
 For more details see [TableDB wiki](https://github.com/NPLPackages/TableDB/wiki) and [TableDB README](https://github.com/NPLPackages/TableDB).
+
 
 There are many existing distributed SQL server that are built over similar architecture and use [Sqlite](https://www.sqlite.org/famous.html) as the storage engine, like these
 - [http://www.actordb.com/](http://www.actordb.com/) 
