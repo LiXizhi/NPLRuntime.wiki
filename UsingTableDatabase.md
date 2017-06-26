@@ -639,7 +639,7 @@ It is hence not hard to use NPL to leverage TableDB to a fully distributed and f
 
 ### RAFT implementation
 [TableDB Raft](https://github.com/NPLPackages/TableDB) is a new NPLPackage that we have implemented using NPL and TableDB itself to leverage TableDB to support `master/slave` data replication for high-availability database systems. 
-For more details see [TableDB wiki](https://github.com/NPLPackages/TableDB/wiki) and [README](https://github.com/NPLPackages/TableDB)
+For more details see [TableDB wiki](https://github.com/NPLPackages/TableDB/wiki) and [TableDB README](https://github.com/NPLPackages/TableDB).
 
 There are many existing distributed SQL server that are built over similar architecture and use [Sqlite](https://www.sqlite.org/famous.html) as the storage engine, like these
 - [http://www.actordb.com/](http://www.actordb.com/) 
