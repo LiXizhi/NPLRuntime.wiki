@@ -185,7 +185,7 @@ When a file is activated, its activation function will be called, and data is in
 
 ### NPL Extensibility and Scripting Performance
 NPL provides three extensibility modes: (1) Lua scripting runtime states (2) Mono .Net runtimes (3) C++ plugin interface
-All of them can be used simultanously to create logics for game applications. All modes support cross-platform and multi-threaded computing. 
+All of them can be used simultaneously to create logics for game applications. All modes support cross-platform and multi-threaded computing. 
 
 Lua runtime is natively supported and has the most extensive ParaEngine API exposed. It is both extremely light weighted and having a good thread local memory manager. 
 It is suitable for both client and server side scripting. It is recommended to use only lua scripts on the client side. 
