@@ -10,7 +10,7 @@ These modules are exposed via [NPL scripting API](https://codedocs.xyz/LiXizhi/N
    * NPL Networking: Manage all local or remote NPL states via NPL HTTP/TCP connections.
 ### Graphics Engine:
 All GUI objects must be created in the main NPL thread, which is the same as renderer thread.
-2D/3D Engine are all object oriented. All 2D objects are origanized in a parent/child tree. 
+2D/3D Engine are all object oriented. All 2D objects are organized in a parent/child tree. 
 3D objects are organized in a quad-tree in additional to parent/child tree. 
 
 #### Video/audio Renderer
