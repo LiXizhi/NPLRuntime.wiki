@@ -13,7 +13,7 @@ The following command line is built-in to NPL executable.
 
 ## NPL System Module Params
 The following params are handled by the NPL system module
-* `debug="main"` : enable IPC debugging to the main NPL thread. No performance penalties.
+* `debug="main"` : Enable IPC debugging to the main NPL thread. No performance penalties.
 * `resolution="1020 680"`: force window size in case of client application
 
 ## Paracraft Module Params
@@ -34,3 +34,11 @@ One can also get the full command line string with following function.
 local cmdline = ParaEngine.GetAppCommandLine();
 echo(cmdline)
 ```
+
+## Working Directory
+The working directory is the default root directory to read/write file. By default, NPLRuntime does not modify working directory of the executable, but with one exception. 
+
+If the executable folder or its parent folders contain a file called `ParaEngine.sig` (the file content does not matter), 
+then NPLRuntime will reset working directory to the folder that contains `ParaEngine.sig` file.
+
+Some NPL application like Paracraft's redist folder contains `ParaEngine.sig` file, which means that you can start the paracraft executable from any folder, but the working directory is always reset to the redist folder. This behavior affects the very first IO operation, including the default log position. 
