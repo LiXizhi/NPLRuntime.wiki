@@ -78,3 +78,6 @@ Other projects
 ---------------------------
 
 > You are welcome to add your own software here
+
+## Want to Join Us?
+[Click here](http://keepwork.com/tatfook/wiki) for a taste of how we develop software and [join us](https://github.com/LiXizhi/ParaCraft/wiki/JoinUs). We offer remote jobs.
