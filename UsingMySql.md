@@ -2,7 +2,9 @@
 
 # Using MySql Client
 
-### Install Guide
+## Install Guide
+
+### Install On Linux
 Before building NPLRuntime from source code, make sure you installed mysql-client and libmysqlclient-dev.
 ```
 apt-get install mysql-client 
@@ -10,9 +12,14 @@ apt-get install libmysqlclient-dev
 ```
 If you do not have these, the build program will skip mysql support. 
 
-* On linux platform, mysql client is by default installed when you build NPLRuntime from source code(providing that you already installed mysql-client and libmysqlclient-dev). You should find a `luasql.so` in NPL runtime directory. Please copy `luasql.so` to your working directory where your program start, this will allow NPL to automatically find this plugin.
-* On windows platform, you must manually install the mysql client connector plugin and copy `luasql.dll` to working directory as well.
+On linux platform, mysql client is by default installed when you build NPLRuntime from source code(providing that you already installed mysql-client and libmysqlclient-dev). You should find a `luasql.so` in NPL runtime directory. Please copy `luasql.so` to your working directory where your program start, this will allow NPL to automatically find this plugin.
+
+### Install On Windows
+On windows platform, you must manually build and install the mysql client connector plugin and copy `luasql.dll` to working directory where your program start.
 > [https://github.com/LiXizhi/luasql](https://github.com/LiXizhi/luasql)
+
+
+## Example Usage
 
 Once installed, you can use it like below:
 ```lua
