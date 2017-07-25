@@ -61,7 +61,7 @@
   * [NPL Server Page](NPLServerPage)
   * [NPL Admin Site](AdminSiteFramework)
   * [Using TableDatabase](UsingTableDatabase)
-  * [Using MySql](UsingMySql)
+  * [MySql & PostgreSQL](UsingMySql)
   * [HTTPS SSL Server](SecureDeployServer)
   * [NPL WebSocket Server](NPLWebSocketServer)
 * [Resources](Resources)
