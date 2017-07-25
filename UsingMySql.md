@@ -41,3 +41,6 @@ local query = string.format("select * from wp_users where %s = '%s' ",db_field,v
 local user = wpdb:get_row(query);
 ```
 
+# Using PostgreSQL
+PostgreSQL is by default included in NPLRuntime's luasql plugin if it is found in your build computer. 
+The install method and usage is same as MySQL. please refer to `https://github.com/LiXizhi/NPLRuntime/blob/master/Server/trunk/luasql/CMakeLists.txt` for details
