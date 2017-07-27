@@ -10,6 +10,7 @@ This tutorial demonstrates
 ## Setup Development Environment
 For more information, see [Install Guide](InstallGuide).
 
+### Windows Install
 * Download [ParacraftSDK](https://github.com/LiXizhi/ParaCraftSDK/archive/master.zip)
   * or you can clone it by running: 
 ```
@@ -27,12 +28,20 @@ To write NPL code, we recommend using either or both of following editors (and p
      * [NPL Debugger for visual studio](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db)
 * [Visual Studio Code](https://code.visualstudio.com/): a cross-platform free editor based on [Atom](https://atom.io/)
 
+### Linux Install
+Under linux you need to compile from source code. 
+```
+git clone https://github.com/LiXizhi/NPLRuntime.git
+./build_linux.sh
+```
+One can also use `./npl_install.sh` to install, which automatically download prerequisites. 
+
 ## Hello World Program
 
 Run in command line `npl helloworld.lua`. 
 The content of `helloworld.lua` is like this:
 ~~~lua
-print("hello world");
+print("hello world")
 ~~~
 You should see a file `./log.txt` in your current working directory, which contains the "hello world" text. 
 
