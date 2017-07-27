@@ -40,9 +40,9 @@ You should see a file `./log.txt` in your current working directory, which conta
 In linux, npl is installed to `/usr/local/bin/npl` if you installed it from source code. 
 Therefore, one can invoke standalone npl application like below. 
 Write `helloworld.npl` like below
-```
+```lua
 #!/usr/local/bin/npl
-print("hello world");
+print("hello world")
 ParaGlobal.Exit(0)
 ```
 And then one can run the application with the command
