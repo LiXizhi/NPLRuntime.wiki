@@ -36,14 +36,28 @@ print("hello world");
 ~~~
 You should see a file `./log.txt` in your current working directory, which contains the "hello world" text. 
 
-> If `npl` command is not found, make sure `./NPLRuntime/win/bin` is added to your search %path%; or you can simply use the full path to run your script (see below).
+### Linux Command line
+In linux, npl is installed to `/usr/local/bin/npl` if you installed it from source code. 
+Therefore, one can invoke standalone npl application like below. 
+Write `helloworld.npl` like below
+```
+#!/usr/local/bin/npl
+print("hello world");
+ParaGlobal.Exit(0)
+```
+And then one can run the application with the command
+```
+./helloworld.npl
+```
+Please note only `*.npl and *.lua` file extension are supported. 
 
-
+### Windows Command line
+Under Windows, the npl executable folder need to be added to search path. If `npl` command is not found, make sure `./NPLRuntime/win/bin` is added to your search %path%; or you can simply use the full path to run your script (see below).
 ```
 __YourSDKPath__/NPLRuntime/win/bin/npl helloworld.lua
 ```
 
-## Behind the Scenes
+#### Behind the Scenes
 ParacraftSDK's `redist` folder contains an installer of [Paracraft](http://www.paracraft.cn). 
 Running `Paracraft.exe` from redist directory will install the latest version of Paracraft, which ships with NPLRuntime. `./NPLRuntime/install.bat` copies only NPL runtime related files from redist folder to `./NPLRuntime/win/bin` and `./NPLRuntime/win/packages`
 
