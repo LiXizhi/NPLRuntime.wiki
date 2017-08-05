@@ -4,9 +4,10 @@ NPL is short for neural parallel language.
 * NPL is a general-purpose open-source language. Its syntax is 100% compatible with [Lua](http://www.lua.org/). 
 * NPL provides essential functionality for building `3D/2D/Web/Server` [applications](projects).
 * NPL provides rich C/C++ [API](https://codedocs.xyz/LiXizhi/NPLRuntime/) and large collections of [libraries](https://github.com/NPLPackages/main/tree/master/script/ide) written in NPL.
-* NPL is a single language solution for advanced and interactive GUI, complex opengl/DirectX 3D graphics, scalable [webserver](WebServer) and distributed software frameworks. It is cross-platform, [high performance](NPLPerformance), extensible and [debuggable](NPLCodeWiki).
-* NPL is a language system initially designed to operate like the brain. Nodes and connections are ubiquitous; [threading](MultiThreading) and networking logics are hidden from developers.
-* NPL can mix user-mode `preemptive` and `non-preemptive` code. It gives you the [concurrency](Concurrency) of [Erlang](http://www.erlang.org/) and speed of `Java/C++` in the same dynamic and weakly-typed language.
+* NPL is a single language solution for advanced and interactive GUI, complex opengl/DirectX 3D graphics, scalable [webserver](WebServer), fast database and distributed software frameworks. It is cross-platform, [high performance](NPLPerformance), extensible and [debuggable](NPLCodeWiki).
+* NPL is a language initially designed in 2004 to simulate the brain. File nodes and connections are ubiquitous; programmers no longer needs to touch [threading](MultiThreading) or low-level networking logics to write complex networked applications. 
+* NPL can mix user-mode `preemptive` and `non-preemptive` code, a single thread can simulate tens of thousands of virtual concurrent code, like [concurrency](Concurrency) of [Erlang](http://www.erlang.org/). 
+* NPL is a weakly-typed scripting language, yet with approaching `C/C++` speed thanks to [luajit](http://luajit.org/), and can call C/C++ functions with almost zero cost with ffi or file activation.  
 
 > See [here](projects) for a list of projects written in NPL. 
 
