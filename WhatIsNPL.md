@@ -2,7 +2,7 @@
 
 NPL is short for neural parallel language.  
 * NPL is a general-purpose open-source language. Its syntax is 100% compatible with [Lua](http://www.lua.org/). 
-* NPL provides essential functionality for building `3D/2D/Web/Server` [applications](projects).
+* NPLRuntime includes a built-in full-fledged 3D computer game engine, called `ParaEngine`.  It provides essential functionality for building `3D/2D/Web/Server` [applications](projects).
 * NPL provides rich C/C++ [API](https://codedocs.xyz/LiXizhi/NPLRuntime/) and large collections of [libraries](https://github.com/NPLPackages/main/tree/master/script/ide) written in NPL.
 * NPL is a single language solution for advanced and interactive GUI, complex opengl/DirectX 3D graphics, scalable [webserver](WebServer), fast database and distributed software frameworks. It is cross-platform, [high performance](NPLPerformance), extensible and [debuggable](NPLCodeWiki).
 * NPL is a language initially designed in 2004 to simulate the brain. File nodes and connections are ubiquitous; programmers no longer needs to touch [threading](MultiThreading) or low-level networking logics to write complex networked applications. 
