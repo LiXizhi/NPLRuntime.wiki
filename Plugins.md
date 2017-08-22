@@ -278,7 +278,9 @@ assert(TestHelloWorldPlugin("aaa") == "hello world!")
 ```
 
 If the above function takes a long time to run, it may be a good idea to put it in another thread and wrap it with RPC.
-One can put the following code into a real script file and test. It will automatically generate the `worker1` NPL thread to run the code instead of the calling thread. But pay attention, you need to properly include dependent files in the file where the RPC is defined. 
+One can put the following code into a real script file and test. It will automatically generate the `worker1` NPL thread to run the code instead of the calling thread. But pay attention, 
+- you need to properly include dependent files in the file where the RPC is defined. 
+- `worker1` thread is persistent and created only once on the first invocation and never deleted. you can, therefore, use the same thread name for other RPC functions or even reusing other threads you created before.
 
 ```
 NPL.load("(gl)script/ide/System/Concurrent/rpc.lua");
