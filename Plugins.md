@@ -236,7 +236,7 @@ Test.testRPC("(worker1)", {"input"}, function(err, msg)
 	echo(err);
 end, 500);
 ```
-### Examples With RPC 
+### Example With Async Callbacks and Timeout
 Suppose we have developed a "temp/HelloWorldPlugin.dll" with following activation funciton in C++.
 Note, the function will return result using synchronous `NPL.call` method. 
 ```c++
@@ -282,7 +282,7 @@ One can put the following code into a real script file and test. It will automat
 - you need to properly include dependent files in the file where the RPC is defined. 
 - `worker1` thread is persistent and created only once on the first invocation and never deleted. you can, therefore, use the same thread name for other RPC functions or even reusing other threads you created before.
 
-```
+```lua
 NPL.load("(gl)script/ide/System/Concurrent/rpc.lua");
 local rpc = commonlib.gettable("System.Concurrent.Async.rpc");
 
