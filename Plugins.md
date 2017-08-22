@@ -215,4 +215,17 @@ rpc:new():init("Test.testRPC", function(self, msg)
 	ParaEngine.Sleep(1);
 	return msg; 
 end)
+Test.testRPC:MakePublic();
+
+-- now we can invoke it anywhere in any thread or remote address.
+Test.testRPC("", {"input"}, function(err, msg) 
+	assert(msg.output == true and msg[1] == "input")
+	echo(msg);
+end);
+
+-- time out in 500ms
+Test.testRPC("(worker1)", {"input"}, function(err, msg) 
+	assert(err == "timeout" and msg==nil)
+	echo(err);
+end, 500);
 ```
