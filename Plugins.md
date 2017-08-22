@@ -203,3 +203,16 @@ One can also place dll or so file under sub directories of the working directory
 ### Note to Linux Developers
 Under linux, the generated plugin file name is usually "libXXX.so", please copy this file to working directory and load using `NPL.activate("XXX.dll", {cmd="hello"})` instead of the actual filename. NPLRuntime will automatically replace `XXX.dll` with `libXXX.so` when searching for the dll file. This way, your script code does not need to change when deploying to linux and windows platform.
 
+### Wrap Interface With Callback and Timeout
+Communicating between C++ dll and NPL script with activation may be inconvenient. We can wrap our code with callbacks using the [rpc class](https://github.com/NPLPackages/main/tree/master/script/ide/System/Concurrent/rpc.lua).
+
+```lua
+NPL.load("(gl)script/ide/System/Concurrent/rpc.lua");
+local rpc = commonlib.gettable("System.Concurrent.Async.rpc");
+rpc:new():init("Test.testRPC", function(self, msg) 
+	LOG.std(nil, "info", "category", msg);
+	msg.output=true; 
+	ParaEngine.Sleep(1);
+	return msg; 
+end)
+```
