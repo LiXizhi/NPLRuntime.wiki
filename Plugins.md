@@ -236,3 +236,66 @@ Test.testRPC("(worker1)", {"input"}, function(err, msg)
 	echo(err);
 end, 500);
 ```
+### Examples With RPC 
+Suppose we have developed a "temp/HelloWorldPlugin.dll" with following activation funciton in C++.
+Note, the function will return result using synchronous `NPL.call` method. 
+```c++
+CORE_EXPORT_DECL void LibActivate(int nType, void* pVoid)
+{
+	if(nType == ParaEngine::PluginActType_STATE)
+	{
+		NPL::INPLRuntimeState* pState = (NPL::INPLRuntimeState*)pVoid;
+		const char* sMsg = pState->GetCurrentMsg();
+		int nMsgLength = pState->GetCurrentMsgLength();
+
+		NPLInterface::NPLObjectProxy input_msg = NPLInterface::NPLHelper::MsgStringToNPLTable(sMsg);
+		const std::string& sCmd = input_msg["cmd"];
+		if(sCmd == "hello" || true)
+		{
+			NPLInterface::NPLObjectProxy output_msg;
+			output_msg["succeed"] = "true";
+			output_msg["sample_number_output"] = (double)(1234567);
+			output_msg["result"] = "hello world!";
+
+			std::string output;
+			NPLInterface::NPLHelper::NPLTableToString("msg", output_msg, output);
+			// example output: write the result synchronously into a global msg variable.
+			pState->call("", output.c_str(), output.size());
+		}
+		WriteLog("\n---------------------\nthis is called from c++ plugin\n");
+	}
+}
+```
+On the NPL script side, we can wrap the C++ plugin with a function. 
+
+```lua
+-- this is always a synchronous function
+function TestHelloWorldPlugin(cmd)
+   NPL.call("temp/HelloWorldPlugin.dll", {cmd=cmd})
+   return msg.succeed and msg.result;
+end
+assert(TestHelloWorldPlugin("aaa") == "hello world!")
+```
+
+If the above function takes a long time to run, it may be a good idea to put it in another thread and wrap it with RPC.
+One can put the following code into a real script file and test. It wil
+```
+NPL.load("(gl)script/ide/System/Concurrent/rpc.lua");
+local rpc = commonlib.gettable("System.Concurrent.Async.rpc");
+
+function TestHelloWorldPlugin(cmd)
+   NPL.call("temp/HelloWorldPlugin.dll", {cmd=cmd})
+   return msg.succeed and msg.result;
+end
+
+rpc:new():init("Test.HelloWorld", function(self, cmd) 
+	return TestHelloWorldPlugin(cmd)
+end)
+
+-- the C++ function is run in `worker1` thread instead of the calling thread with 500ms timeout
+Test.HelloWorld("(worker1)", "aaa", function(err, result) 
+	assert(result == "hello world!")
+	echo(result);
+end, 500);
+```
+
