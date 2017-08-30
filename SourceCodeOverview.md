@@ -38,20 +38,13 @@ When you program, you can search by text in all NPL source code.
 ### Paracraft Source Code
 Lots of code here. If you are developing Paracraft plugins or 3d client applications in NPL. It is important to read source here. 
 * [script/apps/Aries/Creator/Game](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game): main source code of Paracraft
-* [script/apps/Aries/Creator/Game/Areas](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries
-/Creator/Game/Areas): desktop GUI
+* [script/apps/Aries/Creator/Game/Areas](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/Areas): desktop GUI
 * [script/apps/Aries/Creator/Game/Entity](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/Entity): All movable entity types
 * [script/apps/Aries/Creator/Game/blocks](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/blocks): All block types
-* [script/apps/Aries/Creator/Game/Commands](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries
-/Creator/Game/Commands): In-Game Commands
-* [script/apps/Aries/Creator/Game/Tasks](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries
-/Creator/Game/Tasks): Commands with GUI
-* [script/apps/Aries/Creator/Game/GUI](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries
-/Creator/Game/GUI): editor GUIs
-* [script/apps/Aries/Creator/Game/Network](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries
-/Creator/Game/Network): Paracraft server implementation
-* [script/apps/Aries/Creator/Game/Shaders](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries
-/Creator/Game/Shaders): GPU shaders
-* [script/apps/Aries/Creator/Game/Mod](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries
-/Creator/Game/Mod): Plugin interface
+* [script/apps/Aries/Creator/Game/Commands](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/Commands): In-Game Commands
+* [script/apps/Aries/Creator/Game/Tasks](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/Tasks): Commands with GUI
+* [script/apps/Aries/Creator/Game/GUI](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/GUI): editor GUIs
+* [script/apps/Aries/Creator/Game/Network](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/Network): Paracraft server implementation
+* [script/apps/Aries/Creator/Game/Shaders](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/Shaders): GPU shaders
+* [script/apps/Aries/Creator/Game/Mod](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/Mod): Plugin interface
 * [script/apps/Aries/Creator/Game/SceneContext](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/SceneContext): User input like keyboard and mouse
