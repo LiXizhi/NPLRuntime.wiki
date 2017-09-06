@@ -4,6 +4,13 @@ There are many ways to debug your NPL scripts, including printing logs, via [NPL
 ## Logs in NPL
 `log.txt` file is the most important place to look for errors. When your application starts, NPL runtime will create a new `log.txt` in the current working directory. 
 
+## Debug Library
+There is a helper library for debugging code [here](https://github.com/NPLPackages/main/blob/master/script/ide/debug.lua)
+For example, you can print call stack to log file like below. 
+```lua
+echo(commonlib.debugstack(2, 5, 1))
+```
+
 ### Rule of Silence
 The entire Unix system is built on top of the philosophy of [rule of silence](http://www.linfo.org/rule_of_silence.html), which advocate every program to output nothing to standard output unless absolutely necessary. 
 
