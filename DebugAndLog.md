@@ -4,19 +4,20 @@ There are many ways to debug your NPL scripts, including printing logs, via [NPL
 ## Logs in NPL
 `log.txt` file is the most important place to look for errors. When your application starts, NPL runtime will create a new `log.txt` in the current working directory. 
 
-## Debug Library
-There is a helper library for debugging code [here](https://github.com/NPLPackages/main/blob/master/script/ide/debug.lua)
+## The Debug Library
+There is a helper library for debugging code [here](https://github.com/NPLPackages/main/blob/master/script/ide/debug.lua).
 For example, you can print call stack to log file like below. 
+
 ```lua
 echo(commonlib.debugstack(2, 5, 1))
 ```
 
 ### Rule of Silence
-The entire Unix system is built on top of the philosophy of [rule of silence](http://www.linfo.org/rule_of_silence.html), which advocate every program to output nothing to standard output unless absolutely necessary. 
+The entire Unix system is built on top of the philosophy of [rule of silence](http://www.linfo.org/rule_of_silence.html), which advocates every program to output nothing to standard output unless absolutely necessary. 
 
 So by default, NPL runtime output nothing to its standard output. All NPL output API like `log`, `print`, `echo` write content to `log.txt` instead of standard output. There is only one hidden API `io.write` which can be used to write to standard output. 
 
-By default, NPL runtime and its libraries output many info to log files. This log file can grow big if your server runs for days. There are two ways to deal with it: one is to use a timer (or external shell script) to backup or redirect `log.txt` to a different file everyday; second is to change the default log level to `error`, which only output fatal errors to `log.txt`. Application developers can also write their own logs to several files simultaneously, please see `script/ide/log.lua` for details.
+By default, NPL runtime and its libraries output many lines to log files. This log file can grow big if your server runs for days. There are two ways to deal with it: one is to use a timer (or external shell script) to backup or redirect `log.txt` to a different file every day; second is to change the default log level to `error`, which only output fatal errors to `log.txt`. Application developers can also write their own logs to several files simultaneously, please see `script/ide/log.lua` for details.
 
 When application starts, one can also change the default log file name, or whether it will overwrite existing `log.txt` or append to it. Please refer to log interface C++ API for details.
 
@@ -40,7 +41,7 @@ Sometimes inserting temporary log lines into code can be inefficient. One can al
 
 If you have installed [NPL/Lua language service for visual studio](https://visualstudiogallery.msdn.microsoft.com/7782dc20-924a-4726-8656-d876cdbb3417), one can set HTTP-based breakpoints directly inside visual studio. 
 
-In visual studio, open your NPL script or page file, right click the line where you want to set breakpoint, and from the context menu, select `NPL Set Breakpoint Here`.  
+In visual studio, open your NPL script or page file, right click the line where you want to set a breakpoint, and from the context menu, select `NPL Set Breakpoint Here`.  
 
 ![setbreakpoint](https://cloud.githubusercontent.com/assets/94537/16826877/ccc6e736-49b3-11e6-9937-a72703a84ef2.png)
 
@@ -49,7 +50,7 @@ If you have started your NPL process, visual studio will open the HTTP debugger 
 ![httpdebugger](https://cloud.githubusercontent.com/assets/94537/16826881/d7df6e04-49b3-11e6-881b-7c07324994d4.png)
 
 ### Debugger Plugin for Visual Studio 
-We also provide open source NPL debugger plugins that is integrated with visual studio and vscode, see [InstallGuide](InstallGuide) for details.However, it is a little complex to install visual studio debugger plugin, please follow instruction [here: How To Install NPL Debugger for VS](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db)
+We also provide open source NPL debugger plugins that are integrated with visual studio and vscode, see [InstallGuide](InstallGuide) for details.However, it is a little complex to install visual studio debugger plugin, please follow instruction [here: How To Install NPL Debugger for VS](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db)
 
 Once installed, you can debug by selecting from visual studio menu `Tools::Launch NPL Debugger...`
 
