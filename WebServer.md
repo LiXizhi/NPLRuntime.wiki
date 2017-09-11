@@ -270,6 +270,65 @@ When rules are compiled at startup time, these maker functions are called just o
 The rules are applied in sequential order as they appeared in the config file. 
 So they are usually defined in the order of redirectors, dynamic scripts, file handlers. 
 
+#### Custom Configurations
+For custom and buildin configurations, please see [Admin Config Example](https://github.com/NPLPackages/main/blob/master/script/apps/WebServer/admin/webserver.config.xml)
+
+```xml
+ <!--global NPL runtime config-->
+  <config>
+    <!--log level: FATAL, ERROR, WARN, INFO, DEBUG, TRACE -->
+    <string name='log_level'>DEBUG</string>
+    <string name='AccessLog'>log/access.log</string>
+    <number name='max_log_lines'>1000000</number>
+    <!--The default duration in seconds to cache a static document when no expiry date is specified.-->
+    <number name='CacheDefaultExpire'>86400</number>
+    <!--number of libcurl http thread count. For server who needs to send many http request, use a higher value like 10. -->
+    <number name='ServerCurlThreadCount'>1</number>
+    <!--queue size of the libcurl http request. default to 500.  One can set to a smaller value, if one does not want to cache too many requests in the queue. 
+    if request queue is full, System.os.GetUrl() will be ignored. 
+    -->
+    <number name='ServerCurlThreadQueueSize'>500</number>
+    <!--HTTP server related-->
+    <table name='NPLRuntime'>
+      <!--whether to use compression for incoming connections. This must be true in order for CompressionLevel and CompressionThreshold to take effect--> 
+      <bool name='compress_incoming'>true</bool>
+      <!---1, 0-9: Set the zlib compression level to use in case compresssion is enabled. 
+      Compression level is an integer in the range of -1 to 9. 
+		  Lower compression levels result in faster execution, but less compression. Higher levels result in greater compression, 
+		  but slower execution. The zlib constant -1, provides a good compromise between compression and speed and is equivalent to level 6.--> 
+      <number name='CompressionLevel'>-1</number>
+      <!--when the NPL message size is bigger than this number of bytes, we will use m_nCompressionLevel for compression. 
+		  For message smaller than the threshold, we will not compress even m_nCompressionLevel is not 0.--> 
+      <number name='CompressionThreshold'>204800</number>
+      <!--if plain text http content is requested, we will compress it with gzip when its size is over this number of bytes.-->
+      <number name='HTTPCompressionThreshold'>12000</number>
+      <!--the default npl queue size for each npl thread. defaults to 500. may set to something like 5000 for busy servers-->
+      <number name='npl_queue_size'>20000</number>
+      <!--whether socket's SO_KEEPALIVE is enabled.--> 
+      <bool name='TCPKeepAlive'>true</bool>
+      <!--enable application level keep alive. we will use a global idle timer to detect if a connection has been inactive for IdleTimeoutPeriod-->
+      <bool name='KeepAlive'>false</bool>
+      <!--Enable idle timeout. This is the application level timeout setting.--> 
+      <bool name='IdleTimeout'>false</bool>
+      <!--how many milliseconds of inactivity to assume this connection should be timed out. if 0 it is never timed out.-->
+      <number name='IdleTimeoutPeriod'>1200000</number>
+      <!--queue size of pending socket acceptor-->
+      <number name='MaxPendingConnections'>1000</number>
+      <!--default to 1, set to 0 to silence some connection verbose log. -->
+      <number name='LogLevel'>0</number>
+    </table>
+    <!--garbage collection interval for memory. No need to change-->
+    <table name='gc'>
+      <number name='gc_interval'>20000</number>
+      <string name='gc_opt'>none</string>
+      <bool name='print_gc_info'>false</bool>
+      <!--automatic garbage collection parameters-->
+      <number name='gc_setpause'>90</number>
+      <number name='gc_setstepmul'>500</number>
+    </table>
+  </config>
+```
+
 ## Handler Makers
 Some common handlers are implemented in `common_handlers.lua`. Some of the most important ones are listed below
 
