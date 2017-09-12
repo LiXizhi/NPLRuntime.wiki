@@ -1,6 +1,6 @@
 # Perform Two Phase Commits
 
-> This is an rewrite of [perform-two-phase-commits](https://docs.mongodb.com/manual/tutorial/perform-two-phase-commits/) using tabledb terms.
+> This is an incomplete rewrite of [perform-two-phase-commits](https://docs.mongodb.com/manual/tutorial/perform-two-phase-commits/) using TableDB terms. Just give you an example of emulated transactions.
 
 ## Synopsis
 This document provides a pattern for doing multi-document updates or
@@ -11,7 +11,7 @@ functionality.
 
 ## Background
 
-Operations on a single table document are always atomic with MongoDB
+Operations on a single table document are always atomic with TableDB
 databases; however, operations that involve multiple documents, which
 are often referred to as "multi-document transactions", are not atomic.
 Since documents can be fairly complex and contain multiple "nested"
@@ -136,7 +136,7 @@ the ``transactions`` collection a pending transaction for recovery:
 ```
    local dateThreshold = Date();
    dateThreshold.setMinutes(dateThreshold.getMinutes() - 30);
-   var t = db.transactions.findOne( { state= "pending", lastModified= { _lt= dateThreshold } } );
+   local t = db.transactions.findOne( { state= "pending", lastModified= { _lt= dateThreshold } } );
 ```
 
 And resume from step "`Apply the transaction to both accounts.`_"
