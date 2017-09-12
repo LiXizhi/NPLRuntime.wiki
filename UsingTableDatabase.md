@@ -101,7 +101,7 @@ db.User:find({ _id = { gt = -1, limit = 1, skip == 1} }, function(err, rows) ass
 ## Why A New Database System?
 Current SQL/NoSQL implementation can not satisfy following requirements at the same time.
 * Keeping data close to computation, much like our brain. 
-* Store arbitrary data without schema. 
+* Store arbitrary data without a schema. 
 * Automatic indexing based on query usage.
 * Provide both blocking/non-blocking API.
 * Multithreaded architecture without using network connections for maximum local performance.
@@ -113,34 +113,33 @@ Current SQL/NoSQL implementation can not satisfy following requirements at the s
 
 ## About Transactions
 Each `write/insert` operation is by default a write command (virtual transaction). 
-We will periodically (default is 50ms, see `Store.AutoFlushInterval`) flush all queued commands into disk. 
-Everything during these period will either succeed or fail. 
-If you are worried about data lose, you can manually invoke `flush` command, however doing so 
-will greatly compromise performance. Please note `flush` command will affect the overall throughput of the entire DB system.
+We will periodically (default is 50ms, see `Store.AutoFlushInterval`) flush all queued commands into the disk. 
+Everything during this period will either succeed or fail. 
+If you are worried about data loss, you can manually invoke `flush` command, however doing so will greatly compromise performance. Please note `flush` command will affect the overall throughput of the entire DB system.
 In general, you can only get about `20-100` flush(real transactions) per second. Without enforcing transaction on each command, you can easily get a throughput of `6000` write commands per second (i.e. could be `100 times` faster). 
 
 > There is one solution to get both high throughput and transaction.
 
-The following solution give you ACID of a single command. After issuing a really important group of commands, and you want to ensure that these commands are actually successful like a transaction, the client can issue a `waitflush` command to check if the previous commands are successful. Please note that `waitflush` command may take up to 50ms or `Store.AutoFlushInterval` to return. You can make all calls asynchronous, so 99.99% times user get a fast feed back, but there is a very low chance that user may be informed of failure after 50ms. On client side, you may also need to prevent user to issue next transaction in 50ms,In most cases, users do not click mouse that quick, so this hidden logic goes barely noticed.
+The following solution gives you ACID of a single command. After issuing a really important group of commands, and you want to ensure that these commands are actually successful like a transaction, the client can issue a `waitflush` command to check if the previous commands are successful. Please note that `waitflush` command may take up to 50ms or `Store.AutoFlushInterval` to return. You can make all calls asynchronous, so 99.99% times user get a fast feed back, but there is a very low chance that user may be informed of failure after 50ms. On the client side, you may also need to prevent user to issue next transaction in 50ms, In most cases, users do not click the mouse that quick, so this hidden logic goes barely noticed.
 
 The limitation of the above approach is that you can only know whether a group of commands has been successfully flushed to disk, but you can not rollback your changes, nor can you know which commands fail and which are successful in case of multiple commands.  
 
-## Opinion on Software Achitecture
+However, there is something called [two-phase commit](TwoPhaseCommit) to emulate a transaction using an additional table in application code. 
+
+## Opinion on Software Architecture
 Like the brain, we recommend that each computer manages its own chunk of data. 
-As modern computers are having more computing cores, it is possible for a single (virtual) machine 
-to manage 100-500GB of data locally or 1000 requests per second. Using a local database engine is the best choice 
-in such situation for both performance and ease of deployment. 
+As modern computers are having more computing cores, it is possible for a single (virtual) machine to manage 100-500GB of data locally or 1000 requests per second. Using a local database engine is the best choice in such situation for both performance and ease of deployment. 
 
 To scale up to even more data and requests, we devide data with machines and use higher level
 programming logics for communications. In this way, we control all the logics with our own code, 
 rather than using general-purpose solutions like memcached, MangoDB(NoSQL), or SQLServer, etc. 
 
 ## Implementation Details
-* Each data table(collections of data) is stored in a single sqlite database file.
-* Each database file contains a indexed mapping from object-id to object-table(document). 
+* Each data table(collections of data) is stored in a single SQLite database file.
+* Each database file contains an indexed mapping from object-id to object-table(document). 
 * Each database file contains a schema table telling additional index keys used. 
 * Each database file contains a key to object-id table for each custom index key. 
-* All DB IO operations are performaned in a single dedicated NPL thread. 
+* All DB IO operations are performed in a single dedicated NPL thread. 
 
 The above general idea can also be found in commercial database engine like [CortexDB](http://cortex-ag.com/), see below.
 ![tabledb](https://cloud.githubusercontent.com/assets/94537/15766809/45a99964-2975-11e6-8e02-0ee797b1d4ce.png)
@@ -153,7 +152,7 @@ Because Table database is schema-less.  It requires some caution of the programm
 By default, when you are inserting records into the database, it will have only one internal unique key called `_id`.
 All subsequent query commands such as `findOne` or `find` or `insertOne`, `deleteOne`, `updateOne` command with query fields, such as `name` will automatically add a new index key with corresponding name such as `name`, and rebuild the index table for all existing records. Please note, all indices are NOT-constraint to be unique, it is up to the caller to ensure index usage. Different records with the same key value are all stored in the index table. 
 
-> One can also force not-to-use index when querying by using array items rather than key,value pairs in the query parameter, see below. 
+> One can also force not-to-use index when querying by using array items rather than key, value pairs in the query parameter, see below. 
 
 ```lua
 NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
@@ -196,20 +195,20 @@ In case, you make a mistake with index during development, please use `DB manage
 
 If you want to force uniqueness on a given key, one can specify the unique key in query field when inserting a new record, which turns the `insertOne` command into an `Upsert` command. See below:
 ```lua
--- this is an update or insert command, if the query has result, it will actually update first matching row rather than inserting one. 
+-- this is an update or insert command, if the query has a result, it will actually update first matching row rather than inserting one. 
 -- this is usually a good way to force uniqueness on key or compound keys 
--- so the following will update existing record rather than inserting a new one
+-- so the following will update existing record rather than insert a new one
 db.User:insertOne({name="LXZ"}, {name="LXZ", password="1", email="lixizhi@yeah.net"}, function(err, data)  echo(data) end)
 ```
 
 Some notes:
 - Query commands such as `find`, `findOne`, `insertOne` will automatically create index for fields in query parameter, unless field is specified in array format. 
 - Query with mixed index and non-index is done by fetching using index first and then filter result with non-indexed fields. If there is no indexed fields, then non-indexed query can be very slow, since it will linearly search on all records, which can be very slow. 
-- Query with multiple fields is supported. It will first fetch ids using each index field, and calculate the shared ids and then fetch these rows in a batch. 
+- Query with multiple fields is supported. It will first fetch ids using each index field and calculate the shared ids and then fetch these rows in a batch. 
 
 ### Write-Ahead-Log and Checkpointing
 By default, TableDatabase uses [write-ahead-log](https://www.sqlite.org/wal.html). 
-We will flush data to WAL file every 50ms; and we will do WAL checkpoint every 5 seconds or 1000 dirty pages. 
+We will flush data to WAL file every 50ms, and we will do WAL checkpoint every 5 seconds or 1000 dirty pages. 
 One can configure these two intervals, like below. However, it is not recommended to change these values.
 ```lua
 NPL.load("(gl)script/ide/System/Database/Store.lua");
@@ -228,13 +227,13 @@ db.name:exec({QueueSize=10001});
 ```
 
 ### Memory Cache Size
-Change the suggested maximum number of database disk pages that TableDatabase will hold in memory at once per open database file. The default suggested cache size is -2000, which means the cache size is limited to 2048KB of memory. You can set it to a much bigger value, since it is only allocated on demand. Negative value is KB, Positive is number of pages, each page is 4KB. 
+Change the suggested maximum number of database disk pages that TableDatabase will hold in memory at once per open database file. The default suggested cache size is -2000, which means the cache size is limited to 2048KB of memory. You can set it to a much bigger value since it is only allocated on demand. Negative value is KB, Positive is number of pages, each page is 4KB. 
 ```lua
 db.name:exec({CacheSize=-2000});
 ```
 
 ### Bulk Operations and Message Deliver Guarantee
-Table database usually has a high throughout such as 5000-40000 requests/sec. However, if you are doing bulk insertion of millions of records. You should do chunk by chunk using callbacks, otherwise you will either reach the limit of NPL thread buffer or TCP socket buffer(in case it is remote process).  A good way is to keep at most 1000 active requests at any one time (`System.Concurrency` has helper class for this kind of jobs). This way you can get a good throughput with message delivery guarantees.
+Table database usually has a high throughout such as 5000-40000 requests/sec. However, if you are doing bulk insertion of millions of records. You should do chunk by chunk using callbacks, otherwise, you will either reach the limit of NPL thread buffer or TCP socket buffer(in case it is a remote process).  A good way is to keep at most 1000 active requests at any one time (`System.Concurrency` has a helper class for this kind of jobs). This way you can get a good throughput with message delivery guarantees.
 
 Following is example of inserting 1 million records (takes about 23 seconds). You can paste following code to NPL Code Wiki's console to test.
 ```lua
@@ -285,7 +284,7 @@ local err, data = db.User:insertOne(nil, {name="LXZ2", email="sync mode"})
 local task = db.User:insertOne(nil, {name="LXZ2", email="sync mode"}, function(err, data) end)
 ```
 
-Synchronous call will pause the entire NPL thread, and is `NOT` the recommended to use, that is why we disabled this feature by default. 
+The synchronous call will pause the entire NPL thread and is `NOT` the recommended to use, that is why we disabled this feature by default. 
 
 Instead, during web development, there is another way to use async API in synchronous way, which is to use coroutine.
 In NPL web server, we provide `resume/yield`. See [NPLServerPage](NPLServerPage)'s mixing sync/async code section. 
@@ -327,7 +326,7 @@ db.pagedUsers:find({_id = {gt=-1, limit=pagesize, skip=(n-1)*pagesize}}, functio
 However as the `offset` of your data increases this approach has serious performance problems. The reason is that every time the query is executed, the server has to walk from the beginning of the first non-skipped row to the specified offset. As your offset increases this process gets slower and slower.  Also this process does not make efficient use of the indexes.  So typically the `skip` and `limit` approach is useful when you have small `offset`. If you are working with large data sets with very big `offset` values you need to consider other approaches.
 
 #### Approach Two: Using `find` and `limit`
-The reason the previous approach does not scale very well is the `skip` command. So the goal in this section is to implement paging without using the `skip` command. For this we are going to leverage the natural order in the stored data like a time stamp or an id stored in the document. In this example we are going to use the `_id` stored in each document. `_id` is a TableDB auto-increased internal id.
+The reason the previous approach does not scale very well is the `skip` command. So the goal in this section is to implement paging without using the `skip` command. For this, we are going to leverage the natural order in the stored data like a time stamp or an id stored in the document. In this example, we are going to use the `_id` stored in each document. `_id` is a TableDB auto-increased internal id.
 
 ```lua
 -- page 1
@@ -387,7 +386,7 @@ end);
 #### Count Record 
 > Rule of thumb: avoid using `count`!
 
-Implementation of full paging usually requires you to get the count of all items in a database. However, it is not trivial to get accurate count. SQL query like `select count(*) as count from Collection` may take seconds or even minutes to return for tables with many rows like 100 millions. This is because almost every SQL engine uses B-tree, but B-tree does not store count. The same story is true for both TableDB, MySQL, etc. 
+Implementation of full paging usually requires you to get the count of all items in a database. However, it is not trivial to get an accurate count. SQL query like `select count(*) as count from Collection` may take seconds or even minutes to return for tables with many rows like 100 million. This is because almost every SQL engine uses B-tree, but B-tree does not store count. The same story is true for both TableDB, MySQL, etc. 
 
 For a faster count, you can create a counter table and let your application update it according to the inserts and deletes it does. Or you may not allow the user to scroll to the last page, but show more pages progressively. 
 
@@ -427,7 +426,7 @@ Please note a compound key of (key1, key2, key3) can also be used to query (key1
 
 If you created a compound index say on (key1, key2, key3), then only the right most key in the query can contain ranged constraint, all other keys to its left such as (key1 and key2) must be present (no gaps) and specified in equal constraint. 
 
-To understand compound indices, one needs to understand how index works in standard relational database engine, because a TableDB query usually use only one internal index to do all the complex queries and an index is a B-tree. So compound index can not be used where B-tree is not capable of. Read query planner of sqlite [here](https://www.sqlite.org/optoverview.html) for more details. 
+To understand compound indices, one needs to understand how index works in a standard relational database engine, because a TableDB query usually use only one internal index to do all the complex queries and an index is a B-tree. So compound index can not be used where B-tree is not capable of. Read query planner of SQLite [here](https://www.sqlite.org/optoverview.html) for more details. 
 
 The syntax of using compound key is by prepending "+|-" to one or more field names, such as "+key1+key2+key3", there can be at most 4 sub keys, see below for examples. "+" means ascending order, "-" means descending order. 
 
@@ -497,7 +496,7 @@ end);
 
 ### Compound key vs Standard key
 
-Compound key is very different from standard key in terms of internal implementations. They can coexist in the same table even for the same key. For example:
+A compound key is very different from the standard key in terms of internal implementations. They can coexist in the same table even for the same key. For example:
 ```lua
 -- query with standard key "name"
 db.User:find({name="1",});
@@ -506,7 +505,7 @@ db.User:find({["+name"]="1",});
 ```
 The above code will create two different kinds of internal index tables for the "name" field. 
 
-Compound key index table is more similar to traditional relational database table. For example, if one creates a compound key of "+key1+key2+key3", then an internal index table of `(cid UNIQUE, name1, name2, name3)` is created with composite index of `CREATE INDEX (name1, name2, name3)`. For each row in the collection, there is a matching row in its internal index table. 
+Compound key index table is more similar to a traditional relational database table. For example, if one creates a compound key of "+key1+key2+key3", then an internal index table of `(cid UNIQUE, name1, name2, name3)` is created with composite index of `CREATE INDEX (name1, name2, name3)`. For each row in the collection, there is a matching row in its internal index table. 
 
 However, a standard key in tableDB stores index table differently as `(name UNIQUE, cids)`, where cids is a text array of collection `cid`. There maybe far less rows in the internal index table than the actual collection. 
 
