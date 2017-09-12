@@ -1,6 +1,6 @@
 # Perform Two Phase Commits
 
-> This is an incomplete rewrite of [perform-two-phase-commits](https://docs.mongodb.com/manual/tutorial/perform-two-phase-commits/) using TableDB terms. Just give you an example of emulated transactions.
+> This is an incomplete rewrite of [perform-two-phase-commits](https://docs.mongodb.com/manual/tutorial/perform-two-phase-commits/) using TableDB terms. Just give you an example of emulated transactions. All code is seudo.
 
 ## Synopsis
 This document provides a pattern for doing multi-document updates or
