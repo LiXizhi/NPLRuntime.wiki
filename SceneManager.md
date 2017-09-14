@@ -83,3 +83,41 @@ For example, the following code will ensure the two objects are rendered last an
 	ParaScene.Attach(player);
 ```
 
+## Mouse Ray Picking
+Use `ParaScene.MousePick`.
+
+```cpp
+/**
+		* Pick scene object at the current mouse cursor position. 
+		* pick the smallest intersected object which is un-occluded by any objects. Object A is considered occluded by object B only if 
+		* (1) both A and B intersect with the hit ray. 
+		* (2) both A and B do not intersect with each other. 
+		* (3) B is in front of A, with regard to the ray origin.
+		* 
+		* this function will ray-pick any loaded scene object(biped & mesh, but excluding the terrain) using their oriented bounding box. 
+		* a filter function may be provided to further filter selected object. 
+		* this function will transform all objects to near-camera coordinate system. 
+		* This will remove some floating point inaccuracy near the camera position.Hence this function is most suitable for 
+		* testing object near the camera eye position. This function does not rely on the physics engine to perform ray-picking. 
+		* @param x: screen position relative to the render target. 
+		* @param y: screen position relative to the render target. 
+		* @params fMaxDistance: the longest distance from the ray origin to check for collision. If the value is 0 or negative, the view culling radius is used 
+		*	as the fMaxDistance.
+		* @param sFnctFilter: it can be any of the following string or a number string
+		* "mesh": mesh any mesh object in the scene. Usually for selection during scene editing.
+		* "cmesh": mesh object that is clickable (associated with scripts). Usually for game playing.
+		* "notplayer": any object in the scene except for the current player. Usually for selection during scene editing.
+		* "": any object in the scene except. Usually for selection during scene editing.
+		* "light": only pick light objects
+		* "biped": any character objects :local or global.
+		* "anyobject": any objects, including mesh and characters. but not including helper objects, such as light.
+		* "global": all global objects, such as global character and mesh. This is usually for game mode.
+		* "point": the returned object is invalid if there no collision with any physics faces. otherwise, one can use GetPosition function of the returned object to retrieve the intersection point.
+		* "terrain":  pick a point on the global terrain only.
+		* "walkpoint":  pick a point on the global terrain or any physical object with camera obstruction attribute set to true. 
+		* "actionmesh": mesh with action script. 
+		* number: if it is a number, it is treated as a 32 bitwise DWORD filter code. see SetPickingFilter() for more example. 
+		* @return :the scene object. if the object is invalid, it means that the ray has hit nothing.
+		*/
+		ParaObject MousePick(float x, float y, float fMaxDistance, const char* sFilterFunc);
+```
