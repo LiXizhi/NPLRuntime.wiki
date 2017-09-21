@@ -38,19 +38,12 @@ Same as Magic haqi.
 
 Kids Movie Creator is a very old shareware released in 2006, allowing kids to create 3d world and make movies. 
 
-
-
-## PaperStar
-* Started: 2015-present
-* Website: [ps.61.com](http://ps.61.com/)
-
-This is a sandbox game developed by [taomee.com](www.taomee.com) using NPL and [ParacraftSDK](https://github.com/LiXizhi/ParaCraftSDK/wiki).
-
 ## Projects Sponsored
 Our investor will sponsor NPL related projects. If you have an idea, [click here](https://github.com/LiXizhi/ParaCraft/wiki/NPLUnion) to get sponsored. The following is a list of projects being sponsored or open for recruitment. 
 
 - [NPL 3D引擎功能开发1期](https://mart.coding.net/project/6467)
 - [NPL UI类库完善和开发1期](https://mart.coding.net/project/6297)
+- [NPL跨平台Shader编译器](https://mart.coding.net/project/9922)
 - :heart: [NPL中文编程语言1期](https://mart.coding.net/project/6063)
 - :heart: [基于编程的CAD设计1期](https://mart.coding.net/project/4481)
    - [CAD设计2期: NPL CAD图形类库函数完善](https://mart.coding.net/project/4602)
@@ -61,6 +54,7 @@ Our investor will sponsor NPL related projects. If you have an idea, [click here
 - :heart: [基于GIT的NPL云存储服务1期 ](https://mart.coding.net/project/5471)
 - [Paracraft BMAX动态模型导出插件](https://mart.coding.net/project/5008)
 - [NPL语言Meta编译器](https://mart.coding.net/project/4684)
+- [POVRay非实时导出插件](https://mart.coding.net/project/8813)
 - [Paracraft 世界上传插件](https://mart.coding.net/project/4480)
 - [NPL 数据库 Replication模块](https://mart.coding.net/project/4276)
    - [NPL 数据库 2期](https://mart.coding.net/project/8330)
