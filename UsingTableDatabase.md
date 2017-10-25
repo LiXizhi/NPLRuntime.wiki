@@ -631,7 +631,7 @@ db_cluster1.User:find({name="db",}, function(err, rows) assert(rows[1].email == 
 db_cluster2.User:find({name="db",}, function(err, rows) assert(rows[1].email == "db_cluster2@1") end);
 ```
 
-However, if you really want to force closing the disk database file, regardless of other references to the database table file, one can use `collection:close()` method. This is usually when your app thinks that it no longer needs to access it in the future. 
+However, if you really want to force closing the disk database file, regardless of other references to the database table file, one can use `collection:close()` method. This is usually when your app thinks that it no longer needs to access it in the future. Database file are also closed automatically when your app quits. 
 ```
 NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
 local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
