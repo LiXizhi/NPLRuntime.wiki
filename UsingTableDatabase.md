@@ -631,6 +631,15 @@ db_cluster1.User:find({name="db",}, function(err, rows) assert(rows[1].email == 
 db_cluster2.User:find({name="db",}, function(err, rows) assert(rows[1].email == "db_cluster2@1") end);
 ```
 
+However, if you really want to force closing the disk database file, regardless of other references to the database table file, one can use `collection:close()` method. This is usually when your app thinks that it no longer needs to access it in the future. 
+```
+NPL.load("(gl)script/ide/System/Database/TableDatabase.lua");
+local TableDatabase = commonlib.gettable("System.Database.TableDatabase");
+-- this will start both db client and db server if not.
+local db = TableDatabase:new():connect("database/npl/", function() end);
+db.TestUser:close();
+```
+
 ### Data Replication and High Availability and Scaling
 TableDB is a fully ACID and fast database (it uses [Sqlite](https://www.sqlite.org/famous.html) as its internal storage engine). We have also used Raft to make it a fully distributed and fault-tolerant database system. 
 
