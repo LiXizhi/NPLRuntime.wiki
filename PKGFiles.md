@@ -34,7 +34,11 @@ ParaAsset.OpenArchive("pluginABC.pkg", true);
 ```
 Both functions will search `pkg and zip` file extensions if the other one is not found. Search paths, such as from [npl_packages](npl_packages) are honored when loading package files.
 
-The second parameter of `ParaAsset.OpenArchive` is whether to use relative path in archive files. (i.e. file path in archive file are relative to the containing directory). 
+The second parameter of `ParaAsset.OpenArchive` is whether to use relative path in archive files. (i.e. file path in archive file are relative to the containing directory). If the second parameter is false (default value), all file paths in pkg file are relative to the application root directory. So one can regard pkg file as a way of mounting a virtual read-only file system at a specific application path. 
+```
+ParaAsset.OpenArchive("pluginABC.pkg", false);
+```
+For example, if there is a file path in above pkg file called "script/app/abc.npl", then one can read the file with `ParaIO.open("script/app/abc.npl")`.
 
 One can explicitly specify the root directory, then all relative file path in zip files is regarded as relative to this directory.
 ```lua
