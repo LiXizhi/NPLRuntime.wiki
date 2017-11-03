@@ -76,6 +76,7 @@ There are a number of tags which you can use to create interactive content. Besi
 - [pe:script](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/mcml/Elements/pe_script.lua)
 - [pe:span](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/mcml/Elements/pe_span.lua)
 - [pe:text](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/mcml/Elements/pe_text.lua)
+- For a complete list of supported mcml tags, [click here](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/mcml/Elements)
 
 Standard html tags are mapped as follows:
 - The `div` tag is mapped to `pe:div` class.  
