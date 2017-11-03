@@ -36,14 +36,13 @@ To render the page, one can launch it with a window like below. See [System.Wind
 ```
 
 ### MCML V1 vs V2
-There are two implementations of MCML: `v1` and `v2`. The example above is given by v2, which is the preferred implementation. However, v1 is mature and stable implementation, v2 is new and currently does not have as many build-in controls as v1. We are still working on v2 and hope it can be 100% compatible and powerful with v1.  This article is only about v2. See last section for v1.
+There are two implementations of MCML: `v1` and `v2`. The example above is given by v2, which is the preferred implementation. However, v1 is mature and stable implementation, v2 is new and currently does not have as many build-in controls as v1. We are still working on v2 and hope it can be 100% compatible with v1 and standard HTML/css. This article is only about v2. See the last section for legacy v1 usage.
 
 **Difference between v1 and v2**
-- v1 uses NPL's built-in GUI objects written in C++, i.e. ParaUIObject like `button, container, editbox`. Their implementation is hidden from NPL scripts and user IO is exposed to NPL script via callback functions. 
-- v2 uses NPL script to draw all the GUI objects using 3d-triangle drawing API and handles user input in NPL script. Therefore the user has complete control over the look of their control in NPL script. One can read the source code of v2 in the [main package](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/mcml). 
+- v1 uses NPL's built-in GUI objects written in C++, i.e. ParaUIObject like `button, container, editbox`. Their implementation is hidden from NPL scripts and user input is exposed to NPL script via callback functions. 
+- v2 uses NPL script to draw all the GUI objects using 3d-triangle drawing API and handles user input in NPL script. Therefore the user has complete control over the look and behavior of their control in NPL script. One can read the source code of v2 in the [main package](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/mcml). 
 
-
-### MCML Debug and Preview Tools
+### MCML Preview and Debug Tools
 `Mcml browser` window can be used to preview the mcml page layout and test functions without restarting your application. 
 To launch the `mcml browser`, one can press `Ctrl+F3` in paracraft. If you want to launch it in your own custom application. Simply run the code
 ```
