@@ -43,6 +43,25 @@ There are two implementations of MCML: `v1` and `v2`. The example above is given
 - v2 uses NPL script to draw all the GUI objects using 3d-triangle drawing API and handles user input in NPL script. Therefore the user has complete control over the look of their control in NPL script. One can read the source code of v2 in the [main package](https://github.com/NPLPackages/main/tree/master/script/ide/System/Windows/mcml). 
 
 
+### MCML Debug and Preview Tools
+`Mcml browser` window can be used to preview the mcml page layout and test functions without restarting your application. 
+To launch the `mcml browser`, one can press `Ctrl+F3` in paracraft. If you want to launch it in your own custom application. Simply run the code
+```
+System.App.Commands.Call("File.MCMLBrowser", {url="", name="MyBrowser", title="My browser", DisplayNavBar = true});
+```
+If you do not have the default system application loaded, one can create the mcml browser window like below:
+```
+NPL.load("(gl)script/kids/3DMapSystemApp/WebBrowser/MCMLBrowserWnd.lua");
+System.App.WebBrowser.MCMLBrowserWnd.ShowWnd()
+```
+
+![image](https://user-images.githubusercontent.com/94537/32358871-612c78ee-c084-11e7-9fa6-9d2b08bab7de.png)
+
+To specify mcml v1 renderer, simply prefix the filename with `mcml1://` and for v2, prefix with `mcml2://`.
+When you change the mcml file content, simply press the `refresh` button to see the change taking effect immediately without restarting your application. This is useful when you need to test the page UI functions by interacting with the real application code. This is why we write all of our UI code in mcml so that we can easily test and debug while the application is running. 
+
+> All paracraft UI is written in MCML and tested in mcml browser first.
+
 ### Mcml tags
 There are a number of tags which you can use to create interactive content. Besides, one can also create your own custom tags with UI controls, see [System.Window](System.Window) for details. All mcml build-in tags are in the `pe:` xml namespace, which stands for ParaEngine or pe.
 
