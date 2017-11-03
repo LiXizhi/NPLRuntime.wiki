@@ -322,13 +322,13 @@ Note: This function is usually used with a design pattern when the MCML page con
 
 
 ### Page Styling and Themes
-MCML has limited support of inline css in `style` or `class` parameter. 
-MCML v1 and v2 support style tag, in which we can define inline or file based css in the form of a standard NPL table.
-Please note, the syntax is not `text/css`, but `text/mcss`. It is simply a table object with key name, value pairs. The key name can be tag class name or class name, compound names with `tag, id, class` filtering is not supported. 
+MCML has some support of css in `style` or `class` parameter. 
+MCML v1 and v2 support style tag, in which we can define inline or file-based css in the form of a standard NPL table or standard css file. If one prefers the NPL table syntax, please specify `text/mcss`, instead of `text/css`. It is simply a table object with key-value pairs. The key name is class name, compound names with `tag, id, class` filtering is supported only in v2, but not in v1. 
 
-Here is an example of defining styles with different class names, all mcml tags can have zero or more class names.
+Here is an example of defining styles with different class names, all mcml tags can have zero or more class names. Both mcss and css classes can be mixed together. 
 ```xml
 <pe:mcml>
+<style type="text/css" src="script/ide/System/test/test_css_style.css"></style>
 <style type="text/mcss" src="script/ide/System/test/test_file_style.mcss">
 {
     color_red = { color = "#ff0000" },
@@ -355,6 +355,20 @@ bold = { ["font-weight"] = "bold"    },
 ["pe:button"] = {padding = 10, color="#00ff00"},
 }
 ```
+```css
+/*Testing mcml css: script/ide/System/test/test_css_style.css*/
+span
+{
+    color:#ff0000;
+    margin:20px;
+}
+pe:button 
+{
+    padding:10px;
+    color:#00ffff
+}
+```
+
 In most cases, we can style the object directly in style attributes using 9 tiled image file.  See next section.
 
 To change the style of unthemed tags or buildin classes, one must progammatically modify the following table:
