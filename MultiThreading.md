@@ -93,12 +93,14 @@ This is similar to `NPL.activate() and NPL.this(function() end)`, but without th
 ```lua
 NPL.load("(gl)script/ide/System/Concurrent/rpc.lua");
 local rpc = commonlib.gettable("System.Concurrent.Async.rpc");
+-- the third parameter is usually a file that contains the rpc init code (__rts__:GetField("filename", "") will do that)
+-- you can also explicitly specify a central API file where all RPC are defined, such as "XXX_API.lua"
 rpc:new():init("Test.testRPC", function(self, msg) 
 	LOG.std(nil, "info", "category", msg);
 	msg.output=true; 
 	ParaEngine.Sleep(1);
 	return msg; 
-end)
+end, __rts__:GetField("filename", ""))
 
 Test.testRPC:MakePublic();
 
