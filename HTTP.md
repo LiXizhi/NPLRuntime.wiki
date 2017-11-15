@@ -6,16 +6,21 @@ http url request: [script/ide/System/os/GetUrl.lua](https://github.com/NPLPackag
 -- return the content of a given url. 
 -- e.g.  echo(NPL.GetURL("www.paraengine.com"))
 -- @param url: url string or a options table of {url=string, postfields=string, form={key=value}, headers={key=value, "line strings"}, json=bool, qs={}}
--- if .json is true, code will be decoded as json.
+-- .form is optional key, value pair table.
+-- if .json is true, form will be encoded in json.
+-- if .method is optinal or "PUT|DELETE", by default it is get/post request
 -- if .qs is query string table
 -- if .postfields is a binary string to be passed in the request body. If this is present, form parameter will be ignored. 
+-- if .headers is a table, it contains additional http request headers to be added
+-- if .options is a table, it contains additional curl options, 
+--    such as {CURLOPT_CAINFO = string, CURLOPT_SSLCERT = string, CURLOPT_SSLKEY = string, etc}, see curl doc for more information. 
 -- @param callbackFunc: a function(rcode, msg, data) end, if nil, the function will not return until result is returned(sync call).
 --  `rcode` is http return code, such as 200 for success, which is same as `msg.rcode`
 --  `msg` is the raw HTTP message {header, code=0, rcode=200, data}
 --  `data` contains the translated response data if data format is a known format like json
 --    or it contains the binary response body from server, which is same as `msg.data`
 -- @param option: mostly nil. "-I" for headers only
--- @return: return nil if callbackFunc is a function. or the string content in sync call. 
+-- @return: return nil if callbackFunc is a function. or (rcode, msg, data) in sync call.
 function System.os.GetUrl(url, callbackFunc, option)
 end
 ```
@@ -68,6 +73,12 @@ System.os.GetUrl({
 }, function(err, msg, data)		echo(data)  end);
 ```
 On the server side, suppose it is NPL web server, one can get the request body using `request:GetBody()` or `request:getparams()`. The former will only include request body, while the latter contains url parameters as well.
+
+Synchronous API in current NPL thread:
+```lua
+local err, msg, data = System.os.GetUrl({url = "http://www.baidu.com", form = {key="value",} });
+echo({err, msg, data})
+```
 
 ### Debugging HTTP request
 
