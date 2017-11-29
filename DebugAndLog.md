@@ -49,6 +49,7 @@ If you have started your NPL process and start the default web server, visual st
 
 ![httpdebugger](https://cloud.githubusercontent.com/assets/94537/16826881/d7df6e04-49b3-11e6-881b-7c07324994d4.png)
 
+#### start http web server for debugging 
 If you are running paracraft, one can also add `httpdebug="true"` to the command line to automatically start the default web server at port 8099 on startup. Or in your custom app, one can manually call `WebServer:Start("script/apps/WebServer/admin", host, port);` like below to start the web server. 
 
 ```lua
