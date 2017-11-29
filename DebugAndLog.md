@@ -45,9 +45,23 @@ In visual studio, open your NPL script or page file, right click the line where 
 
 ![setbreakpoint](https://cloud.githubusercontent.com/assets/94537/16826877/ccc6e736-49b3-11e6-9937-a72703a84ef2.png)
 
-If you have started your NPL process, visual studio will open the HTTP debugger page with your default web browser. This is usually something like `http://localhost:8099/debugger`. Breakpoints will be automatically set and file opened in the browser.
+If you have started your NPL process and start the default web server, visual studio will open the HTTP debugger page with your default web browser. This is usually something like `http://localhost:8099/debugger`. Breakpoints will be automatically set and file opened in the browser.
 
 ![httpdebugger](https://cloud.githubusercontent.com/assets/94537/16826881/d7df6e04-49b3-11e6-881b-7c07324994d4.png)
+
+If you are running paracraft, one can also add `httpdebug="true"` to the command line to automatically start the default web server at port 8099 on startup. Or in your custom app, one can manually call `WebServer:Start("script/apps/WebServer/admin", host, port);` like below to start the web server. 
+
+```lua
+-- force debugger interface at startup
+if(ParaEngine.GetAppCommandLineByParam("httpdebug", "") == "true") then
+	local host = "127.0.0.1";
+	local port = "8099"; -- if port is "0", we will not listen for incoming connection
+	NPL.load("(gl)script/apps/WebServer/WebServer.lua");
+	WebServer:Start("script/apps/WebServer/admin", host, port);
+	LOG.SetLogLevel("DEBUG");
+	LOG.std(nil, "debug", "main_loop", "NPL Network Layer is started  %s:%s", host, port);
+end
+```
 
 ### Debugger Plugin for Visual Studio 
 We also provide open source NPL debugger plugins that are integrated with visual studio and vscode, see [InstallGuide](InstallGuide) for details.However, it is a little complex to install visual studio debugger plugin, please follow instruction [here: How To Install NPL Debugger for VS](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db)
