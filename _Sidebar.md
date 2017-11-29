@@ -71,4 +71,5 @@
   * [NPL Performance](NPLPerformance)
   * [ParacraftSnippets](ParacraftSnippets)
   * [NPL ThirdParty Packages](NPLThirdPartyPackages)
+  * [Contribute Guide](HowToContribute)
 * [Join Us](https://github.com/LiXizhi/ParaCraft/wiki/JoinUs)
