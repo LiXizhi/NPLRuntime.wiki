@@ -27,7 +27,7 @@ npl loadpackage="npl_packages/paracraft/" dev="/"
 ```
 
 ## How NPL Locate Packages
-NPL locates package folder given by its relative path in following order:
+When your code loads a package, NPL locates the package folder given by its relative path in following order:
 * search in dev folder if specified. See [NPLCommandLine](NPLCommandLine).
 * search in current working directory
 * search in current executable directory
@@ -52,6 +52,26 @@ then `NPL.load("npl_packages/main/")` will search following directories until on
     * if packages.npl contains `searchpath = false`, file in zip archive file is treated as relative to the load folder, i.e. `npl_package/main/`.
 
 > Please note "npl_packages/" folder prefix is not mandatory, it can be any folder name, and the above locations are searched. 
+
+#### Why my package is not found?
+NPL does not load package automatically, one must explicitly load them (except main) either in code or command line. 
+To verify if you have successfully load a package, go to the working directory and open the `log.txt` file. You should see something like below:
+```
+NPL bin dir: D:\lxzsrc\ParaEngine\ParaWorld\
+WorkingDir: D:\lxzsrc\ParaEngine\ParaWorld
+ParaEngine Root Dir is D:/lxzsrc/ParaEngine/ParaWorld/
+search path: D:/lxzsrc/npl_packages/main/
+...
+search path: D:/lxzsrc/npl_packages/paracraft/
+...
+search path: D:/lxzsrc/ParaEngine/ParaWorld/npl_packages/ParacraftBuildinMod/
+```
+When you successefully load a package, a corresponding `search path` showing the exact location of the loaded path is printed to `log.txt`. You can verify if the absolute file location is the one you are expected. 
+If there is no `search path` printed, it means that no package search path can be located, you need to verify your `WorkingDir` and `NPL bin dir` are correct and you are loading with correct spelling (path ending with a `/`).
+
+Please note:
+- files in `WorkingDir` always has higher priority than package search path. 
+- files in pkg or zip file have lower priority than package search path. But one needs to make sure you load the file after you load your package. 
 
 ### Layered File System
 One can think of package search path as a layered file system. All NPL code reference file using relative to root directory path. However the root directory contains multiple layered mount points (search paths), it will find the file from top layer all the way to the bottom layer using the same relative to root file path. 
