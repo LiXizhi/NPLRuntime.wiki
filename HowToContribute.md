@@ -11,6 +11,7 @@ To contribute you either fork or clone the repository and check out the `dev` br
 
 > for lazy contributors, you can also create your own dev branch and sync with the remote dev branch manually at each issue iteration. But a feature branch just makes life easier when you are working on multiple issues at the same time and with feature branch, you can backup your repo remotely and safely at any time. 
 
+### When to Use What Branch
 - For developers, it is recommended to use dev branch and report issues to us. 
 - For releasing software, one should always use the master branch. Master branch is just snapshot on the dev branch, when the main author of NPL thinks it is stable. 
 - Tagged versions are considered more stable because we will only tag release version when we have used in our own product for some time. But tagged version is usually old, master version is the recommended and latest stable version. 
