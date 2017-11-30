@@ -5,7 +5,7 @@ To contribute you either fork or clone the repository and check out the `dev` br
 - Create a local feature branch with a sensible name based on latest dev branch
 - Make changes to the code and commit to your local feature branch
 - When you have passed all the tests, send pull request or merge directly to the dev branch. Epic feature should use pull request and ask for some experienced guy for code review.
-- Periodically, administrators will send pull request to `master` branch for code review and approval. `master` branch is considered fairly stable, so it is a `locked` branch that requires all automatic CI tests to pass and at least one experienced code reviewer approving it. 
+- Periodically, administrators will send pull request to `master` branch for final release review and approval. `master` branch is considered fairly stable, so it is a `locked` branch that requires all automatic CI tests to pass and at least one experienced code reviewer approving it. Once merged, administrator immediately release the master branch to one of our production environment that has a large user base in the following days. 
 - Once it is done, you can delete your feature branch both locally and remotely. 
 - Switch and pull from dev branch again to begin your next feature dev. 
 
