@@ -74,7 +74,7 @@ Once you edited a property, a command string is generated on top of the property
 > The server-side NPL code that realized the `Object Inspector` page can be viewed by clicking the `view source` link on the bottom of the web page. This provides you a way to study the NPL implementation of whatever you see in NPL Code wiki web site. 
 
 ## The Console Page
-Click `Menu::Tools::Console` to open `Console Window`. Here you can enter any NPL code or NPL web page code to be evalulated at runtime. 
+Click `Menu::Tools::Console` to open `Console Window`. Here you can enter any NPL code or NPL web page code to be evaluated at runtime. One can also open console window by pressing `F11` in paracraft. 
 
 For example, enter following code and press `Run as Code` button:
 ```
@@ -86,6 +86,15 @@ By default, text is output to `log.txt` file in the current working directory.
 alert("hello world")
 ``` 
 The above code will display a message box, if code wiki is launched with Paracraft. 
+
+### Debug Code or Page in Console Window
+One can run any code or web page at runtime. One can also debug these temporary code or page file by opening the file `temp/console.lua` in HTTP debugger. 
+
+One can run and debug temporary npl web page file like below:
+![image](https://user-images.githubusercontent.com/94537/33517302-b9830c20-d7bc-11e7-916a-aa935f5745c9.png)
+
+Open `temp/console.lua` and set breakpoint there. `yield/resume` are also supported during debugging
+![image](https://user-images.githubusercontent.com/94537/33517301-a82a2508-d7bc-11e7-9ffd-d761527aa13f.png)
 
 ## The Log Page
 Click `Menu::Tools::Log` to open `Log Window`. 
