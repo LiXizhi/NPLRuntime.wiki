@@ -1,8 +1,10 @@
 # Debugging And Logs
-There are many ways to debug your NPL scripts, including printing logs, via [NPL Code Wiki](NPLCodeWiki), or via IDE like visual studio or vscode, etc.  
+There are many ways to debug your NPL scripts, such as
+-- printing logs at compile time or execute code at runtime, via [NPL Code Wiki](NPLCodeWiki).
+-- using HTTP GUI debugger via [NPL Code Wiki](NPLCodeWiki) or using a GUI debugger like visual studio or vscode, etc.  
 
 ## Logs in NPL
-`log.txt` file is the most important place to look for errors. When your application starts, NPL runtime will create a new `log.txt` in the current working directory. 
+`log.txt` file is the most important place to look for errors. When your application starts, NPL runtime will create a new `log.txt` in the current working directory.
 
 ## The Debug Library
 There is a helper library for debugging code [here](https://github.com/NPLPackages/main/blob/master/script/ide/debug.lua).
