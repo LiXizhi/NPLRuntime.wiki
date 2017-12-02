@@ -11,6 +11,25 @@ For example, you can print call stack to log file like below.
 ```lua
 echo(commonlib.debugstack(2, 5, 1))
 ```
+### Avoid Tail Call
+When using luajit, callstack and GUI debugging is not available in the function where you are doing a tail call, see [here](https://www.freelists.org/post/luajit/setfenv-with-tail-calls,1). 
+
+One can avoid tail call by adding () like below if your tail function has zero or 1 return value
+```lua
+function print_error_call_stack()
+   echo({"error back tracing", commonlib.debugstack(2, 5, 1)})
+end
+
+function some_function_wrong()
+   return print_error_call_stack();  -- this is tail call. stack info of this calling fucntion is lost
+end
+some_function_wrong()
+
+function some_function_right()
+   return (print_error_call_stack());  -- this is not a tail call. stack info of calling function is preserved
+end
+some_function_right()
+```
 
 ### Rule of Silence
 The entire Unix system is built on top of the philosophy of [rule of silence](http://www.linfo.org/rule_of_silence.html), which advocates every program to output nothing to standard output unless absolutely necessary. 
