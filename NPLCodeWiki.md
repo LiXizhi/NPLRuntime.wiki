@@ -111,7 +111,7 @@ The above code will display a message box, if code wiki is launched with Paracra
 One can run any code or web page at runtime. One can also debug these temporary code or page file by opening the file `temp/console.lua` in HTTP debugger. 
 
 One can run and debug temporary npl web page file like below:
-![image](https://user-images.githubusercontent.com/94537/33517302-b9830c20-d7bc-11e7-916a-aa935f5745c9.png)
+![image](https://user-images.githubusercontent.com/94537/33517713-f61a6596-d7c3-11e7-885d-7994c21bea7a.png)
 
 Open `temp/console.lua` and set breakpoint there. `yield/resume` are also supported during debugging
 ![image](https://user-images.githubusercontent.com/94537/33517301-a82a2508-d7bc-11e7-9ffd-d761527aa13f.png)
