@@ -53,6 +53,13 @@ Many script programmers prefer to insert `echo({params, ...})` in code to output
 
 A good practice is to insert permanent log line with debug level set to `debug` like `LOG.std(nil, "debug", "modulename", "some text", ...)`.
 
+### Use NPL Console For Debugging
+There are two versions of NPL console. 
+- One is build-in console. One can invoke it by pressing `F12` in paracraft. 
+- The other is HTTP console. One can invoke it by pressing `F11` in paracraft. 
+
+One can run any code or web page at runtime. One can also debug these temporary code by opening the file `temp/console.lua` in HTTP debugger. See [NPL Code Wiki](NPLCodeWiki) for more information.
+
 ## Use A Graphical Debugger
 
 ### HTTP Debugger in NPL Code Wiki
