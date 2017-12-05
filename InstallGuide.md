@@ -6,8 +6,8 @@ However, this section is only about installing NPL runtime to your development c
 ## Install on Windows
 ### Install from Windows Installer 
 It is very easy to install on windows. The win32 executable of NPL runtime is currently released in two forms, choose one that is most suitable to you:
-- 32bits/64bits most recent development version (recommended for standalone application or module dev). [Click to download](https://github.com/LiXizhi/NPLRuntime/releases)
-- Official stable version released in ParacraftSDK (recommended for paracraft mod dev). See below.
+- Download windows 32bits/64bits installer exe, which contains the current master branch version. [Click to download](https://github.com/LiXizhi/NPLRuntime/releases). It will add `npl` to your path. 
+- Download ParacraftSDK which is recommended for paracraft mod dev. See below.
 
 [Paracraft](http://www.paracraft.cn) is an IDE written completely in NPL. 
 Follow the steps:
@@ -47,15 +47,17 @@ Our current build target for public users is still 32bits on windows platform.
 > Please note that all compiled and non-compiled NPL/lua code can be loaded by both 32bits/64bits version of NPL runtime across all supported platforms (windows/linux/mac/android/ios) etc. However, if you use any C++ plugins (such as mysql, mono, etc), they must be built for each platform and CPU architecture. 
 
 ### Install on Windows From Source
-> see [.travis.yml](https://github.com/LiXizhi/NPLRuntime/blob/master/appveyor.yml) or our [build output](https://ci.appveyor.com/project/DarrenGZY/nplruntime-e8wud) for reference
+```
+git clone https://github.com/LiXizhi/NPLRuntime.git
+cd NPLRuntime && git submodule update --init --recursive
+build_win32.bat
+```
 
-* You need to download and build [boost](http://www.boost.org/) from source code. Version `1.55.0` and `1.60.0` are tested,but the latest version should be fine.
+> see [build_win32.bat](https://github.com/LiXizhi/NPLRuntime/blob/master/build_win32.bat) and [appveyor.yml](https://github.com/LiXizhi/NPLRuntime/blob/master/appveyor.yml) or our [build output](https://ci.appveyor.com/project/DarrenGZY/nplruntime-e8wud) for details
+
+#### More Build Options Under Windows
+* You can download and build [boost](http://www.boost.org/) from source code. Version `1.55.0`, `1.60.0`, `1.64.0` are tested, but the latest version should be fine.
 Suppose you have unzipped the boost to `D:\boost`, you can build with following command.
-```
-bootstrap
-b2 --build-type=complete
-```
-or one can just build boost with the static runtime, which is much faster like below
 ```
 b2 runtime-link=static --with-thread --with-date_time --with-filesystem --with-system --with-chrono --with-signals --with-serialization --with-iostreams --with-regex stage
 ```
@@ -65,8 +67,8 @@ and then add a system environment variable called `BOOST_ROOT`, with value `D:\b
 git clone https://github.com/LiXizhi/NPLRuntime.git
 ```
 * Download [cmake](https://cmake.org/), and build either `server` or `client` version. They share the same code base but with different `cmakelist.txt`; `client` version has everything `server` has plus graphics API. 
-   * `Server` version: run `NPLRuntime/NPLRuntime/CMakeList.txt`  in `NPLRuntime/bin/win32` folder (any folder is fine, but do not use the `cmakelist.txt` source folder), please refer to `./build_win32.bat` for details
-   * `Client` version: run `NPLRuntime/Client/CMakeList.txt`  in `NPLRuntime/bin/Client` folder (any folder is fine, but do not use the `cmakelist.txt` source folder)
+   * `Server` version: run `NPLRuntime/NPLRuntime/CMakeList.txt`  in `NPLRuntime/bin/win32` folder (any folder is fine, but do not use the `cmakelist.txt` source folder)
+   * `Client` version: run `NPLRuntime/Client/CMakeList.txt`  in `NPLRuntime/bin/Client` folder (any folder is fine, but do not use the `cmakelist.txt` source folder), please refer to [build_win32.bat](https://github.com/LiXizhi/NPLRuntime/blob/master/build_win32.bat) for details
        * **REQUIRED:** Install latest DirectX9 SDK in default location [here](https://github.com/LiXizhi/NPLRuntime/blob/master/NPLRuntime/ParaEngineClient/cmake/DirectX.cmake). 
        * There is also a cmake option called `ParaEngineClient_DLL` which will build NPLRuntime as shared library, instead of executable. 
 * If successful, you will have visual studio solution files generated. Open it with visual studio and build.
