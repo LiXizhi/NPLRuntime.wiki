@@ -66,12 +66,12 @@ search path: D:/lxzsrc/npl_packages/paracraft/
 ...
 search path: D:/lxzsrc/ParaEngine/ParaWorld/npl_packages/ParacraftBuildinMod/
 ```
-When you successefully load a package, a corresponding `search path` showing the exact location of the loaded path is printed to `log.txt`. You can verify if the absolute file location is the one you are expected. 
+When you successfully load a package, a corresponding `search path` showing the exact location of the loaded path is printed to `log.txt`. You can verify if the absolute file location is the one you are expected. 
 If there is no `search path` printed, it means that no package search path can be located, you need to verify your `WorkingDir` and `NPL bin dir` are correct and you are loading with correct spelling (path ending with a `/`).
 
 Please note:
 - files in `WorkingDir` always has higher priority than package search path. 
-- files in pkg or zip file have lower priority than package search path. But one needs to make sure you load the file after you load your package. 
+- files in pkg or zip file have higher priority than disk search path. But one needs to make sure you load the file after you load your package. There is one except though, if one starts the app with `dev="some folder"` command line, then disk search paths have higher priority than pkg or zip files. 
 
 ### Layered File System
 One can think of package search path as a layered file system. All NPL code reference file using relative to root directory path. However the root directory contains multiple layered mount points (search paths), it will find the file from top layer all the way to the bottom layer using the same relative to root file path. 
