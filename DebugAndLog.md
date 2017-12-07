@@ -99,5 +99,22 @@ Once installed, you can debug by selecting from visual studio menu `Tools::Launc
 
 ![vsdebugger](https://i1.visualstudiogallery.msdn.s-msft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db/image/file/188983/1/npldebugger2.png)
 
+## Debugging NPL packages
+To write and debug NPL packages, one can start NPLRuntime in a development directory like below. Git clone all your packages to `npl_packages/` folder. For example, your dev directory `c:\myproject\` may look like below. 
+```
+npl_packages/main/
+npl_packages/paracraft/
+main_*.pkg <-- precompiled package which you may not have source code
+other resource or executable data files
+```
+Then you can start debugging code via command 
+```
+[your_exe] dev="c:\myproject\"
+``` 
+It is important to start using `dev` parameter, otherwise `main_*.pkg` has higher priority than package search path if dev is not specified. 
 
-
+Optionally, one can force loading package during start up with command line like:
+```
+[your_exe] dev="c:\myproject\" loadpackage="npl_packages/main/,npl_packages/paracraft/"
+```
+For more information on debugging related command line parameter, please refer to [command line](NPLCommandLine)
