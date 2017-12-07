@@ -135,7 +135,7 @@ To make files within NPL runtime accessible by other NPL runtimes, one must add 
 	NPL.AddPublicFile("script/test/network/TestSimpleClient.lua", 1);
 	NPL.AddPublicFile("script/test/network/TestSimpleServer.lua", 2);
 ```
-the second parameter is id of the file. The file name to id map must be the same for all communicating computers. This presumption may be removed in futhure versions.  
+the second parameter is id of the file. The file name to id map must be the same for all communicating computers. This presumption may be removed in further versions.  
 
 To create additional worker threads (NPL states) for handling messages, one can call
 ```lua
