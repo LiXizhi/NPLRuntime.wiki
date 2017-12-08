@@ -85,7 +85,7 @@ echo({err, msg, data})
 In NPL Code Wiki's console window, one can test raw http request by sending a request to `/ajax/console?action=printrequest`, and then check log console for raw request content.
 
 ```lua
-System.os.GetUrl({url = "http://localhost:8099/ajax/console?action=printrequest", echo);
+System.os.GetUrl({url = "http://localhost:8099/ajax/console?action=printrequest"}, echo);
 ```
 
 
