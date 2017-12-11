@@ -93,6 +93,8 @@ end
 ```
 
 ### Debugger Plugin for Visual Studio 
+> Visual studio plugin is NO longer supported. Please use NPL http debugger in web browser. We may resume this plugin dev in future. 
+
 We also provide open source NPL debugger plugins that are integrated with visual studio and vscode, see [InstallGuide](InstallGuide) for details.However, it is a little complex to install visual studio debugger plugin, please follow instruction [here: How To Install NPL Debugger for VS](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db)
 
 Once installed, you can debug by selecting from visual studio menu `Tools::Launch NPL Debugger...`
