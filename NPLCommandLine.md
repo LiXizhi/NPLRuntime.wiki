@@ -48,7 +48,7 @@ When NPL starts, it will load all command line parameters defined in a file call
 
 `config.txt` looks like below. (Please note, this is a different file from `config/config.txt`)
 ```
-cmdline=noupdate="true" debug="main" mc="true" bootstrapper="script/apps/Aries/main_loop.lua"
+cmdline=dev="" httpdebug="true" bootstrapper="script/apps/Aries/main_loop.lua"
 ```
 
 
