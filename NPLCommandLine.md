@@ -50,6 +50,7 @@ When NPL starts, it will load all command line parameters defined in a file call
 ```
 cmdline=dev="" httpdebug="true" bootstrapper="script/apps/Aries/main_loop.lua"
 ```
+Just specify command line paramters with `cmdline=` on the first line.
 
 
 
