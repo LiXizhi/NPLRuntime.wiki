@@ -42,3 +42,14 @@ If the executable folder or its parent folders contain a file called `ParaEngine
 then NPLRuntime will reset working directory to the folder that contains `ParaEngine.sig` file.
 
 Some NPL application like Paracraft's redist folder contains `ParaEngine.sig` file, which means that you can start the paracraft executable from any folder, but the working directory is always reset to the redist folder. This behavior affects the very first IO operation, including the default log position. 
+
+## Default Command Line Params in `./config.txt`
+When NPL start, it will load all command line parameters defined in a file called `config.txt` in the current working directory. Please note, the real command line parameters may override params specified in this file. This is a place to specify default parameters that is shared by all applications started in the working directory.  This is true for both PC and mobile version. 
+
+`config.txt` looks like below. (Please note, this is a different file from `config/config.txt`)
+```
+cmdline=noupdate="true" debug="main" mc="true" bootstrapper="script/apps/Aries/main_loop.lua"
+```
+
+
+
