@@ -7,6 +7,7 @@ The following command line is built-in to NPL executable.
 * [-d|D] [filename]: -d to run in background (daemon mode), -D to force run in fore ground.
 * `dev="C:/MyDev/"`: set dev directory, if "" or "/", it means the current working directory. When this is specified, all disk search path has higher priority than pkg or zip file. If not specified, the reverse is true. 
 * `servermode="true"`: disable 3D rendering and force running in server mode.
+* `writablepath="C:/temp/"`: this defaults to current working directory under win32 and linux. But one may set it to a different path.
 * `logfile="log2016.5.20.txt"`: change default `log.txt` location
 * `single="true"`: force only one instance of the executable can be running in the OS. The command line message will be sent to the running process via `SYS_COMMANDLINE` event in script.
 * `loadpackage="folder1,folder1,..."`: commar separated list of packages to load before bootstrapping. Such as `loadpackage="npl_packages/paracraft/"` `npl_packages/main` is always loaded by default.
