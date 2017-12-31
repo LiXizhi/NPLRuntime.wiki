@@ -12,6 +12,7 @@ The following command line is built-in to NPL executable.
 * `assetlog_level="remote"`: default `asset.log` file's log level. it can be "all|remote|error". default to "error".
 * `single="true"`: force only one instance of the executable can be running in the OS. The command line message will be sent to the running process via `SYS_COMMANDLINE` event in script.
 * `loadpackage="folder1,folder1,..."`: commar separated list of packages to load before bootstrapping. Such as `loadpackage="npl_packages/paracraft/"` `npl_packages/main` is always loaded by default.
+* `i="true"` whether to enter interactive interpreter mode. Default is false. 
 
 ## NPL System Module Params
 The following params are handled by the NPL system module
