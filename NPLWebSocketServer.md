@@ -7,10 +7,10 @@ NPL websocket server is a tcp application listening on any port of a server that
 - [What is json](http://www.json.org/)
 - [WebSocket Echo Test](http://www.websocket.org/echo.html)
 ### Writing a npl server page
- - Registering a npl file for receive message
+ - Registering a npl file to receive message
  ```lua
- -- 20 is short id for server address
-  NPL.AddPublicFile("Mod/NplWebSocketSample/main.lua", 20);
+ -- -20 is a predefined file id for web socket
+  NPL.AddPublicFile("Mod/NplWebSocketSample/main.lua", -20);
  ```
  - Receiving message
  ```lua
@@ -20,6 +20,7 @@ NPL websocket server is a tcp application listening on any port of a server that
         local user_id = msg.nid; -- a user id
         local json = msg[1];
         local out={};
+        -- assume the data is in json, but you can transmit in any format you like
         if(NPL.FromJson(json, out)) then
             -- received msg from client
             local received_msg = out[1];
@@ -94,13 +95,8 @@ NPL.SetProtocol(user_id,0);
 - Sending client message
 
 ```js
-var server_address_id = 20;
 var msg = "Hello World!";
-var data = {
-    s_id: server_address_id,
-    msg: [msg]
-}
-var s = JSON.stringify(data);
+var s = JSON.stringify(msg);
 ws.send(s);
 ```
 ### Full example is [NplWebSocketSample](https://github.com/tatfook/NplWebSocketSample)
