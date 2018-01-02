@@ -94,7 +94,10 @@ NPL.SetProtocol(user_id,0);
 var msg = "Hello World!";
 ws.send(JSON.stringify(msg));
 ```
-> Full example is [NplWebSocketSample](https://github.com/tatfook/NplWebSocketSample)
+
+## Code Examples
+- Example1: [NplWebSocketSample](https://github.com/tatfook/NplWebSocketSample)
+- A web socket wrapper: https://github.com/caoyongfeng0214/nplws
 
  ![image](https://cloud.githubusercontent.com/assets/5885941/25740166/e926952e-31b7-11e7-9512-7b2eb22b8b27.png)
 
