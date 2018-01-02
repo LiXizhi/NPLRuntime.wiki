@@ -87,17 +87,9 @@ NPL.SetProtocol(user_id,0);
  var ws = new WebSocket("ws://localhost:8099/ajax/nplsocketsample?action=handshake&user_id=" + user_id);
 ```
 - The format of client message
-
-|Key        |Desc        | 
-|:---:      |:---:       |
-|s_id       |server address|
-|msg        | client information|
-- Sending client message
-
 ```js
 var msg = "Hello World!";
-var s = JSON.stringify(msg);
-ws.send(s);
+ws.send(JSON.stringify(msg));
 ```
 ### Full example is [NplWebSocketSample](https://github.com/tatfook/NplWebSocketSample)
 ### Screenshot
