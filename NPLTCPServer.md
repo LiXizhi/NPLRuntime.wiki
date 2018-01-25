@@ -6,6 +6,8 @@ One can send or receive any custom messages on a NPL TCP connection. This is usu
 ```lua
 -- -30 is a predefined file id for web socket
 NPL.AddPublicFile("script/network/tcp_server.lua", -30);
+-- a server that listen on 8099 for all IP addresses
+NPL.StartNetServer("0.0.0.0", 8099);
 ```
 
 - Receiving message
