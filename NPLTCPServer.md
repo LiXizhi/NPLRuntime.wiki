@@ -29,8 +29,11 @@ NPL.activate(string.format("%s:tcp",nid), "any binary \0 data here");
 
 ### Writing Custom TCP Client
 ```lua
- -- nid is the remote computer's name
+-- this only needs to called once to name a remote TCP server
+local server_nid = "myserver01";
+NPL.AddNPLRuntimeAddress({host="127.0.0.1", port="8099", nid=server_nid})
+
 -- the first message may be lost when establishing a connection.
-NPL.activate(string.format("%s:tcp",nid), "any binary \0 data here"); 
- ```
+NPL.activate(string.format("%s:tcp",server_nid), "any binary \0 data here"); 
+```
 
