@@ -24,6 +24,7 @@ local function activate()
 end
 NPL.this(activate)
 ```
+Please note message received is unparsed `partial` data, one needs to parse and handle parsed messages in real applications. Parsing raw binary stream in NPL main handler thread is less optimum in performance, it is recommended to use NPL default protocol when possible. 
 
 ### Writing Custom TCP Client
 ```lua
