@@ -1,6 +1,19 @@
 # NPL TCP Server
 One can send or receive any custom messages on a NPL TCP connection. This is usually when the NPL client needs to communicate with a server with custom TCP protocol like google protocol buffer. Or one wants to write a server that is able to handle requests in custom TCP protocol rather than the default NPL protocol. Please note, the default NPL protocol is always recommended when communicating between two NPL nodes. We can dynamically switch between three protocols on the same TCP connections, namely NPL, WebSocket and custom TCP. This section is mainly about writing custom TCP client/server applications. 
 
+### How To Switch To Custom TCP Protocol
+- If client sends a message to file "tcp", the connection is automatically switched to custom TCP protocol. 
+- If server received a message that begins with a char in [0,128-255], the connection is automatically switched to custom TCP protocol if and only if it has a tcp handler file that mapped to id -30, like below.
+```
+-- -30 is a predefined file id for web socket. this is needed on both client and server
+NPL.AddPublicFile("script/test/network/tcp_client.lua", -30);
+```
+- At any time, a connection can be turned into a custom message manually as below.
+```lua
+-- Change protocol type to 2 (TCP custom) protocol. default 0 is npl protocol.
+NPL.SetProtocol(user_id,2);
+```
+
 ### Writing Custom TCP server
 - Registering a npl file to receive custom TCP message 
 ```lua
