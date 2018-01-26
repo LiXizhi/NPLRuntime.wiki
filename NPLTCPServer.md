@@ -88,16 +88,16 @@ function test_tcp_client()
 	NPL.AddPublicFile("script/test/network/tcp_server.lua", -30);
 	NPL.StartNetServer("0.0.0.0", "0");
 	local server_nid = "myserver01";
-	NPL.AddNPLRuntimeAddress({host="127.0.0.1", port="8099", nid=server_nid})
+	NPL.AddNPLRuntimeAddress({host = "127.0.0.1", port = "8099", nid = server_nid})
 	
 
-	local server_addr = string.format("%s:tcp",server_nid);
+	local server_addr = string.format("%s:tcp", server_nid);
 
 	-- connect with 2 seconds timeout
 	-- if the first message begins with \0 or non-char character, we will automatically use a custom TCP connection
 	if(NPL.activate_with_timeout(2, server_addr, "\0first_binary_message") == 0) then
 		-- now let us send some arbitrary binary message
-		for i=1,10 do
+		for i = 1, 10 do
 			NPL.activate(server_addr, "i=\0"..i);
 		end
 	end
@@ -106,8 +106,8 @@ end
 
 local function activate()
 	local user_id = msg.tid or msg.nid;
-    local binary_data = msg[1];
-    echo("partial data received:"..binary_data);
+	local binary_data = msg[1];
+	echo("partial data received:"..binary_data);
 	if(math.random() < 0.5) then
 		-- this is how server can send a message back to client
 		NPL.activate(format("%s:tcp", user_id), "replied"..binary_data);
