@@ -6,7 +6,7 @@ ParaEngine implementation is C/C++ based. All of its API can be accessed via NPL
 ## Rendering Pipeline
 The rendering pipeline is hard-coded into `CSceneObject` class. The shader code of all 3d objects is predefined, which allows us to switch between fixed-function, programmable or deferred shading pipeline at runtime. However, one can also specify custom shaders at per object level, but it is up to the programmer to change those shaders when user switch say from deferred shading to a standard programmable pipeline.
 
-The main render function begins at `CParaEngineApp::Render()`, which calls the viewport manager's `render` function
+The main render function begins at `CParaEngineApp::Render()`, which calls the viewport manager's `render` function.
 A viewport manager generally have a single viewport, but in case of stereo display, it may have two or more.
 ```
 m_pViewportManager->UpdateViewport(m_d3dpp.BackBufferWidth, m_d3dpp.BackBufferHeight);
@@ -59,19 +59,19 @@ The main 3d rendering pipeline is hard-coded in `CSceneObject::AdvanceScene`, ro
 - RenderHeadOnDisplay(1); overlay objects
 
 ### Shaders & Materials
-We use a hard-coded pipeline with predefined shaders (materials) for a given type of objects. Right now, we do not have an easy way to change those shaders or customize materials without changing the core engine. This is because managing shaders for all platforms (android/ios/pc with DirectX/OpenGL with/without deferred shading) is a tough task and we will handle this task for most developers to create a `general-purpose` rendering pipeline that ensures everything can be rendered correctly on all platforms with or without fancy graphics. 
+We use a hard-coded pipeline with predefined shaders (materials) for a given type of objects. Right now, we do not have an easy way to change those shaders or customize materials without changing the core engine. This is because managing shaders for all platforms (android/ios/pc with DirectX/OpenGL with/without deferred shading) is a tough task and we will handle this task for you to create a `general-purpose` rendering pipeline that ensures everything can be rendered correctly on all platforms with or without fancy graphics. 
 
-However, we do allow developers to overwrite all of our predefined shaders with NPL scripts, adding post rendering shaders or specify a custom shader for each object. The developers, however, need to provide several versions of the custom shader in order to support all platforms and all graphics levels. Please note, the fixed function pipeline is hard-coded in C++ and can not be altered. See following sections for details.
+However, we do allow developers to overwrite all of our predefined shaders via NPL scripts, adding post rendering shaders or specify a custom shader for a scene object. The developers, however, need to provide several versions of the custom shader in order to support all platforms and all graphics levels. Please note, the fixed function pipeline is hard-coded in C++ and cannot be altered. See following sections for details.
 
 #### Replace System Shaders 
-- Syste shaders for standar programmable pipeline is at [](https://github.com/LiXizhi/NPLRuntime/tree/dev/Client/trunk/ParaEngineClient/shaders)
+- System shaders for standard programmable pipeline is at [shaders](https://github.com/LiXizhi/NPLRuntime/tree/dev/Client/trunk/ParaEngineClient/shaders)
   - please note some OpenGL shaders are cross-compiled from DirectX' fx files. 
 - System shaders for deferred rendering is at 
 [script/apps/Aries/Creator/Game/Shaders](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/Shaders)
 
-[Here](https://github.com/NPLPackages/main/blob/dev/script/ide/event_mapping.lua) (search for render_tech) is the list of all predefined id for these shaders, replacing the id(handle) with your own shader file will replace the actual shader used. 
+[Here](https://github.com/NPLPackages/main/blob/dev/script/ide/event_mapping.lua) (search for render_tech) is the list of all predefined id for these system shaders, replacing the id(handle) with your own shader file will replace the actual shader used. 
 
-This will replace all character rendering shaders to a custom shader at "script/ide/Effect/Shaders/frozen.fxo". `*.fxo` is compiled version of `*.fx` file. 
+The following code will replace all character rendering shaders to a custom shader at "script/ide/Effect/Shaders/frozen.fxo". `*.fxo` is compiled version of `*.fx` file. 
 
 ```
 NPL.load("(gl)script/ide/event_mapping.lua");
