@@ -76,6 +76,8 @@ This will replace all character rendering shaders to a custom shader at "script/
 ```
 NPL.load("(gl)script/ide/event_mapping.lua");
 local my_effect = ParaAsset.LoadEffectFile("frozen", "script/ide/Effect/Shaders/frozen.fxo");
+local params = my_effect:GetParamBlock();
+params:SetTexture(1,"Texture/Aries/ShaderResource/frozenNoise.dds");
 my_effect:SetHandle(render_tech.TECH_CHARACTER);
 ```
 
