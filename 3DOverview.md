@@ -64,8 +64,32 @@ We use a hard-coded pipeline with predefined shaders (materials) for a given typ
 However, we do allow developers to overwrite all of our predefined shaders with NPL scripts, adding post rendering shaders or specify a custom shader for each object. The developers, however, need to provide several versions of the custom shader in order to support all platforms and all graphics levels. Please note, the fixed function pipeline is hard-coded in C++ and can not be altered. See following sections for details.
 
 #### Replace System Shaders 
+- Syste shaders for standar programmable pipeline is at [](https://github.com/LiXizhi/NPLRuntime/tree/dev/Client/trunk/ParaEngineClient/shaders)
+  - please note some OpenGL shaders are cross-compiled from DirectX' fx files. 
+- System shaders for deferred rendering is at 
+[script/apps/Aries/Creator/Game/Shaders](https://github.com/NPLPackages/paracraft/tree/master/script/apps/Aries/Creator/Game/Shaders)
+
+[Here](https://github.com/NPLPackages/main/blob/dev/script/ide/event_mapping.lua) (search for render_tech) is the list of all predefined id for these shaders, replacing the id(handle) with your own shader file will replace the actual shader used. 
+
+This will replace all character rendering shaders to a custom shader at "script/ide/Effect/Shaders/frozen.fxo". `*.fxo` is compiled version of `*.fx` file. 
+
+```
+NPL.load("(gl)script/ide/event_mapping.lua");
+local my_effect = ParaAsset.LoadEffectFile("frozen", "script/ide/Effect/Shaders/frozen.fxo");
+my_effect:SetHandle(render_tech.TECH_CHARACTER);
+```
 
 #### Specify Custom Shaders
+[script/ide/Effect/frozenEffect.lua](https://github.com/NPLPackages/main/blob/dev/script/ide/Effect/frozenEffect.lua)
+is a custom effect that one can apply to any ParaObject via NPL. 
+
+Please note, user defined effect handle should use id larger than 1000. Id less than 1000 is reserved for system use.
+```
+local my_effectHandle = 1002;
+my_paraobject:SetField("render_tech", my_effectHandle);
+```
+
+see [script/ide/Effect](https://github.com/NPLPackages/main/blob/dev/script/ide/Effect) for more examples 
 
 #### Add Post Rendering Shaders
 see [script/ide/PostProcessor.lua](https://github.com/NPLPackages/main/blob/dev/script/ide/PostProcessor.lua) for examples.
