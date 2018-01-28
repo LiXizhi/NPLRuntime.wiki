@@ -4,7 +4,8 @@ ParaEngine used to be a full-featured computer game engine, it is now built-in w
 ParaEngine implementation is C/C++ based. All of its API can be accessed via NPL scripts. 
 
 ## Rendering Pipeline
-The rendering pipeline is hard-coded into `CSceneObject` class, but it is configurable to some extent. 
+The rendering pipeline is hard-coded into `CSceneObject` class. The shader code of all 3d objects is predefined, which allows us to switch between fixed-function, programmable or deferred shading pipeline at runtime. However, one can also specify custom shaders at per object level, but it is up to the programmer to change those shaders when user switch say from deferred shading to a standard programmable pipeline.
+
 The main render function begins at `CParaEngineApp::Render()`, which calls the viewport manager's `render` function
 A viewport manager generally have a single viewport, but in case of stereo display, it may have two or more.
 ```
@@ -19,6 +20,7 @@ All viewports share the same `CSceneObject` class and `CGUIRoot` class, and call
 The main 3d rendering pipeline is hard-coded in `CSceneObject::AdvanceScene`, roughly as below.
 - draw mini scene graphs with their own render targets
 - `PrepareRender()` and generate `sceneState` containing objects that should be rendered in this frame.
+  - we will sort objects into different queues for different rendering orders according to a number of criteria, like distance to the camera, whether it is transparent, object's shader (materials), size of the object, etc. 
 - objects with their own render targets
   - RenderSelection(RENDER_OWNER_DRAW);
   - render all reflection map in the scene. 
@@ -56,6 +58,20 @@ The main 3d rendering pipeline is hard-coded in `CSceneObject::AdvanceScene`, ro
 - RenderSelection(RENDER_PORTAL_SYSTEM);
 - RenderHeadOnDisplay(1); overlay objects
 
+### Shaders & Materials
+We use a hard-coded pipeline with predefined shaders (materials) for a given type of objects. Right now, we do not have an easy way to change those shaders or customize materials without changing the core engine. This is because managing shaders for all platforms (android/ios/pc with DirectX/OpenGL with/without deferred shading) is a tough task and we will handle this task for most developers to create a `general-purpose` rendering pipeline that ensures everything can be rendered correctly on all platforms with or without fancy graphics. 
+
+However, we do allow developers to overwrite all of our predefined shaders with NPL scripts, adding post rendering shaders or specify a custom shader for each object. The developers, however, need to provide several versions of the custom shader in order to support all platforms and all graphics levels. Please note, the fixed function pipeline is hard-coded in C++ and can not be altered. See following sections for details.
+
+#### Replace System Shaders 
+
+#### Specify Custom Shaders
+
+#### Add Post Rendering Shaders
+see [script/ide/PostProcessor.lua](https://github.com/NPLPackages/main/blob/dev/script/ide/PostProcessor.lua) for examples.
+
+see [script/apps/Aries/Creator/Game/Effects/ShaderManager.lua](https://github.com/NPLPackages/paracraft/blob/master/script/apps/Aries/Creator/Game/Effects/ShaderManager.lua) for a more advanced example in paracraft. One can write a MOD that registered a new command for a new shader effect like this 
+[CommandEffect.lua](https://github.com/NPLPackages/paracraft/blob/master/script/apps/Aries/Creator/Game/Commands/CommandEffect.lua)
 
 ## Example 3D Projects
 - [Paracraft](http://www.paracraft.cn): is a 3D animation software written completely in NPL with over half million lines of NPL code. 
