@@ -41,12 +41,13 @@ Sometimes, you may want to preload assets like textures and models, and display 
 
 Because asset is async loaded, calling LoadAsset() does not mean the asset is loaded, it may take a few seconds before `IsLoaded` can return true. So one should check it periodically in a timer. 
 ```lua
-local asset = ParaAsset.LoadStaticMesh("", model_filename);
--- local asset = ParaAsset.LoadTexture("",filename,1);
+local asset = ParaAsset.LoadTexture("", "texture/white.png", 1);
+-- local asset = ParaAsset.LoadStaticMesh("", model_filename);
 asset:LoadAsset();
 local mytimer = commonlib.Timer:new({callbackFunc = function(timer)
   if(asset:IsLoaded()) then
-     timer:Change(); -- kill timer, asset is loaded       
+     echo("asset loaded!");
+     timer:Change(); 
   end  
 end})
 mytimer:Change(0, 1000);
