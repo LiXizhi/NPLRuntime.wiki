@@ -35,3 +35,26 @@ The file matching is done by comparing the line in the asset file with the filen
 		// Load from file pEntry->GetLocalFileName();
 	}
 ```
+
+## Preload Asset
+Sometimes, you may want to preload assets like textures and models, and display a progress bar before presenting to the user. This can be done using the ParaAssetObject's `LoadAsset, IsLoaded, UnloadAsset, Reload` method. 
+
+Because asset is async loaded, calling LoadAsset() does not mean the asset is loaded, it may take a few seconds before `IsLoaded` can return true. So one should check it periodically in a timer. 
+```lua
+local asset = ParaAsset.LoadStaticMesh("", model_filename);
+-- local asset = ParaAsset.LoadTexture("",filename,1);
+asset:LoadAsset();
+local mytimer = commonlib.Timer:new({callbackFunc = function(timer)
+  if(asset:IsLoaded()) then
+     timer:Change(); -- kill timer, asset is loaded       
+  end  
+end})
+mytimer:Change(0, 1000);
+```
+
+There is a helper class for this task in [script/ide/AssetPreloader.lua](https://github.com/NPLPackages/main/blob/dev/script/ide/AssetPreloader.lua)
+
+
+
+
+
