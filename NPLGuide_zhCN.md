@@ -4,7 +4,7 @@
 
 
 ### 目录
-- [NPL语言教程_V1.0.pdf](https://github.com/LiXizhi/NPLRuntime/files/1694059/NPL._V1.0.pdf)
-- [NPL技术体系_V1.0.pdf](https://github.com/LiXizhi/NPLRuntime/files/1694063/NPL._V1.0.pdf)
+- [NPL语言教程_V1.0.pdf](https://github.com/LiXizhi/NPLRuntime/files/1695118/NPL.V1.0.pdf)
+- [NPL技术体系_V1.0.pdf](https://github.com/LiXizhi/NPLRuntime/files/1695117/NPL.V1.0.pdf)
 - [NPL Web开发视频教程](TutorialWebSite): 下载里面的1080p视频
 - [ParacarftSDK教学](ParacraftSDKTutorial)
