@@ -39,3 +39,7 @@ Following is a list of possible usage of mini scene graph
 - Displaying a special 3D cursor, such as a 3D object during mouse move or click. For instance, we can display the situation of dragging a 3D object across the scene. 
 
 > Note: `Overlay` is now the preferred way to draw helper objects instead of using miniscenegraph, miniscenegraph is mostly used to display live portrait of 3d models(avatars)
+
+## Code Examples
+There is a helper class for using miniscene in owner-draw mode.
+[script/ide/Canvas3D.lua](https://github.com/NPLPackages/main/blob/dev/script/ide/Canvas3D.lua)
