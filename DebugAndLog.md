@@ -91,6 +91,9 @@ if(ParaEngine.GetAppCommandLineByParam("httpdebug", "") == "true") then
 	LOG.std(nil, "debug", "main_loop", "NPL Network Layer is started  %s:%s", host, port);
 end
 ```
+### NPL Debug Extension for Vscode
+![image](https://user-images.githubusercontent.com/94537/36574326-26ff294c-1880-11e8-9e4b-7e90a67c23d9.png)
+For more, information, please see https://github.com/tatfook/vscode-npl-debug
 
 ### Debugger Plugin for Visual Studio 
 > Visual studio plugin is NO longer supported. Please use NPL http debugger in web browser. We may resume this plugin dev in future. 
