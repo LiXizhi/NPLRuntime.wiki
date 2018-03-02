@@ -288,6 +288,8 @@ For custom and buildin configurations, please see [Admin Config Example](https:/
     if request queue is full, System.os.GetUrl() will be ignored. 
     -->
     <number name='ServerCurlThreadQueueSize'>500</number>
+    <!--if 0 it will use only main thread, it can be 40 in most production server if npl_thread_handler is used.--> 
+    <number name='max_worker_thread_count'>0</number>
     <!--HTTP server related-->
     <table name='NPLRuntime'>
       <!--whether to use compression for incoming connections. This must be true in order for CompressionLevel and CompressionThreshold to take effect--> 
@@ -359,6 +361,23 @@ serving request using npl files to generate dynamic response. This is very usefu
 	<rule match="%.lua$" with="WebServer.npl_script_handler" params='{docroot="script/apps/WebServer/test"}'></rule>
 ```
 The above will map `http://localhost:8080/helloworld.lua` to the script file `script/apps/WebServer/test/helloworld.lua`
+
+## WebServer.npl_thread_handler 
+This is similar to npl_script_handler, except that each request will use a new real NPL thread to process. When a request is done, the thread is reused for future requests. 
+This threaded model is ideal for applications which must use sync-mode API like MySQL for its data interface. 
+We will normally allocate like 40 threads per process to handle incoming requests. The server will pick the next free thread to process.
+Because of the threaded nature, nothing is shared between those worker threads, one must implement SQL based session instead of using memory objects.  
+
+During dev time, we can force using the main thread for all requests, so that we can debug our code, but in real production servers, all requests are processed via one of the worker thread. And it is up to the developer to ensure that a request does not take too long to process. See `max_worker_thread_count` in config section to set how many threads to use. General set to 0 for dev, and 40 for production server.
+
+```xml
+<rule match='{"thread_worker%.lua"}' with="WebServer.npl_thread_handler" params='%CD%'></rule>
+
+<config>
+  <!--if 0 it will use only main thread, it can be 40 in most production server if npl_thread_handler is used.--> 
+  <number name='max_worker_thread_count'>0</number>
+</config>
+```
 
 ## Caching on NPL Web Server
 
