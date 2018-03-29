@@ -183,13 +183,13 @@ NPL Runtime has a built-in web server called [[NPL Code Wiki|NPLCodeWiki]], it a
 * [[NPL Code Wiki|NPLCodeWiki]]: build-in debugger and editor.
 
 It is though highly recommended that you install NPL Runtime on windows, and use following editors:
-* [Visual Studio Community Edition](https://www.visualstudio.com/): the free version of `visual studio`. This one is what I use.
 * [Visual Studio Code](https://code.visualstudio.com/): a very good free/cross-platform editor based on `Atom`
+* [Visual Studio Community Edition](https://www.visualstudio.com/): the free version of `visual studio`. 
 
 
 We have developed several useful open-source NPL language plugins for visual studio products:
 In visual studio, select `menu::Tools::Extensions`, and search online for `npl` to install following plugins:
-
+* [NPL Language service for vs code](https://github.com/tatfook/vscode-npl-debug) 
 * [NPL/Lua language service for visual studio](https://visualstudiogallery.msdn.microsoft.com/7782dc20-924a-4726-8656-d876cdbb3417): used by thousands of developers worldwide.
    * Download [Source code](https://github.com/LiXizhi/NPL)
 * [NPL Debugger for visual studio](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db): set break points and attach to running NPL process.
