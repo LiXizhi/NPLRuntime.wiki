@@ -129,6 +129,54 @@ Docker is the world’s leading software container platform. We can use Docker t
 #docker run -dti xuntian/ubuntu-npl-runtime bash
 ```
 
+## Build for Android
+We will build android apk with visual studio and Nvidia Nsight for visual studio. Nsight allows one to easily debug real device in visual studio. CMake natively supports generating target for visual studio + Nisight. But before that, we need to build to cross-compile some libraries like boost. We recommend you using boost 1.65.1 or above and cmake 3.11 or above. 
+Edit project-config.jam and add following to the end of that file. Replace ANDROID_NDK with your own path. 
+```
+ANDROID_NDK = /mnt/d/lxzsrc/externals/android-ndk-r9d ;
+
+using gcc : android4.8 : $(ANDROID_NDK)/toolchains/arm-linux-androideabi-4.8/prebuilt/$(androidPlatform)/bin/arm-linux-androideabi-g++ :    
+<archiver>$(ANDROID_NDK)/toolchains/arm-linux-androideabi-4.8/prebuilt/$(androidPlatform)/bin/arm-linux-androideabi-ar    
+<ranlib>$(ANDROID_NDK)/toolchains/arm-linux-androideabi-4.8/prebuilt/$(androidPlatform)/bin/arm-linux-androideabi-ranlib    
+<compileflags>--sysroot=$(ANDROID_NDK)/platforms/android-19/arch-arm    
+<compileflags>-I$(ANDROID_NDK)/sources/cxx-stl/gnu-libstdc++/4.8/include    
+<compileflags>-I$(ANDROID_NDK)/sources/cxx-stl/gnu-libstdc++/4.8/libs/armeabi/include    
+<compileflags>-DBOOST_FILESYSTEM_VERSION=3  
+<compileflags>-lgnustl_shared    
+<compileflags>-mthumb  
+<compileflags>-Os    
+<compileflags>-fno-strict-aliasing  
+<compileflags>-O2  
+<compileflags>-DNDEBUG  
+<compileflags>-g    
+<compileflags>-lstdc++  
+<compileflags>-std=gnu++11  
+<compileflags>-D__GLIBC__  
+<compileflags>-D_GLIBCXX__PTHREADS  
+<compileflags>-D__arm__  
+<compileflags>-D_REENTRANT  
+```
+
+Now build boost and copy all *.a files to `/NPLRuntime/externals/boost/prebuild`
+```
+./b2 toolset=gcc-android4.8 link=static runtime-link=static target-os=linux --stagedir=android
+```
+
+For Nsight, you need to configure NDK, android SDK, ant, JDK in visual studio. 
+```
+E:\Tools\android-ndk-r9d
+C:\Program Files (x86)\Android\android-sdk
+E:\Tools\apache-ant-1.9.4
+C:\ProgramData\Chocolatey\lib\gradle\tools\gradle-4.6
+D:\Program Files (x86)\Java\jdk1.8.0_11
+d:\Program Files (x86)\Xoreax\IncrediBuild
+```
+
+Put all your android asset files to `NPLRuntime/Platform/Android/assets` folder. 
+Next run CMake and specify `Android` as cross-platform toolchain name. This will generate a visual studio solution. And you are ready to build either the release or debug version. 
+
+> Note: at the time of writing, Nsight 3.5 + visual studio 2017 can not debug the code. We recommend using Nsight 3.4 + vs 2015. 
+
 ## Editors and Debuggers
 You can use your preferred editors that support lua syntax highlighting. 
 NPL Runtime has a built-in web server called [[NPL Code Wiki|NPLCodeWiki]], it allows you to edit and debug via HTTP from any web browser on any platform.
