@@ -130,7 +130,7 @@ Docker is the world’s leading software container platform. We can use Docker t
 ```
 
 ## Build for Android
-We will build android apk with visual studio and Nvidia Nsight for visual studio. Nsight allows one to easily debug real device in visual studio. CMake natively supports generating target for visual studio + Nisight. But before that, we need to build to cross-compile some libraries like boost. We recommend you using boost 1.65.1 or above and cmake 3.11 or above. 
+We will build android apk with visual studio and Nvidia Nsight for visual studio. Nsight allows one to easily debug real device in visual studio. CMake natively supports generating target for visual studio + Nsight. But before that, we need to cross-compile some libraries like boost. We recommend you using boost 1.65.1 or above and cmake 3.11 or above. 
 Edit project-config.jam and add following to the end of that file. Replace ANDROID_NDK with your own path. 
 ```
 ANDROID_NDK = /mnt/d/lxzsrc/externals/android-ndk-r9d ;
@@ -175,16 +175,16 @@ d:\Program Files (x86)\Xoreax\IncrediBuild
 Put all your android asset files to `NPLRuntime/Platform/Android/assets` folder. 
 Next run CMake and specify `Android` as cross-platform toolchain name. This will generate a visual studio solution. And you are ready to build either the release or debug version. 
 
-> Note: at the time of writing, Nsight 3.5 + visual studio 2017 can not debug the code. We recommend using Nsight 3.4 + vs 2015. 
+> Note: at the time of writing, Nsight 3.5 + visual studio 2017 cannot debug C++ code. We recommend using Nsight 3.4 + vs 2015. 
 
 ## Editors and Debuggers
 You can use your preferred editors that support lua syntax highlighting. 
 NPL Runtime has a built-in web server called [[NPL Code Wiki|NPLCodeWiki]], it allows you to edit and debug via HTTP from any web browser on any platform.
 * [[NPL Code Wiki|NPLCodeWiki]]: build-in debugger and editor.
 
-It is though highly recommended that you install NPL Runtime on windows, and use following editors:
-* [Visual Studio Code](https://code.visualstudio.com/): a very good free/cross-platform editor based on `Atom`
-* [Visual Studio Community Edition](https://www.visualstudio.com/): the free version of `visual studio`. 
+We have developed npl-debugger-plugins for following editors:
+* [Visual Studio Code](https://code.visualstudio.com/): a very good free/cross-platform editor
+* [Visual Studio Community Edition](https://www.visualstudio.com/): the free version of `visual studio` (windows only) This is the one I used most. 
 
 
 We have developed several useful open-source NPL language plugins for visual studio products:
