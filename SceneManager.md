@@ -1,5 +1,5 @@
 # 3D Scene 
-There are a number of 3D objects which one can create via scripting API, such as mesh, physics mesh, sky box, camera, biped character, light, particles, containers, overlays, height map terrain, blocks, animations, shaders, 3D assets, etc.
+There are a number of 3D objects which one can create via scripting API, such as mesh, physics mesh, skybox, camera, biped character, light, particles, containers, overlays, heightmap terrain, blocks, animations, shaders, 3D assets, etc.
 
 
 ## Triangle Limitations
@@ -10,7 +10,7 @@ ParaScene.GetAttributeObject():SetField("MaxCharTriangles", 150000);
 Faraway objects exceeding this value will be skipped during rendering. Another way of reducing triangle count is via level-of-detail (LOD) when loading mesh or characters. Currently, one must manually provide all LOD of mesh when loading a 3d file. 
 
 ## Rendering Pipeline
-Currently all fixed function, shaders and deferred shading share the same predefined rendering pipelines. The render order can be partially affected by `RenderImportance`, `RenderOrder`, several `Shader files` property. But in general, it is a fixed general purpose rendering pipeline suitable in most situations. 
+Currently, all fixed function, shaders, and deferred shading share the same predefined rendering pipelines. The render order can be partially affected by `RenderImportance`, `RenderOrder`, several `Shader files` property. But in general, it is a fixed general purpose rendering pipeline suitable in most situations. 
 
 The source code of the pipeline is hard-coded in `SceneObject.cpp's AdvanceScene()` function. 
 
@@ -96,8 +96,8 @@ Use `ParaScene.MousePick`.
 * 
 * this function will ray-pick any loaded scene object(biped & mesh, but excluding the terrain) using their oriented bounding box. 
 * a filter function may be provided to further filter selected object. 
-* this function will transform all objects to near-camera coordinate system. 
-* This will remove some floating point inaccuracy near the camera position.Hence this function is most suitable for 
+* this function will transform all objects to the near-camera coordinate system. 
+* This will remove some floating point inaccuracy near the camera position. Hence this function is most suitable for 
 * testing object near the camera eye position. This function does not rely on the physics engine to perform ray-picking. 
 * @param x: screen position relative to the render target. 
 * @param y: screen position relative to the render target. 
@@ -120,4 +120,22 @@ Use `ParaScene.MousePick`.
 * @return :the scene object. if the object is invalid, it means that the ray has hit nothing.
 */
 ParaObject MousePick(float x, float y, float fMaxDistance, const char* sFilterFunc);
+```
+
+## 3D Object
+All 3D object interface is exposed via ParaObject interface in NPL. One can access almost all C++ properties via `GetField()` and `SetField()` method.  They are just short-cuts to `ParaObject:GetAttributeObject():GetField()`
+
+### 3D Object Rendering
+In NPL, one can change the appearance of 3d object, using replaceable textures, attachment point, primary asset file and primary effect file. 
+
+To change a user defined shader parameter in NPL, use `GetEffectParamBlock`
+```
+local params = obj:GetEffectParamBlock();
+params:SetFloat("g_opacity", 1);
+```
+
+To manually animate 3d object
+```
+obj:SetField("AnimFrame", 33);
+obj:SetField("IsAnimPaused", true);
 ```
