@@ -53,3 +53,8 @@ local filename = "pluginABC.zip";
 local zip_archive = ParaEngine.GetAttributeObject():GetChild("AssetManager"):GetChild("CFileManager"):GetChild(filename);
 zip_archive:SetField("SetBaseDirectory", "pluginABC-master/Mod/pluginABC/");
 ```
+
+## Example of Packaging Paracraft
+In real applications, one should use automation scripts to do the jobs. 
+
+Click https://github.com/lixizhi/paracraft to see how to package paracraft
