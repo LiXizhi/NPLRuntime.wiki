@@ -105,12 +105,21 @@ or to enable parallel build of 6 concurrent make jobs, do following
 * The final executable is in `./ParaWorld/bin64/` directory. A symbolic link to the executable is created in `/usr/local/bin/npl`, so that you can run NPL script from anywhere.
 
 ## Install on MAC OSX
-We use [cmake](https://cmake.org/) to build under MAC OSX, it is very similar to `install on linux`, but you should use 
+We can build either the server or client version on OSX. 
+
+For server version:
 ```
 ./npl_boost_install.sh
 ./build_mac_server.sh 6
 ```
-Currently, only server version is supported on mac, client version is still under development. If you want to build with XCode (clang), simply use the CMake GUI and choose XCode to build. Make sure your XCode's compiler locations are set properly before invoking cmake GUI. 
+
+For client version:
+```
+./build_mac_client.sh
+```
+It will generate an XCode project from cmakefiles under `./build/mac` folder.
+Please put all your asset files under `NPLRuntime/Platform/OSX/assets` folder. 
+Then one can build it from XCode.
 
 ## Install using docker   
 Docker is the world’s leading software container platform. We can use Docker to run and manage apps side-by-side in isolated containers to get better compute density. This is an example in ubuntu 16.04.
