@@ -173,9 +173,22 @@ d:\Program Files (x86)\Xoreax\IncrediBuild
 ```
 
 Put all your android asset files to `NPLRuntime/Platform/Android/assets` folder. 
+For an example of how an asset folder looks like, please see paracraft build file [here](https://github.com/tatfook/ParacraftAssets), please switch to android, iOS, win32 branch as needed.
+
 Next run CMake and specify `Android` as cross-platform toolchain name. This will generate a visual studio solution. And you are ready to build either the release or debug version. 
 
 > Note: at the time of writing, Nsight 3.5 + visual studio 2017 cannot debug C++ code. We recommend using Nsight 3.4 + vs 2015. 
+
+## Build for iOS
+We can build for a simulator or device. A device build is recommended. First you need to build boost for all iOS architectures by running `./NPLRuntime/externals/boost/build_ios_and_osx.sh`
+The shell script will automatically download boost and compile it to `./NPLRuntime/externals/boost/prebuild` 
+folder
+
+Then we need to run `./build_ios_os.sh` to generate xcode project file from cmake files. The generated XCode project file is located in `./build/ios/ios_os`
+
+Like Android, one needs to put all your asset files to `NPLRuntime/Platform/iOS/assets` folder. Please note, do not use symbolic links in the assets folder. Then build and run your app, it may take a while to build. 
+
+For an example of how an asset folder looks like, please see paracraft build file [here](https://github.com/tatfook/ParacraftAssets), please switch to android, iOS, win32 branch as needed.
 
 ## Editors and Debuggers
 You can use your preferred editors that support lua syntax highlighting. 
