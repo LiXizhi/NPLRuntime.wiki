@@ -4,9 +4,9 @@ Bootstrapping is to specify the first script file to load when starting NPL runt
 
 The recommended way is to specify it explicitly with `bootstrapper=filename` parameters. Like below. 
 ```
-npl bootstrapper="script/gameinterface.lua"
+npl bootstrapper="script/MyApp/main.lua"
 ```
-If no file name is specified, `script/gameinterface.lua` will be used. A more concise way is to specify the file name as first parameter, like below. 
+If no file name is specified, the default NPL web server main loop file will be used. A more concise way is to specify the file name as first parameter, like below. 
 ```
 npl helloworld.lua
 ```
@@ -17,9 +17,9 @@ Internally, the boot order of NPL is like below:
 * NPL recognizes several predefined command names, one of them is bootstrapper. It specifies the main loop file.
 * NPL initializes itself. This can take several seconds, involving reading configurations, graphics initialization, script API bindings, etc.
 * When everything is initialized, the majority of NPL's Core API is available to the scripting interface and NPL loads the main loop script specified by the bootstrapper and calls its activation function every 0.5 seconds.
-* Anything happens afterwards is up to the progammer who wrote the main loop script. 
+* Anything happens afterward is up to the programmer who wrote the main loop script. 
 
-In addition to script file, one can also use XML file as the bootstrapper.
+In addition to the script file, one can also use XML file as the bootstrapper.
 The content of the xml should look like below.
 ```xml
 <?xml version="1.0" ?>
@@ -29,6 +29,11 @@ The content of the xml should look like below.
 To start it, we can use 
 ```
 npl script/apps/Taurus/bootstrapper.xml
+```
+
+At runtime, one can programmatically change the main loop file by calling `ParaGlobal.SetGameLoop`, such as:
+```
+ParaGlobal.SetGameLoop("script/apps/Taurus/main_loop.lua");
 ```
 
 ### Understanding File Path
