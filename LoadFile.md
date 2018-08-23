@@ -96,10 +96,11 @@ File-based modules use the containing source code filename to store exported obj
 ### Defining file-based module
 There are three ways to define a file-based module. Suppose, you have a file called `A.npl` and you want to export some object from it. 
 - One way is to call `NPL.export` when file is loaded. 
+The following ONLY works when there is no cyclic dependencies
 ```lua
 -- this is A.npl file
 local A = {};
-NPL.export(A);
+NPL.export(A);  -- NOT recommended for cyclic dependencies
 
 function A.print(s)
   echo(s);
@@ -109,7 +110,7 @@ end
 Following is a better and recommended way, which works with cyclic dependencies. See `Module Cyclic Reference` section for details.
 ```lua
 -- this is A.npl file
-local A = NPL.export();
+local A = NPL.export(); -- RECOMMENDED and works with cyclic dependencies
 function A.print(s)
   echo(s);
 end
@@ -120,7 +121,7 @@ This is also a lua-compatible way. It does not work when there are cyclic depend
 ```lua
 -- this is A.npl file
 local A = {};
-return A;
+return A; -- NOT recommended for cyclic dependencies
 ```
 
 - finally, there is an advanced manual way to simply add to the `_file_mod_` table.
