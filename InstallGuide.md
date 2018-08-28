@@ -121,6 +121,14 @@ It will generate an XCode project from cmakefiles under `./build/mac` folder.
 Please put all your asset files under `NPLRuntime/Platform/OSX/assets` folder. 
 Then one can build it from XCode.
 
+### MAC App Sandbox API
+In order to submit to App Store, one must enable app sandbox. To do so, one must manually set application settings in `Capabilities` tab and enable App Sandbox: 
+- Network: incoming and outgoing connections both client and server
+- Bluetooth
+- User selected file: readonly.  
+
+App sandbox API will not take effect if app is not code-signed, so one must also enable automatic code signing in the settings page. However, one must also add `--deep` flag to `Other Code Signing Flags` in build settings to enable signing all libraries as well.
+
 ## Install using docker   
 Docker is the world’s leading software container platform. We can use Docker to run and manage apps side-by-side in isolated containers to get better compute density. This is an example in ubuntu 16.04.
 * Install docker
