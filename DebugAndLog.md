@@ -102,7 +102,7 @@ We also provide open source NPL debugger plugins that are integrated with visual
 
 Once installed, you can debug by selecting from visual studio menu `Tools::Launch NPL Debugger...`
 
-![vsdebugger](https://i1.visualstudiogallery.msdn.s-msft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db/image/file/188983/1/npldebugger2.png)
+![vsdebugger](https://xizhi.gallerycdn.vsassets.io/extensions/xizhi/nplluadebuggerpackage/2.0.1/1482138757592/188982/1/NPLDebugger1.png)
 
 ## Debugging NPL packages
 To write and debug NPL packages, one can start NPLRuntime in a development directory like below. Git clone all your packages to `npl_packages/` folder. For example, your dev directory `c:\myproject\` may look like below. 
