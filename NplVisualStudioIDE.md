@@ -8,7 +8,7 @@ Although one can use any text editor that support lua syntax highlighting to dev
    - [NPL Debugger for visual studio](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db): this one provides graphical debugging in visual studio. One can escape this one if [NPL Http Debugger](DebugAndLog) is preferred. 
 
 Once installed, you will have a number features as described in the links above. 
-![NPL language service](https://visualstudiogallery.msdn.microsoft.com/site/view/file/205772/1/NPLLanguageService2.png)
+![NPL language service](https://xizhi.gallerycdn.vsassets.io/extensions/xizhi/npllualanguageservice/2.2.7/1488338106301/205772/1/NPLLanguageService2.png)
 
 #### Install NPL Debugger
 You need to run as administrator in order to complete installation of `NPL_LuaDebuggerPackage`, please read very carefully [here](https://visualstudiogallery.msdn.microsoft.com/7ebe665c-4f1d-41fd-91e1-52176cf2d9db).  If you still can not get it to work, then use [NPL Http Debugger](DebugAndLog) which is the build-in graphical debugger in NPL runtime. 
