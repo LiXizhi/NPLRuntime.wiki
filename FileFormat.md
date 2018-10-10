@@ -25,6 +25,114 @@ ParaEngine supports following built-in or standard file format.
 - BMAX (*.bmax): This is our built-in block max file format, which is used exclusively by Paracraft application for storing static and animated blocks. 
 - STL format (*.stl): This is a file format used for 3d printing.
 
+### Attachment points
+attachment points are special bones with name prefix `att_`, such as `att_lefthand` see [FBX](https://github.com/LiXizhi/ParaCraftSDK/wiki/FBXModel). One can attach ParaXModels to these attachment via NPL script at runtime. 
+
+```
+-- when we attach a model to the main character, the attached model will share the same animation id as the main character. If there is no such an animation on the attached model, the default standing animation is used. 
+local player = ParaScene.CreateCharacter ("MyPlayer1", ParaAsset.LoadParaX("","character/v3/Elf/Female/ElfFemale.x"), "", true, 0.35, 0, 1.0);
+local x,y,z = ParaScene.GetPlayer():GetPosition()
+player:SetPosition(x,y,z);
+ParaScene.Attach(player);
+	
+local asset = ParaAsset.LoadParaX("","character/v3/Pet/XM/XM.xml");
+player:ToCharacter():AddAttachment(asset, 11);
+```
+It is also possible to add scaling and replaceble texture, such as 
+```
+player:ToCharacter():AddAttachment(meshModel, nRightHandId, -1, scaling, texReplaceable);
+player:ToCharacter():RemoveAttachment(4, 1);
+```
+see [BlockInEntityHand.lua](https://github.com/NPLPackages/paracraft/blob/master/script/apps/Aries/Creator/Game/Entity/BlockInEntityHand.lua) for a real world example. 
+
+The attachment id is listed below:
+```
+        /** attachment ID for character models */
+	enum ATTACHMENT_ID
+	{
+		ATT_ID_SHIELD = 0,
+		ATT_ID_HAND_RIGHT = 1,
+		ATT_ID_HAND_LEFT = 2,
+		ATT_ID_TEXT = 3,
+		ATT_ID_GROUND = 4,
+		ATT_ID_SHOULDER_RIGHT = 5,
+		ATT_ID_SHOULDER_LEFT = 6,
+		ATT_ID_HEAD = 11,
+		ATT_ID_FACE_ADDON = 12,
+		ATT_ID_EAR_LEFT_ADDON = 13,
+		ATT_ID_EAR_RIGHT_ADDON = 14,
+		ATT_ID_BACK_ADDON = 15,
+		ATT_ID_WAIST = 16,
+		ATT_ID_NECK = 17,
+		ATT_ID_BOOTS = 18,
+		ATT_ID_MOUTH = 19,
+		ATT_ID_MOUNT1 = 20,
+		ATT_ID_MOUNT2,
+		ATT_ID_MOUNT3,
+		ATT_ID_MOUNT4,
+		ATT_ID_MOUNT5,
+		ATT_ID_MOUNT6,
+		ATT_ID_MOUNT7,
+		ATT_ID_MOUNT8,
+		ATT_ID_MOUNT9,
+		ATT_ID_MOUNT10,
+		ATT_ID_MOUNT11,
+		ATT_ID_MOUNT12,
+		ATT_ID_MOUNT13,
+		ATT_ID_MOUNT14,
+		ATT_ID_MOUNT15,
+		ATT_ID_MOUNT16,
+		ATT_ID_MOUNT17,
+		ATT_ID_MOUNT18,
+		ATT_ID_MOUNT19,
+		ATT_ID_MOUNT20,
+		ATT_ID_MOUNT00 = 0xffff, // this is same as ATT_ID_SHIELD or MOUNT0
+	};
+```
+
+ParaObject's API interface. 
+```cpp
+/**
+* @param ModelAsset the model to be attached. This can be both ParaX model or static mesh model.
+* @param nAttachmentID to which part of the character, the effect model is attached.
+	ATT_ID_SHIELD = 0,
+	ATT_ID_HAND_RIGHT = 1,
+	ATT_ID_HAND_LEFT = 2,
+	ATT_ID_TEXT = 3,
+	ATT_ID_GROUND = 4,
+	ATT_ID_SHOULDER_RIGHT = 5,
+	ATT_ID_SHOULDER_LEFT = 6,
+	ATT_ID_HEAD = 11,
+	ATT_ID_FACE_ADDON = 12,
+	ATT_ID_EAR_LEFT_ADDON = 13,
+	ATT_ID_EAR_RIGHT_ADDON = 14,
+	ATT_ID_BACK_ADDON = 15,
+	ATT_ID_WAIST = 16, 
+	ATT_ID_NECK = 17, 
+	ATT_ID_BOOTS = 18,
+	ATT_ID_MOUTH = 19, 
+	ATT_ID_MOUNT1 = 20,
+* @param nSlotID the slot id of the effect. default value is -1.  if there is already an effect with the same ID
+*	it will be replaced with this new one. 
+* @param scaling: scaling of the texture
+* @param ReplaceableTexture: replace the texture. 
+*/
+void AddAttachment(ParaAssetObject ModelAsset, int nAttachmentID);
+void AddAttachment3(ParaAssetObject ModelAsset, int nAttachmentID, int nSlotID);
+void AddAttachment4(ParaAssetObject ModelAsset, int nAttachmentID, int nSlotID, float fScaling);
+void AddAttachment5(ParaAssetObject ModelAsset, int nAttachmentID, int nSlotID, float fScaling, ParaAssetObject ReplaceableTexture);
+
+/** get the attachment object's attribute field. */
+ParaAttributeObject GetAttachmentAttObj(int nAttachmentID);
+
+/**
+* the model to be detached. @see AddAttachment();
+* @param nAttachmentID: this value is reserved and can be any value.  
+* @param nSlotID the slot id of the effect. default value is -1.  all attachments with the SlotID will be removed.  
+*/
+void RemoveAttachment(int nAttachmentID);
+void RemoveAttachment2(int nAttachmentID, int nSlotID);
+```
 ### Reading ParaX file content from NPL script
 It is possible to read binary data from ParaX file from NPL script. See following for details:
 [[https://github.com/NPLPackages/main/blob/master/script/ide/System/Scene/Assets/ParaXModelAttr.lua]]
