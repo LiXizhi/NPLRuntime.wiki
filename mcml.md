@@ -24,7 +24,7 @@ Here is an example of mcml page in a `.html` file, such as `source/HelloWorldMCM
 </div>
 </pe:mcml>
 ```
-To render the page, one can launch it with a window like below. See [System.Window](System.Window) for details.
+To render the page in mcml v2, one can launch it with a window like below. See [System.Window](System.Window) for details.
 ```lua
 	NPL.load("(gl)script/ide/System/Windows/Window.lua");
 	local Window = commonlib.gettable("System.Windows.Window")
@@ -34,7 +34,12 @@ To render the page, one can launch it with a window like below. See [System.Wind
 		alignment="_lt", left = 300, top = 100, width = 300, height = 400,
 	});
 ```
-
+To render with mcml v1, use:
+```lua
+NPL.load("(gl)script/kids/3DMapSystemApp/mcml/PageCtrl.lua");
+local page =  Map3DSystem.mcml.PageCtrl:new({url="source/HelloWorldMCML/mcml_window.html"});
+page:Create("pageName", nil, "_fi", 0, 0, 0, 0)
+```
 ### MCML V1 vs V2
 There are two implementations of MCML: `v1` and `v2`. The example above is given by v2, which is the preferred implementation. However, v1 is mature and stable implementation, v2 is new and currently does not have as many build-in controls as v1. We are still working on v2 and hope it can be 100% compatible with v1 and standard HTML/css. This article is only about v2. See the last section for legacy v1 usage.
 
