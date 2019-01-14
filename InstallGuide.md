@@ -147,37 +147,19 @@ Docker is the world’s leading software container platform. We can use Docker t
 ```
 
 ## Build for Android
-We will build android apk with visual studio and Nvidia Nsight for visual studio. Nsight allows one to easily debug real device in visual studio. CMake natively supports generating target for visual studio + Nsight. But before that, we need to cross-compile some libraries like boost. We recommend you using boost 1.65.1 or above and cmake 3.11 or above. 
-Edit project-config.jam and add following to the end of that file. Replace ANDROID_NDK with your own path. 
-```
-ANDROID_NDK = /mnt/d/lxzsrc/externals/android-ndk-r9d ;
+We will build android apk with visual studio and Nvidia Nsight for visual studio. Nsight allows one to easily debug real device in visual studio. CMake natively supports generating target for visual studio + Nsight. But before that, we need to cross-compile some libraries like boost. We recommend you using boost 1.69 or above and cmake 3.11 or above. 
 
-using gcc : android4.8 : $(ANDROID_NDK)/toolchains/arm-linux-androideabi-4.8/prebuilt/$(androidPlatform)/bin/arm-linux-androideabi-g++ :    
-<archiver>$(ANDROID_NDK)/toolchains/arm-linux-androideabi-4.8/prebuilt/$(androidPlatform)/bin/arm-linux-androideabi-ar    
-<ranlib>$(ANDROID_NDK)/toolchains/arm-linux-androideabi-4.8/prebuilt/$(androidPlatform)/bin/arm-linux-androideabi-ranlib    
-<compileflags>--sysroot=$(ANDROID_NDK)/platforms/android-19/arch-arm    
-<compileflags>-I$(ANDROID_NDK)/sources/cxx-stl/gnu-libstdc++/4.8/include    
-<compileflags>-I$(ANDROID_NDK)/sources/cxx-stl/gnu-libstdc++/4.8/libs/armeabi/include    
-<compileflags>-DBOOST_FILESYSTEM_VERSION=3  
-<compileflags>-lgnustl_shared    
-<compileflags>-mthumb  
-<compileflags>-Os    
-<compileflags>-fno-strict-aliasing  
-<compileflags>-O2  
-<compileflags>-DNDEBUG  
-<compileflags>-g    
-<compileflags>-lstdc++  
-<compileflags>-std=gnu++11  
-<compileflags>-D__GLIBC__  
-<compileflags>-D_GLIBCXX__PTHREADS  
-<compileflags>-D__arm__  
-<compileflags>-D_REENTRANT  
+First one needs to build boost for android.
+```
+NPLRuntime\externals\boost\build_android.bat
 ```
 
-Now build boost and copy all *.a files to `/NPLRuntime/externals/boost/prebuild`
+Second, run CMake and select Android and clang++ for the toolchain. see following for details:
 ```
-./b2 toolset=gcc-android4.8 link=static runtime-link=static target-os=linux --stagedir=android
+build_android_tegra.bat
 ```
+
+Open visual studio, and build and run.
 
 For Nsight, you need to configure NDK, android SDK, ant, JDK in visual studio. 
 ```
@@ -190,11 +172,11 @@ d:\Program Files (x86)\Xoreax\IncrediBuild
 ```
 
 Put all your android asset files to `NPLRuntime/Platform/Android/assets` folder. 
-For an example of how an asset folder looks like, please see paracraft build file [here](https://github.com/tatfook/ParacraftAssets), please switch to android, iOS, win32 branch as needed.
+For an example of how an asset folder looks like, please see paracraft build file [here](https://github.com/tatfook/ParacraftAssets), please switch to Android, iOS, win32 branch as needed.
 
 Next run CMake and specify `Android` as cross-platform toolchain name. This will generate a visual studio solution. And you are ready to build either the release or debug version. 
 
-> Note: at the time of writing, Nsight 3.5 + visual studio 2017 cannot debug C++ code. We recommend using Nsight 3.4 + vs 2015. 
+> Note: Nsight 3.5 + visual studio 2017
 
 ## Build for iOS
 We can build for a simulator or device. A device build is recommended. First you need to build boost for all iOS architectures by running `./NPLRuntime/externals/boost/build_ios_and_osx.sh`
