@@ -59,7 +59,7 @@ build_win32.bat
 * You can download and build [boost](http://www.boost.org/) from source code. Version `1.55.0`, `1.60.0`, `1.64.0` are tested, but the latest version should be fine.
 Suppose you have unzipped the boost to `D:\boost`, you can build with following command.
 ```
-b2 runtime-link=static --with-thread --with-date_time --with-filesystem --with-system --with-chrono --with-signals --with-serialization --with-iostreams --with-regex stage
+b2 runtime-link=static --with-thread --with-date_time --with-filesystem --with-system --with-chrono --with-serialization --with-iostreams --with-regex stage
 ```
 and then add a system environment variable called `BOOST_ROOT`, with value `D:\boost`(or where your boost is located), so that our build-tool will find boost for you.
 * Download [NPLRuntime source code](https://github.com/LiXizhi/NPLRuntime), or clone it by running:
