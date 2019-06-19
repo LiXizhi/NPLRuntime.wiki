@@ -27,6 +27,7 @@ The following params are handled by the Paracraft Package
 * `httpdebug="true"`: enable npl http debugger console on `http://127.0.0.1:8099` on startup
 * `usertoken="keepwork_user_token_string"`: this will automatically signin with the user token
 * `IsTouchDevice="true"`: force touch device for debugging touch device on PC
+* `isSchool="true"`: haqi games are disabled. url protocol are not installed. 
 
 ## Get command line arguments from NPL script
 To get a given command line parameter use following.
