@@ -149,6 +149,8 @@ Docker is the world’s leading software container platform. We can use Docker t
 ## Build for Android
 > Switch to `cp_old` branch to build for android. 
 
+[Paracraft For Android中文版指南](InstallForAndroid_Chinese)
+
 We will build android apk with visual studio and Nvidia Nsight for visual studio. Nsight allows one to easily debug real device in visual studio. CMake natively supports generating target for visual studio + Nsight. But before that, we need to cross-compile some libraries like boost. We recommend you using boost 1.69 or above and cmake 3.11 or above. 
 
 First one needs to build boost for android.
