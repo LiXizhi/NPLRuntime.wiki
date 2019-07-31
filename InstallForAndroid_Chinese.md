@@ -20,8 +20,8 @@
 ## 编译代码
 ### 编译boost
 跟Nsight Tegra版本的工程一样 也需要编译boost 详情参考之前的文档。
-### 编译c++代码
-编译c++代码需要用到CMake+ninja。android stuido附带的CMake是3.10版本，我自己使用的CMake是3.14版本， 所以我在gradle脚本里设置的CMake版本是3.14.5。
+### 编译工程代码
+* 编译c++代码需要用到CMake+ninja。android stuido附带的CMake是3.10版本，我自己使用的CMake是3.14版本， 所以我在gradle脚本里设置的CMake版本是3.14.5。
 ```
 cmake {
             version "3.14.5"
@@ -29,4 +29,5 @@ cmake {
         }
 ```
  这个版本号可以自己改成自己所使用的CMake版本号，但是最低不能低于3.10。选择使用android stuido附带的CMake的话，它已经自带ninja了不用另外安装。而自己安装的cmake则没有ninja 所以要自己安装 具体方法可以google。如果是自己单独安装的cmake 必须要在path环境变量里加入cmake.exe的访问路径。同样的ninja.exe的访问路径也要在path环境变量里加入。不想安装ninja但又想使用自己单独安装的cmake 可以使用一个偷懒的方法 那就是把as附带的ninj.exe复制到cmake/bin目录下。
-
+* 所有配置弄好就可以点击build——Make Project 进行编译了。
+> * 要查看编译时的输出日志点击左下角的build选项卡![](https://user-images.githubusercontent.com/19949041/62193354-2e0e1d80-b3aa-11e9-99ae-732adc6dd3c7.png)
