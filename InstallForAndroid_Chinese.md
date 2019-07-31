@@ -1,3 +1,6 @@
 # NPL Android 中文版安装指南
 ## 下载android studio
 进入android studio官网 [https://developer.android.google.cn/studio/](https://developer.android.google.cn/studio/) 下载安装文件
+
+## 安装android studio
+安装android studio需要开启代理。当前版本setup运行时可以立即设置代理，如果遇到未设置代理导致无法下一步的情况，可以先关闭android studio 然后修改安装目录下的bin目录下的idea.properties文件 在最后增加一行增加一行代码 _disable.android.first.run=true_ 
