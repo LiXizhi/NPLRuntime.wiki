@@ -9,6 +9,7 @@
 然后重启android studio点击configure进行设置![](https://user-images.githubusercontent.com/19949041/62190326-ab825f80-b3a3-11e9-9b7e-3cc87ea86b4a.png)![](https://user-images.githubusercontent.com/19949041/62190340-b0471380-b3a3-11e9-8720-e7c0eba7403c.png)![](https://user-images.githubusercontent.com/19949041/62190352-b937e500-b3a3-11e9-981e-0a57b1deff89.png)
 设置好代理服务器后恢复idea.properties文件然后重启android studio即可。
 
+
 ## 外部工具
   必须要安装的有 android sdk，android ndk, LLDB，CMake。其中android sdk至少要有Level 21 这个版本， NDK至少要r14b（越新越好），CMake至少要3.10版本。
 > * android sdk最好用android studio来管理 不要另行下载，因为最新的sdk已经不提供更新工具了 所以最好还是用as来维护sdk的更新。
@@ -34,3 +35,14 @@ cmake {
 * 所有配置弄好就可以点击build——Make Project 进行编译了。
 > * 要查看编译时的输出日志点击左下角的build选项卡![](https://user-images.githubusercontent.com/19949041/62193354-2e0e1d80-b3aa-11e9-99ae-732adc6dd3c7.png)
 > * 默认编译的是debug版本，要编译release版本可点击左下角的Build Variant进行选择。![](https://user-images.githubusercontent.com/19949041/62193542-8c3b0080-b3aa-11e9-9e9f-3c87a79de622.png)![](https://user-images.githubusercontent.com/19949041/62193557-90671e00-b3aa-11e9-8ccb-cca618e755ca.png)
+
+## 调试
+### Java
+* Java代码无需任何设置就可以调试。
+### c++
+android stuido默认的调试设置没有加载c++的符号文件，所以c++代码无法设置断点。所以我们要对此进行设置。
+* ![](https://user-images.githubusercontent.com/19949041/62194116-c35de180-b3ab-11e9-8716-c6cca8766fab.png)
+* ![](https://user-images.githubusercontent.com/19949041/62194124-c6f16880-b3ab-11e9-8c77-7c8a7bfead0e.png)
+* ![](https://user-images.githubusercontent.com/19949041/62194134-cd7fe000-b3ab-11e9-9929-f3b5c2e64147.png)
+* ![](https://user-images.githubusercontent.com/19949041/62194141-d2dd2a80-b3ab-11e9-982a-6bf2c0da96fa.png)
+> 符号文件的路径是```NPLRuntime/Platform/AndroidStudio/app/.externalNativeBuild/cmake/debug/armeabi-v7a/lib```其中armeabi-v7a是指令集， 目前我们支持armeabi-v7a和arm64-v8a，可以把2个指令集的符号文件都添加进去。这个目录必须要编译成功后才会出现。
