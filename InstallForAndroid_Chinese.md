@@ -30,4 +30,5 @@ cmake {
 ```
  这个版本号可以自己改成自己所使用的CMake版本号，但是最低不能低于3.10。选择使用android stuido附带的CMake的话，它已经自带ninja了不用另外安装。而自己安装的cmake则没有ninja 所以要自己安装 具体方法可以google。如果是自己单独安装的cmake 必须要在path环境变量里加入cmake.exe的访问路径。同样的ninja.exe的访问路径也要在path环境变量里加入。不想安装ninja但又想使用自己单独安装的cmake 可以使用一个偷懒的方法 那就是把as附带的ninj.exe复制到cmake/bin目录下。
 * 所有配置弄好就可以点击build——Make Project 进行编译了。
-> * 要查看编译时的输出日志点击左下角的build选项卡![](https://user-images.githubusercontent.com/19949041/62193354-2e0e1d80-b3aa-11e9-99ae-732adc6dd3c7.png)
+> ** 要查看编译时的输出日志点击左下角的build选项卡![](https://user-images.githubusercontent.com/19949041/62193354-2e0e1d80-b3aa-11e9-99ae-732adc6dd3c7.png)
+> ** 默认编译的是debug版本，要编译release版本可点击左下角的Build Variant进行选择。![](https://user-images.githubusercontent.com/19949041/62193542-8c3b0080-b3aa-11e9-9e9f-3c87a79de622.png)![](https://user-images.githubusercontent.com/19949041/62193557-90671e00-b3aa-11e9-8ccb-cca618e755ca.png)
