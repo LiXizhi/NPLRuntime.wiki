@@ -9,9 +9,10 @@
 
 ## 外部工具
   必须要安装的有 android sdk，android ndk, LLDB，CMake。其中android sdk至少要有Level 21 这个版本， NDK至少要r14b（越新越好），CMake至少要3.10版本。
-> android sdk最好用android studio来管理 不要另行下载，因为最新的sdk已经不提供更新工具了 所以最好还是用as来维护sdk的更新。
-> ndk CMake已安装的话可以不使用android studio附带的， 使用方式后面会详细说明。
+> * android sdk最好用android studio来管理 不要另行下载，因为最新的sdk已经不提供更新工具了 所以最好还是用as来维护sdk的更新。
+> * ndk CMake已安装的话可以不使用android studio附带的， 使用方式后面会详细说明。
 
 ## 加载工程
  点击Open an existring Android Studio project导入工程，选择**NPLRuntime/Platform/AndroidStudio**目录。![](https://user-images.githubusercontent.com/19949041/62191757-c1455400-b3a6-11e9-99ae-cc0ae6e70ffb.png)
-> 导入工程之前最好先把assets目录放到NPLRuntime/Platform/AndroidStudio/app/assets，这样as可以解析这个目录，导入前没复制assets的话复制完再重启就可以了。
+> * 导入工程之前最好先把assets目录放到NPLRuntime/Platform/AndroidStudio/app/assets，这样as可以解析这个目录，导入前没复制assets的话复制完再重启就可以了。
+> * 有些版本的android stuido并不会自动设置ndk路径，在加载完工程后可以点击File——Project Structure进行检查![](https://user-images.githubusercontent.com/19949041/62192438-35342c00-b3a8-11e9-9de5-e973be7204a7.png)
