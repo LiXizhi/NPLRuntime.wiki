@@ -11,4 +11,4 @@
   必须要安装的有 android sdk，android ndk, LLDB，CMake。其中android sdk至少要有Level 21 这个版本， NDK至少要r14b（越新越好），CMake至少要3.10版本。
 
 ## 加载工程
- 点击Open an existring Android Studio project导入工程，选择_NPLRuntime/Platform/AndroidStudio_目录。![](https://user-images.githubusercontent.com/19949041/62191757-c1455400-b3a6-11e9-99ae-cc0ae6e70ffb.png)
+ 点击Open an existring Android Studio project导入工程，选择**NPLRuntime/Platform/AndroidStudio**目录。![](https://user-images.githubusercontent.com/19949041/62191757-c1455400-b3a6-11e9-99ae-cc0ae6e70ffb.png)
