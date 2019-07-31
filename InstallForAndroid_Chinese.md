@@ -16,3 +16,9 @@
  点击Open an existring Android Studio project导入工程，选择**NPLRuntime/Platform/AndroidStudio**目录。![](https://user-images.githubusercontent.com/19949041/62191757-c1455400-b3a6-11e9-99ae-cc0ae6e70ffb.png)
 > * 导入工程之前最好先把assets目录放到NPLRuntime/Platform/AndroidStudio/app/assets，这样as可以解析这个目录，导入前没复制assets的话复制完再重启就可以了。
 > * 有些版本的android stuido并不会自动设置ndk路径，在加载完工程后可以点击File——Project Structure进行检查![](https://user-images.githubusercontent.com/19949041/62192438-35342c00-b3a8-11e9-9de5-e973be7204a7.png)
+
+## 编译代码
+编译c++代码需要用到CMake+ninja。android stuido附带的CMake是3.10版本，我自己使用的CMake是3.14版本， 所以我在gradle脚本里设置的CMake版本是`cmake {
+            version "3.14.5"
+            path "../../../CMakeLists.txt"
+        }` 这个版本号可以自己改成自己所使用的CMake版本号，但是最低不能低于3.10。选择使用android stuido附带的CMake的话，它已经自带ninja了不用另外安装。而自己安装的cmake则没有ninja 所以要自己安装 具体方法可以google。如果是自己单独安装的cmake 必须要在path环境变量里加入cmake.exe的访问路径。同样的ninja.exe的访问路径也要在path环境变量里加入。不想安装ninja但又想使用自己单独安装的cmake 可以使用一个偷懒的方法 那就是把as附带的ninj.exe复制到cmake/bin目
