@@ -47,3 +47,7 @@ For example:
     npls hello.lua
 ```    
 
+### Open-source NPL packages 
+For more open-source NPL libraries or tools, please see:
+- https://github.com/NPLPackages
+- https://github.com/tatfook 
