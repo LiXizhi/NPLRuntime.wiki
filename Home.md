@@ -50,4 +50,6 @@ For example:
 ### Open-source NPL packages 
 For more open-source NPL libraries or tools, please see:
 - https://github.com/NPLPackages
-- https://github.com/tatfook 
+  - https://github.com/NPLPackages/main
+  - https://github.com/NPLPackages/paracraft
+- apps: https://github.com/tatfook 
