@@ -61,6 +61,10 @@ Suppose you have unzipped the boost to `D:\boost`, you can build with following 
 ```
 b2 runtime-link=static --with-thread --with-date_time --with-filesystem --with-system --with-chrono --with-serialization --with-iostreams --with-regex stage
 ```
+or just 
+```
+b2 runtime-link=static
+```
 and then add a system environment variable called `BOOST_ROOT`, with value `D:\boost`(or where your boost is located), so that our build-tool will find boost for you.
 * Download [NPLRuntime source code](https://github.com/LiXizhi/NPLRuntime), or clone it by running:
 ```
