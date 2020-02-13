@@ -11,7 +11,7 @@ DirectX/OpenGL graphic drivers require textures with dimensions of order of 2, l
 - if file extension is "png" and file name does not ends with "_32bits", format is DXT3, complete mip level chain is created.
 - if file extension is "png" and file path contains "blocks", we will use 32bits texture and full mipmap levels. if filename further contains "leaves" it will only has 1 mip level. 
 - in all other cases, such as "tga", format is D3DFMT_UNKNOWN and mip level is D3DX_DEFAULT.
-
+- if the file name ends with `_fps10_a009`, it is animated sequenced textures, which will be played at 10 frames per second, one can specify the last image as the file name to enable this feature.
 > To use a subregion of an image, one can use `filename;left top width height`
 
 ## 3D Model file format
