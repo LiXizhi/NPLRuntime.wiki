@@ -47,3 +47,9 @@ android stuido默认的调试设置没有加载c++的符号文件，所以c++代
 * ![](https://user-images.githubusercontent.com/19949041/62194141-d2dd2a80-b3ab-11e9-982a-6bf2c0da96fa.png)
 > 符号文件的路径是```NPLRuntime/Platform/AndroidStudio/app/.externalNativeBuild/cmake/debug/armeabi-v7a/lib```其中armeabi-v7a是指令集， 目前我们支持armeabi-v7a和arm64-v8a，可以把2个指令集的符号文件都添加进去。这个目录必须要编译成功后才会出现。
 > * android studio 3.5开始.externalNativeBuild更名成.cxx了,这里的路径也要做相应变化
+
+## 更改包名
+* 修改NPLRuntime/Platform/AndroidStudio/app/build.gradle文件的applicationId字段
+* 修改NPLRuntime/Platform/AndroidStudio/app/AndroidManifest.xml文件的package字段
+* 参考[https://www.jianshu.com/p/cbb9509a120a](https://www.jianshu.com/p/cbb9509a120a)生成一个证书
+* 修改NPLRuntime/Platform/AndroidStudio/gradle.properties文件里的RELEASE_STORE_FILE RELEASE_STORE_PASSWORD RELEASE_KEY_ALIAS RELEASE_KEY_PASSWORD 分别代表证书文件路径 密码 和别名 
