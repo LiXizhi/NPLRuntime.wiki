@@ -23,7 +23,7 @@
 ## 编译代码
 ### 编译boost
 * 推荐使用ndk r14b编译 boost 1.69 (boost版本和ndk版本的匹配性可以自行测试) 所以可能需要自己另行下载一份android ndk
-* 设置环境变量ANDROID_NDK 指向ndk路径
+* 设置环境变量ANDROID_NDK 指向ndk路径 设置环境变量BOOST_ROOT 指向boost目录
 * 运行NPLRuntime/externals/boost/下的build_android.bat或build_android.sh脚本编译boost
 * 如果有2个ndk版本 编译boost后记得把ANDROID_NDK改回为原来的版本
 ### 编译工程代码
