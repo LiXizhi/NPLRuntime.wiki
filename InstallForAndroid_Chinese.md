@@ -22,6 +22,8 @@
 
 ## 编译代码
 ### 编译boost
+* windows环境需要安装Visual Studio 推荐2017。其他平台要确保可以执行cl命令进行c++编译
+* 安装python2.7 设置环境变量 确定命令行可以执行python命令
 * 推荐使用ndk r14b编译 boost 1.69 (boost版本和ndk版本的匹配性可以自行测试) 所以可能需要自己另行下载一份android ndk
 * 设置环境变量ANDROID_NDK 指向ndk路径 设置环境变量BOOST_ROOT 指向boost目录
 * 运行NPLRuntime/externals/boost/下的build_android.bat或build_android.sh脚本编译boost
