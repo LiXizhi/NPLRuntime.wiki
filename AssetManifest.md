@@ -36,6 +36,13 @@ The file matching is done by comparing the line in the asset file with the filen
 	}
 ```
 
+You can also load additional asset manifest file at runtime. 
+```lua
+local asset_manager = ParaEngine.GetAttributeObject():GetChild("AssetManager");
+local asset_manifest = asset_manager:GetChild("CAssetManifest");
+asset_manifest:SetField("LoadManifestFile", "path_to_your_asset_manifest.txt");
+```
+
 ## Asset Web Server & CDN toolchain
 At runtime, we can dynamically set the asset web server, where the game engine will be used to download those assets files, such as below.
 ```
