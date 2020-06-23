@@ -36,7 +36,7 @@ The file matching is done by comparing the line in the asset file with the filen
 	}
 ```
 
-You can also load additional asset manifest file at runtime. 
+You can also load additional asset manifest file(s) at runtime. 
 ```lua
 local asset_manager = ParaEngine.GetAttributeObject():GetChild("AssetManager");
 local asset_manifest = asset_manager:GetChild("CAssetManifest");
