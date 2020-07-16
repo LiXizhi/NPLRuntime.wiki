@@ -72,6 +72,8 @@ We recommend doing it in `script/config.lua`, it is loaded before any UI control
 
 Please note, for each font with different size, weight, and name, we will create a different internal temporary image file for rendering. So it is recommended to use just a few fonts in your application. 
 
+Also please note that we need font name to match ttf font's filename. You can download a small tool called `fontrenamer.exe` (google it) to rename a font to match its filename. 
+
 ## GUI Images
 `ParaUIObject.background` property supports a feature called image tiling. It can use a specified section of an image and divide the subsection into 9 images and automatically stretch the 5 middle images as the target resizes (4 images at the corner are unstretched). This is very useful to create good looking buttons with various sizes.
 
