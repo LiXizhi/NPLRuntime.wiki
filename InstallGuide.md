@@ -78,6 +78,9 @@ git clone https://github.com/LiXizhi/NPLRuntime.git
 * If successful, you will have visual studio solution files generated. Open it with visual studio and build.
 * The final executable is in `./ParaWorld/bin/` directory.  
 
+#### Build options for Windows XP
+Windows XP is no longer supported officially. But you are still able to build. First one needs to install windows XP support in visual studio installer (2017 tested), then we need to turn NPLRUNTIME_WINXP on in cmake. After visual studio solution files are generated, we need to manually select all projects and change platform toolset to WindowsXP (v141_xp). Then we are able to generate an executables for windows XP. Known issues are that caudioengine.dll needs to be removed and libcurl does not support https website under windows XP. 
+
 #### How to Debug NPLRuntime C++ source code 
 When you build NPLRuntime from source code, all binary file(dlls) are automatically copied to `./ParaWorld/bin/` directory. All debug version files have `_d` appended to the end of the dll or exe files, such as `sqlite_d.dll`, etc. 
 
