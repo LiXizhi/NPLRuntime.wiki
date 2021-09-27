@@ -78,6 +78,9 @@ git clone https://github.com/LiXizhi/NPLRuntime.git
 * If successful, you will have visual studio solution files generated. Open it with visual studio and build.
 * The final executable is in `./ParaWorld/bin/` directory.  
 
+### Debugging NPLRuntime with visual studio 
+You need to install and update Paracraft to the latest version.  After you have successfully build NPLRuntime. Open the project property page of ParaEngineClient in visual studio, and set the debugging's working directory to the paracraft redist folder. You can also specify some custom command line parameters there.
+
 #### Build options for Windows XP
 Windows XP is no longer supported officially. But you are still able to build. First one needs to install windows XP support in visual studio installer (2017 tested), then we need to turn NPLRUNTIME_WINXP on in cmake. After visual studio solution files are generated, we need to manually select all projects and change platform toolset to WindowsXP (v141_xp). Then we are able to generate an executables for windows XP. Known issues are that caudioengine.dll needs to be removed and libcurl does not support https website under windows XP. 
 
