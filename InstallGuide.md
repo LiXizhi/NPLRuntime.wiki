@@ -33,7 +33,7 @@ NPLRuntime\install.bat
    * The above path will be added to your `%path%` variable, so that you can run npl script from any folder. 
 
 #### Update NPL Runtime to latest version
-- If you use NPLRuntime installer, simply [download and reinstall it here](https://github.com/LiXizhi/NPLRuntime/releases)
+- If you use NPLRuntime installer, simply [download and reinstall it here](https://bit.ly/3IZv2BM)
 - If you use paracraftSDK, we regularly update `paracraft` (weekly) on windows platform, you can update to latest version of NPL Runtime following following steps. 
   - run `redist\paracraft.exe` to update paracraft's NPL runtime in `redist` folder
   - run `NPLRuntime\install.bat` to copy NPL runtime executable from `redist` to `NPLRuntime/win/bin` folder
