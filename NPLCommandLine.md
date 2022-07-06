@@ -28,6 +28,7 @@ The following params are handled by the Paracraft Package
 * `usertoken="keepwork_user_token_string"`: this will automatically signin with the user token
 * `IsTouchDevice="true"`: force touch device for debugging touch device on PC
 * `isSchool="true"`: haqi games are disabled. url protocol are not installed. 
+* `mod="modName"`: we will load this mod in mod/modName folder。 
 
 ## Get command line arguments from NPL script
 To get a given command line parameter use following.
