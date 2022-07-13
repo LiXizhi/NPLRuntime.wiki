@@ -119,10 +119,15 @@ or to enable parallel build of 6 concurrent make jobs, do following
 One needs to install SDL2 and then run cmake like above. 
 
 ```
-# 编译
+# 编译安装SDL
 source build_sdl2.sh
+# 编译安装Boost
+./npl_boost_install.sh
+# 配置NPLRuntime
 cmake -S NPLRuntime -B out -DLINUX=TRUE -DSDL_ROOT=${SDL_ROOT}
+# 编译NPLRuntime 会在out目录下生成可执行文件ParaCraftSDL2
 cmake --build out
+
 ```
 ## Install on MAC OSX
 We can build either the server or client version on OSX. 
