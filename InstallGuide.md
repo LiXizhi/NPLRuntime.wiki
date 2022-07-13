@@ -127,7 +127,7 @@ source build_sdl2.sh
 cmake -S NPLRuntime -B out -DLINUX=TRUE -DSDL_ROOT=${SDL_ROOT}
 # 编译NPLRuntime 会在out目录下生成可执行文件ParaCraftSDL2
 cmake --build out
-
+# 到Paracraft正式环境拷贝相关的配置文件到out即可执行ParaCraftSDL2. 相关配置(config/, database/, *.txt, *.pkg, *.ini, *.json)
 ```
 ## Install on MAC OSX
 We can build either the server or client version on OSX. 
