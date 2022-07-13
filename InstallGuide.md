@@ -118,6 +118,12 @@ or to enable parallel build of 6 concurrent make jobs, do following
 ## Install on Linux with Graphics
 One needs to install SDL2 and then run cmake like above. 
 
+```
+# 编译
+source build_sdl2.sh
+cmake -S NPLRuntime -B out -DLINUX=TRUE -DSDL_ROOT=${SDL_ROOT}
+cmake --build out
+```
 ## Install on MAC OSX
 We can build either the server or client version on OSX. 
 
