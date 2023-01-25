@@ -91,7 +91,7 @@ To debug your application, you need to start your application using the executab
 
 Applications written in NPL are usually in pure NPL scripts. So you can download and install any NPL powered application (such as [this one](http://www.paracraft.cn) ), and set your executable's working directory to it before debugging from source code. `ParacraftSDK` also contains a good collection of example NPL programs. Please see the video at [[TutorialWebSite]] for install guide.
  
-## Install on Linux
+## Install on Linux (No Graphics)
 
 > Click here to download precompiled [NPL Runtime linux 64bits release](https://github.com/LiXizhi/NPLRuntime/releases).
 
@@ -116,7 +116,8 @@ or to enable parallel build of 6 concurrent make jobs, do following
 * The final executable is in `./ParaWorld/bin64/` directory. A symbolic link to the executable is created in `/usr/local/bin/npl`, so that you can run NPL script from anywhere.
 
 ## Install on Linux with Graphics
-One needs to install SDL2 and then run cmake like above. 
+Make sure you have prepared linux packages in the previous step.
+One needs to install [SDL2](https://www.libsdl.org/) and then run cmake like above. Currently, this is tested on ubuntu20@WSL2 on windows 11.
 
 ```
 # 编译安装SDL
