@@ -130,6 +130,18 @@ cmake -S NPLRuntime -B out -DLINUX=TRUE -DSDL_ROOT=${SDL_ROOT}
 cmake --build out
 # 到Paracraft正式环境拷贝相关的配置文件到./paraworld/bin64即可执行ParaCraftSDL2. 相关配置(config/, database/, *.txt, *.pkg, *.ini, *.json)
 ```
+
+
+## Build with Emscripten (WebGL)
+First you need a linux environment such as WSL ubuntu, and then download emscripten and build boost, such as version 1.81.
+```
+./emsdk install latest
+./emsdk activate latest && source ./emsdk_env.sh
+
+# building boost by cd to [your_boost_directory] and run ./bootstrap.sh
+./b2 toolset=emscripten runtime-link=static --with-thread --with-date_time --with-filesystem --with-system --with-chrono --with-serialization --locale
+```
+
 ## Install on MAC OSX
 We can build either the server or client version on OSX. 
 
