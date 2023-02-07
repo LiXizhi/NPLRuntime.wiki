@@ -135,11 +135,19 @@ cmake --build out
 ## Build with Emscripten (WebGL)
 First you need a linux environment such as WSL ubuntu, and then download emscripten and build boost, such as version 1.81.
 ```
+### emsdk 环境搭建
 ./emsdk install latest
 ./emsdk activate latest && source ./emsdk_env.sh
 
-# building boost by cd to [your_boost_directory] and run ./bootstrap.sh
-./b2 toolset=emscripten runtime-link=static --with-thread --with-date_time --with-filesystem --with-system --with-chrono --with-serialization --locale
+### NPLRuntime 编译
+1. 编译boost 下载boost.1.81.0源码, 解压并进入源码目录, 执行如下指令编译
+	.\bootstrap.bat   
+	\b2 toolset=emscripten runtime-link=static --with-thread --with-date_time --with-filesystem --with-system --with-chrono --with-serialization --locale
+	进入生成的 stage/lib 目录, 对每个xxx.bc文件执行命令 emar -q xxx.a xxx.bc  将.bc转成.a文件
+2. 进入NPLRuntime根目录:
+	emcmake cmake -S NPLRuntime -B build\emscripten -DEMSCRIPTEN=ON -DCURL_ENABLE_SSL=OFF -DBOOST_ROOT="boost根目录"   
+	cd build\emscripten
+	emmake make
 ```
 
 ## Install on MAC OSX
