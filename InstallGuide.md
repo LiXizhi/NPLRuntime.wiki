@@ -148,6 +148,7 @@ First you need a linux environment such as WSL ubuntu, and then download emscrip
 	emcmake cmake -S NPLRuntime -B build\emscripten -DEMSCRIPTEN=ON -DCURL_ENABLE_SSL=OFF -DBOOST_ROOT="boost根目录"   
 	cd build\emscripten
 	emmake make
+**boost 报[-Wc++11-narrowing]错误 为类型转换精度缩小不支持, 编辑相关报错文件, 进行强制类型转换修复**
 ```
 
 ## Install on MAC OSX
