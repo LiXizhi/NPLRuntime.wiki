@@ -137,8 +137,10 @@ First you need a linux environment such as WSL ubuntu, and then download emscrip
 
 ### 编译部署
 #### emsdk 环境搭建
+```
 ./emsdk install latest
 ./emsdk activate latest && source ./emsdk_env.sh
+```
 
 #### NPLRuntime 编译
 ```
