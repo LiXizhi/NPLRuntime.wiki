@@ -134,7 +134,7 @@ cmake --build out
 
 ## Build with Emscripten (WebASM & Web GL)
 First you need a linux environment such as WSL ubuntu, and then download emscripten and build boost, such as version 1.81.
-```
+
 ### 编译部署
 #### emsdk 环境搭建
 ./emsdk install latest
@@ -151,10 +151,10 @@ First you need a linux environment such as WSL ubuntu, and then download emscrip
     cd build\emscripten
     emmake make
 ```
-**boost_directory 为boost根目录**
-**app_diectory 为应用程序根目录, 此目录需放置ParaCraft所需相关文件**
-**boost 报[-Wc++11-narrowing]错误 为类型转换精度缩小不支持, 编辑相关报错文件, 进行强制类型转换修复**
-**编译成功后在build\emscripten\bin\ParaCraft.html, js, wasm, worker.js等网页静态文件**
+- **boost_directory 为boost根目录**
+- **app_diectory 为应用程序根目录, 此目录需放置ParaCraft所需相关文件**
+- **boost 报[-Wc++11-narrowing]错误 为类型转换精度缩小不支持, 编辑相关报错文件, 进行强制类型转换修复**
+- **编译成功后在build\emscripten\bin\ParaCraft.html, js, wasm, worker.js等网页静态文件**
 
 #### ParaCraft 部署(以Nginx服务为例)
 1. 配置Nignx配置文件, 新建站点 emscripten.keepwork.com 非localhost站点使用https协议
@@ -180,7 +180,7 @@ location / {
 3. NPLRuntime emscripten 分支更新
 上述代码发生跟改自动触发编译部署(开发环境)
 **资源更新可能也需要触发**
-```
+
 
 ## Install on MAC OSX
 We can build either the server or client version on OSX. 
