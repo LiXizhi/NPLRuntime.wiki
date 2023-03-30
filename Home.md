@@ -25,7 +25,7 @@ local function activate()
    if(msg) then
       print(msg.data or "");
    end
-   NPL.activate("(gl)helloworld.lua", {data="hello world!"})
+   NPL.activate("(gl)helloworld.npl", {data="hello world!"})
 end
 NPL.this(activate); 
 ```
@@ -44,7 +44,7 @@ To run in server mode, use:
 ```    
 For example:
 ```	
-    npls hello.lua
+    npls hello.npl
 ```    
 
 ### Open-source NPL packages 
