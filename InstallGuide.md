@@ -88,7 +88,7 @@ To force boost to build 32bits lib for vs 2017, one may need to run
 ```
 b2 toolset=msvc-14.1 address-model=32 runtime-link=static
 ```
-Please note, you can build with higher version of visual studio (such as 2022) with toolset v141_xp selected. 
+Please note, you can build with higher version of visual studio (such as 2022) with toolset v141_xp selected. You need to first install that toolset with visual studio installer and manually rename boost link library to match v141 version in embed-resource and paraengineclient's solution property page. 
 
 #### How to Debug NPLRuntime C++ source code 
 When you build NPLRuntime from source code, all binary file(dlls) are automatically copied to `./ParaWorld/bin/` directory. All debug version files have `_d` appended to the end of the dll or exe files, such as `sqlite_d.dll`, etc. 
