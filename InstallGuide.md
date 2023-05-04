@@ -82,7 +82,7 @@ git clone https://github.com/LiXizhi/NPLRuntime.git
 You need to install and update Paracraft to the latest version.  After you have successfully build NPLRuntime. Open the project property page of ParaEngineClient in visual studio, and set the debugging's working directory to the paracraft redist folder. You can also specify some custom command line parameters there.
 
 #### Build options for Windows XP
-Windows XP is no longer supported officially. But you are still able to build with old visual studio 2017. First one needs to install windows XP support in visual studio installer, then we need to turn `NPLRUNTIME_WINXP` and build static NPL runtime on in cmake. After visual studio solution files are generated, we need to manually select all projects (except `embed-resources`) and change platform toolset to WindowsXP (v141_xp). Then we are able to generate an executables for windows XP. Known issues are that caudioengine.dll needs to be removed and libcurl does not support https website under windows XP. 
+Windows XP is no longer supported officially. But you are still able to build with old visual studio 2017. First one needs to install windows XP support in visual studio installer, then we need to turn `NPLRUNTIME_WINXP` and `NPLRUNTIME_STATIC_LIB` on in cmake. After visual studio solution files are generated, we need to manually select all projects and change platform toolset to WindowsXP (v141_xp). Then we are able to generate an executables for windows XP. Known issues are that caudioengine.dll needs to be removed and libcurl does not support https website under windows XP. 
 
 To force boost to build 32bits lib for vs 2017, one may need to run
 ```
