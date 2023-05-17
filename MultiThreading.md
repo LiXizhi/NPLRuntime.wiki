@@ -148,7 +148,7 @@ local AsyncTask = commonlib.gettable("System.Concurrent.AsyncTask");
 AsyncTask.RunTask(function(param1, param2)
 	echo({"from worker thread", param1, param2})
 	return "OK"
-end, "param1", "param2"):OnFinished(function(result)
+end, "param1", "param2"):OnFinish(function(result)
 	echo("result is "..result)
 end)
 
@@ -157,8 +157,14 @@ local task = AsyncTask.CreateTask(function(param1, param2)
 	return "OK"
 end, "param1", "param2")
 -- force running on a given thread index or name
-task:Run("MyThreadName"):OnFinished(function(result)
+task:Run("MyThreadName"):OnFinish(function(result)
 	echo("result is "..result)
+end):OnError(function(errMsg, msgType)
+	if(msgType == "timeout") then
+		echo("task timed out")
+	else
+		echo("error: "..errMsg)
+	end)
 end)
 ```
 
