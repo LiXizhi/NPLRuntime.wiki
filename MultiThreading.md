@@ -134,6 +134,34 @@ end
 ```
 Because NPL threads are not destroyed when request is finished, one can reuse those `workerX` threads for large number of requests.
 
+## Helper class: AsyncTask
+Async task provide an easy API to run small tasks in NPL worker threads.
+By default, there are 2 NPL worker threads in total. It will serialize function to string and send to worker threads. 
+It will serialize and send function between threads only once per function. 
+Code needs to be static because we will cache all past task functions in memory. 
+
+```lua
+NPL.load("(gl)script/ide/System/Concurrent/AsyncTask.lua");
+local AsyncTask = commonlib.gettable("System.Concurrent.AsyncTask");
+
+-- input function should not use any up-values, default timeout is 10000 milliseconds
+AsyncTask.RunTask(function(param1, param2)
+	echo({"from worker thread", param1, param2})
+	return "OK"
+end, "param1", "param2"):OnFinished(function(result)
+	echo("result is "..result)
+end)
+
+local task = AsyncTask.CreateTask(function(param1, param2)
+	echo({"from worker thread", param1, param2})
+	return "OK"
+end, "param1", "param2")
+-- force running on a given thread index or name
+task:Run("MyThreadName"):OnFinished(function(result)
+	echo("result is "..result)
+end)
+```
+
 ## Other Options
 By design, threading should be avoided to simplify software design and debugging. 
 In addition to real threads, it is usually preferred to use architecture to avoid using thread at all. 
