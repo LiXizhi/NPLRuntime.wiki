@@ -151,9 +151,8 @@ or
 
 ./emsdk install releases-1eec24930cb2f56f6d9cd10ffcb031e27ea4157a-64bit
 ./emsdk activate releases-1eec24930cb2f56f6d9cd10ffcb031e27ea4157a-64bit
-./emsdk install 14.18.2_64bit
-./emsdk activate 14.18.2_64bit
-
+./emsdk install node-14.18.2-64bit
+./emsdk activate node-14.18.2-64bit
 ```
 
 #### NPLRuntime 编译
