@@ -146,6 +146,14 @@ First you need a linux environment such as WSL ubuntu, and then download emscrip
 ```
 ./emsdk install latest
 ./emsdk activate latest && source ./emsdk_env.sh
+
+or
+
+./emsdk install releases-1eec24930cb2f56f6d9cd10ffcb031e27ea4157a-64bit
+./emsdk activate releases-1eec24930cb2f56f6d9cd10ffcb031e27ea4157a-64bit
+./emsdk install 14.18.2_64bit
+./emsdk activate 14.18.2_64bit
+
 ```
 
 #### NPLRuntime 编译
