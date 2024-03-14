@@ -126,24 +126,26 @@ Make sure you have prepared linux packages in the previous step.
 One needs to install [SDL2](https://www.libsdl.org/) and then run cmake like above. Currently, this is tested on ubuntu20@WSL2 on windows 11.
 
 ```
-# 编译安装SDL
+# compile and install SDL
 source build_sdl2.sh
-# 编译安装Boost
+# build and install Boost
 ./npl_boost_install.sh
-# 配置NPLRuntime
+# config and build NPLRuntime
 cmake -S NPLRuntime -B out -DLINUX=TRUE -DSDL_ROOT=${SDL_ROOT}
-# 编译NPLRuntime 会在./paraworld/bin64目录下生成可执行文件ParaCraftSDL2
+# NPLRuntime output file is in ./paraworld/bin64/ParaCraftSDL2
 cmake --build out
-# 到Paracraft正式环境拷贝相关的配置文件到./paraworld/bin64即可执行ParaCraftSDL2. 相关配置(config/, database/, *.txt, *.pkg, *.ini, *.json)
+# run bin64/ParaCraftSDL2 with working directory set to a paracraft root folder (with config/, database/, *.pkg, paraengine.sig)
 ```
 
 
 ## Build with Emscripten (WebASM & Web GL)
 First you need a linux environment such as WSL ubuntu, and then download emscripten and build boost, such as version 1.81.
 
-### 编译部署
-#### emsdk 环境搭建
+### build emscripten env
+#### prepare emsdk 
 ```
+git clone https://github.com/emscripten-core/emsdk.git
+cd emsdk
 ./emsdk install latest
 ./emsdk activate latest && source ./emsdk_env.sh
 
