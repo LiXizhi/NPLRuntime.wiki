@@ -168,12 +168,12 @@ emar -q xxx.a xxx.bc
 git clone git@github.com:LiXizhi/NPLRuntime.git
 cd NPLRuntime
 git checkout cp_old
-emcmake cmake -S NPLRuntime -B build\emscripten -DEMSCRIPTEN=ON -DCMAKE_BUILD_TYPE=RELEASE -DBOOST_ROOT="boost_directory" -DAPP_ROOT="app_diectory"
+emcmake cmake -S NPLRuntime -B build/emscripten -DEMSCRIPTEN=ON -DCMAKE_BUILD_TYPE=RELEASE -DBOOST_ROOT="~/boost_1_85_0/" -DAPP_ROOT="~/paracraft/"
 cd build\emscripten
 emmake make
 ```
-- boost_directory should be your boost root folder 
-- app_diectory is paracraft app root folder. 
+- DBOOST_ROOT should be your boost root folder 
+- DAPP_ROOT is paracraft app root folder. 
 - 编译成功后在build\emscripten\bin\ParaCraft.html, js, wasm, worker.js等网页静态文件
 
 #### ParaCraft Deploy(using Nginx as example)
