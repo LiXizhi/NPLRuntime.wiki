@@ -182,7 +182,7 @@ emcmake cmake \
   -DAPP_ROOT="~/paracraft" \
   -DHTML_ROOT="~/webparacraft"
 cd build\emscripten_single_thread
-emmake make
+emmake make -j 10
 ```
 - DBOOST_ROOT should be your boost root folder 
 - DAPP_ROOT is paracraft app root folder. 
