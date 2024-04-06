@@ -148,22 +148,18 @@ git clone https://github.com/emscripten-core/emsdk.git
 cd emsdk
 ./emsdk install latest
 ./emsdk activate latest && source ./emsdk_env.sh
-
-or
-
-./emsdk install releases-1eec24930cb2f56f6d9cd10ffcb031e27ea4157a-64bit
-./emsdk activate releases-1eec24930cb2f56f6d9cd10ffcb031e27ea4157a-64bit
-./emsdk install node-14.18.2-64bit
-./emsdk activate node-14.18.2-64bit
 ```
 #### prepare boost
-download boost 1.81 or above and build with:
+download boost 1.85 or above and build with:
 ```
 ./bootstrap
+./b2 toolset=emscripten runtime-link=static
+or 
 ./b2 toolset=emscripten runtime-link=static --with-thread --with-date_time --with-filesystem --with-system --with-chrono --with-serialization --locale
 ```
 the output file is under stage/lib folder, rename all *.bc to *.a with following cmd. 
 ```
+cd stage/lib
 emar -q xxx.a xxx.bc
 ```
 #### build NPLRuntime 
@@ -178,7 +174,6 @@ emmake make
 ```
 - boost_directory should be your boost root folder 
 - app_diectory is paracraft app root folder. 
-- if boost has [-Wc++11-narrowing] error: 为类型转换精度缩小不支持, 编辑相关报错文件, 进行强制类型转换修复
 - 编译成功后在build\emscripten\bin\ParaCraft.html, js, wasm, worker.js等网页静态文件
 
 #### ParaCraft Deploy(using Nginx as example)
