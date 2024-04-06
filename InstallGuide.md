@@ -171,8 +171,17 @@ emar -q xxx.a xxx.bc
 git clone git@github.com:LiXizhi/NPLRuntime.git
 cd NPLRuntime
 git checkout cp_old
-emcmake cmake -S NPLRuntime -B build/emscripten -DEMSCRIPTEN=ON -DCMAKE_BUILD_TYPE=RELEASE -DBOOST_ROOT="~/boost_1_85_0/" -DAPP_ROOT="~/paracraft/"
-cd build\emscripten
+emcmake cmake \
+  -S ./NPLRuntime \
+  -B ./build/emscripten_single_thread \
+  -DBUILD_TESTING=OFF \
+  -DEMSCRIPTEN=ON \
+  -DEMSCRIPTEN_SINGLE_THREAD=ON \
+  -DCMAKE_BUILD_TYPE=RELEASE \
+  -DBOOST_ROOT="~/boost_1_85_0" \
+  -DAPP_ROOT="~/paracraft" \
+  -DHTML_ROOT="~/webparacraft"
+cd build\emscripten_single_thread
 emmake make
 ```
 - DBOOST_ROOT should be your boost root folder 
