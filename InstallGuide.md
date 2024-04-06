@@ -152,6 +152,9 @@ cd emsdk
 #### prepare boost
 download boost 1.85 or above and build with:
 ```
+cd ~/
+7za x boost_xxx.7z
+cd boost_xxx
 ./bootstrap
 ./b2 toolset=emscripten runtime-link=static
 or 
@@ -174,11 +177,11 @@ emmake make
 ```
 - DBOOST_ROOT should be your boost root folder 
 - DAPP_ROOT is paracraft app root folder. 
-- 编译成功后在build\emscripten\bin\ParaCraft.html, js, wasm, worker.js等网页静态文件
+- the output files are at `build\emscripten\bin\ParaCraft.html, js, wasm, worker.js`, which are static web files.
 
 #### ParaCraft Deploy(using Nginx as example)
-1. 配置Nignx配置文件, 新建站点 emscripten.keepwork.com 非localhost站点使用https协议
-2. 指定站点根目录, 如: root /root;
+1. Config Nignx, create a new dev site like emscripten.keepwork.com, none-localhost website needs a https protocol.
+2. specify a web root like: root /root;
 3. 将根目录配置成静态文件访问目录, 并添加特定响应头, 示例代码如下:
 
 ```
