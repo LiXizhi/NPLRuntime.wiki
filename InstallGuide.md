@@ -184,9 +184,12 @@ emcmake cmake \
   -DBOOST_ROOT="/home/lixizhi/boost_1_85_0" \
   -DAPP_ROOT="/home/lixizhi/paracraft" \
   -DHTML_ROOT="/home/lixizhi/webparacraft"
-# make a build directory like build/emscripten_single_thread
+
+# goto the build directory like in above cmake command
 cd build/emscripten_single_thread
-emmake make -j 8   # 8 is concurrent build number
+
+# now build with 8 parallel workers. if your memory is limited, use a smaller number. 
+emmake make -j 8   
 ```
 - DBOOST_ROOT should be your boost root folder 
 - DAPP_ROOT is paracraft app root folder. 
