@@ -157,14 +157,9 @@ cd ~/
 cd boost_xxx
 ./bootstrap.sh
 ./b2 toolset=emscripten runtime-link=static
-or 
-./b2 toolset=emscripten runtime-link=static --with-thread --with-date_time --with-filesystem --with-system --with-chrono --with-serialization --locale
 ```
-the output file is under stage/lib folder, rename all *.bc to *.a with following cmd. 
-```
-cd stage/lib
-emar -q xxx.a xxx.bc
-```
+the output file is under stage/lib folder.
+
 #### build NPLRuntime 
 
 ```
@@ -178,14 +173,16 @@ emcmake cmake \
   -DEMSCRIPTEN=ON \
   -DEMSCRIPTEN_SINGLE_THREAD=ON \
   -DCMAKE_BUILD_TYPE=RELEASE \
-  -DBOOST_ROOT="~/boost_1_85_0" \
-  -DAPP_ROOT="~/paracraft" \
-  -DHTML_ROOT="~/webparacraft"
-cd build\emscripten_single_thread
-emmake make -j 10
+  -DBOOST_ROOT="/home/lixizhi/boost_1_85_0" \
+  -DAPP_ROOT="/home/lixizhi/paracraft" \
+  -DHTML_ROOT="/home/lixizhi/webparacraft"
+# make a build directory like build/emscripten_single_thread
+cd build/emscripten_single_thread
+emmake make -j 8   # 8 is concurrent build number
 ```
 - DBOOST_ROOT should be your boost root folder 
 - DAPP_ROOT is paracraft app root folder. 
+- remove DEMSCRIPTEN_SINGLE_THREAD if you want to build multithreaded version
 - the output files are at `build\emscripten\bin\ParaCraft.html, js, wasm, worker.js`, which are static web files.
 
 #### ParaCraft Deploy(using Nginx as example)
