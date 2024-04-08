@@ -155,7 +155,7 @@ download boost 1.85 or above and build with:
 cd ~/
 7za x boost_xxx.7z
 cd boost_xxx
-./bootstrap
+./bootstrap.sh
 ./b2 toolset=emscripten runtime-link=static
 or 
 ./b2 toolset=emscripten runtime-link=static --with-thread --with-date_time --with-filesystem --with-system --with-chrono --with-serialization --locale
