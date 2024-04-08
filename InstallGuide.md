@@ -160,8 +160,16 @@ cd boost_xxx
 ```
 the output file is under stage/lib folder.
 
-#### build NPLRuntime 
+#### install cmake
+better use the latest version of cmake like above 3.29. 
+* Download [cmake](https://cmake.org/)
+Modify and use following command to add to PATH.
+```
+export PATH=/home/lixizhi/cmake-3.29.1-linux-x86_64/bin:$PATH
+```
 
+#### build NPLRuntime 
+make sure you are on the cp_old branch, instead of the default dev branch. 
 ```
 git clone git@github.com:LiXizhi/NPLRuntime.git
 cd NPLRuntime
