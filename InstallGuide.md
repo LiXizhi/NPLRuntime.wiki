@@ -139,7 +139,8 @@ cmake --build out
 
 
 ## Build with Emscripten (WebASM & Web GL)
-First you need a linux environment such as WSL ubuntu, and then download emscripten and build boost, such as version 1.81.
+First you need a linux environment such as WSL ubuntu, and then download emscripten and build boost, such as version 1.85.
+see the auto build script in `./build_emscripten.sh` in the root folder or follow the instructions below.
 
 ### build emscripten env
 #### prepare emsdk 
