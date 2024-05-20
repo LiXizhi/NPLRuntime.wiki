@@ -161,6 +161,13 @@ cd boost_xxx
 ```
 the output file is under stage/lib folder.
 
+#### compile boost with cmake
+Download [boost-1.85.0-cmake.zip](https://github.com/boostorg/boost/releases/download/boost-1.85.0/boost-1.85.0-cmake.zip) 
+1. CMakeLists.txt 添加  `set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fdeclspec -sNO_DISABLE_EXCEPTION_CATCHING -pthread")`
+2. emcmake cmake -S . -B build/emscripten -DCMAKE_BUILD_TYPE=Release -DBOOST_INCLUDE_LIBRARIES="filesystem;chrono;date_time;serialization;system"
+3. cd build/emscripten; emmake make
+4. cp stage/lib/*.a ../../stage/lib
+
 #### install cmake
 better use the latest version of cmake like above 3.29. 
 * Download [cmake](https://cmake.org/)
