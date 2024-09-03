@@ -65,6 +65,7 @@
   * [HTTPS SSL Server](SecureDeployServer)
   * [NPL WebSocket Server](NPLWebSocketServer)
   * [NPL TCP Server](NPLTCPServer)
+  * [GGS websocket configuration](GGSWebsocketConfig)
 * [Resources](Resources)
   * [NPL Reference](https://codedocs.xyz/LiXizhi/NPLRuntime/)
   * [ParaEngine Book](http://lixizhi.github.io/downloads/DisGameEngineVol1_review.pdf)
