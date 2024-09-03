@@ -243,9 +243,9 @@ server {
 
 ### 五、验证
 
-开发环境， 打开游览器，并登录
+线上环境， 打开游览器，并登录
 
-[https://emscripten.keepwork.com/](https://emscripten.keepwork.com/)
+[https://webparacraft.keepwork.com/](https://webparacraft.keepwork.com/)
 
 在世界中，打开命令行输入：
 
